@@ -150,9 +150,10 @@ function ftS(n){return (n===null||n===undefined)?'—':((n>0?'+':'')+Math.round(
 function ftChip(v){var D=window.FUT_DATA;return '<span class="ft-chip ft-'+(v||'none')+'">'+(v?D.labels[v]:'—')+'</span>';}
 function ftChart(key){
   var D=window.FUT_DATA,p=D.products[key],n=D.dates.length;
-  var W=360,H=190,L=8,R=8,T=14,B=26,cw=(W-L-R)/n;
+  // upper panel: OI change (bars) + Nikkei (line); lower panel: volume
+  var W=360,H=262,L=8,R=8,T=14,PB=176,VT=190,VB=236,cw=(W-L-R)/n;
   var mx=1;for(var i=0;i<n;i++){if(p.chg[i]!==null&&p.v[i]!=='sq')mx=Math.max(mx,Math.abs(p.chg[i]));}
-  var mid=T+(H-T-B)/2,half=(H-T-B)/2-2;
+  var mid=T+(PB-T)/2,half=(PB-T)/2-2;
   var s='<svg class="ft-svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">';
   s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+mid+'" y2="'+mid+'" stroke="#2a3142"/>';
   for(var i=0;i<n;i++){
@@ -162,11 +163,21 @@ function ftChart(key){
     if(p.v[i]==='sq')s+='<text x="'+(x+cw*0.32).toFixed(1)+'" y="'+(c>0?y-3:y+h+10).toFixed(1)+'" text-anchor="middle" font-size="8" fill="#c4b5fd">SQ</text>';
   }
   var cl=D.close,lo=1e12,hi=0;for(var i=0;i<n;i++){if(cl[i]){lo=Math.min(lo,cl[i]);hi=Math.max(hi,cl[i]);}}
-  if(hi>lo){var pts=[];for(var i=0;i<n;i++){if(!cl[i])continue;pts.push((L+i*cw+cw/2).toFixed(1)+','+(T+(1-(cl[i]-lo)/(hi-lo))*(H-T-B)).toFixed(1));}
+  if(hi>lo){var pts=[];for(var i=0;i<n;i++){if(!cl[i])continue;pts.push((L+i*cw+cw/2).toFixed(1)+','+(T+(1-(cl[i]-lo)/(hi-lo))*(PB-T)).toFixed(1));}
     s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#c7d2fe" stroke-width="1.6"/>';
     s+='<text x="'+(W-R)+'" y="11" text-anchor="end" font-size="9" fill="#8888aa">日経平均 '+ftN(lo)+'〜'+ftN(hi)+'</text>';}
   s+='<text x="'+L+'" y="11" font-size="9" fill="#8888aa">建玉の前日比（目盛り ±'+ftN(mx)+'、SQ日を除く）</text>';
-  for(var i=0;i<n;i+=Math.ceil(n/5)){var d=D.dates[i];s+='<text x="'+(L+i*cw+cw/2).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="#8888aa">'+(+d.slice(4,6))+'/'+(+d.slice(6,8))+'</text>';}
+  // volume: bars from the bottom, dashed line = period average, bright = 1.5x average or more
+  var vm=0,vs=0,vn=0;for(var i=0;i<n;i++){var v=p.vol[i];if(v){vm=Math.max(vm,v);vs+=v;vn++;}}
+  if(vm>0){var avg=vs/vn,vh=VB-VT;
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+VB+'" y2="'+VB+'" stroke="#2a3142"/>';
+    for(var i=0;i<n;i++){var v=p.vol[i];if(!v)continue;
+      var h=Math.max(1,v/vm*vh),x=L+i*cw+cw*0.18,hot=v>=avg*1.5;
+      s+='<rect x="'+x.toFixed(1)+'" y="'+(VB-h).toFixed(1)+'" width="'+(cw*0.64).toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+(hot?'#fbbf24':'#4b5368')+'" rx="1"/>';}
+    var ay=VB-avg/vm*vh;
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+ay.toFixed(1)+'" y2="'+ay.toFixed(1)+'" stroke="#8888aa" stroke-dasharray="3 3" stroke-width="0.8"/>';
+    s+='<text x="'+L+'" y="'+(VT-3)+'" font-size="9" fill="#8888aa">出来高（最大 '+ftN(vm)+'、点線＝期間平均 '+ftN(avg)+'、色付きの棒＝平均の1.5倍以上）</text>';}
+  for(var i=0;i<n;i+=Math.ceil(n/5)){var d=D.dates[i];s+='<text x="'+(L+i*cw+cw/2).toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" font-size="9" fill="#8888aa">'+(+d.slice(4,6))+'/'+(+d.slice(6,8))+'</text>';}
   return s+'</svg>';
 }
 function ftTab(el,key){
@@ -182,7 +193,7 @@ function ftBuild(){
   for(var k in FT_NAMES){var p=D.products[k];
     h+='<tr><td>'+FT_NAMES[k]+'</td><td>'+ftN(p.oi[last])+'</td><td style="color:'+((p.chg[last]||0)>0?'var(--green)':(p.chg[last]||0)<0?'var(--red)':'var(--sub)')+'">'+ftS(p.chg[last])+'</td><td>'+ftN(p.vol[last])+'</td><td class="ft-v">'+ftChip(p.v[last])+'</td></tr>';}
   h+='</tbody></table>';
-  h+='<div class="ft-sub">直近'+n+'日の建玉の増減（棒）と日経平均（線）</div>';
+  h+='<div class="ft-sub">直近'+n+'日の建玉の増減（棒）と日経平均（線）、出来高（下段）</div>';
   h+='<div class="ft-tabs">';var first=true;
   for(var k in FT_NAMES){h+='<div class="ft-tab'+(first?' on':'')+'" onclick="event.stopPropagation();ftTab(this,\''+k+'\')">'+FT_NAMES[k]+'</div>';first=false;}
   h+='</div><div class="ft-chart">'+ftChart('nk225_large')+'</div>';
