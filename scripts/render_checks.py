@@ -19,7 +19,7 @@ import json
 import os
 import re
 
-HEAD = re.compile(r'^自己照合（(\d{1,2})/(\d{1,2})の注視点）')
+HEAD = re.compile(r'^自己照合（(\d{1,2})/(\d{1,2})の注視点[^）]*）')
 ITEM = re.compile(r'^・\s*([①②③④⑤⑥⑦⑧⑨⑩])\s*([○△×－])\s*「(.+?)」\s*→\s*(.*)$')
 MARKS = {'○': 'hit', '△': 'part', '×': 'miss', '－': 'na'}
 
