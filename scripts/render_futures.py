@@ -151,25 +151,30 @@ function ftChip(v){var D=window.FUT_DATA;return '<span class="ft-chip ft-'+(v||'
 function ftChart(key){
   var D=window.FUT_DATA,p=D.products[key],n=D.dates.length;
   // upper panel: OI change (bars) + Nikkei (line); lower panel: volume
-  var W=360,H=262,L=8,R=8,T=14,PB=176,VT=190,VB=236,cw=(W-L-R)/n;
+  var W=360,H=262,L=8,R=44,T=14,PB=176,VT=190,VB=236,cw=(W-L-R)/n;
   var mx=1;for(var i=0;i<n;i++){if(p.chg[i]!==null&&p.v[i]!=='sq')mx=Math.max(mx,Math.abs(p.chg[i]));}
   var mid=T+(PB-T)/2,half=(PB-T)/2-2;
   var s='<svg class="ft-svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">';
-  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+mid+'" y2="'+mid+'" stroke="#2a3142"/>';
+  var cl=D.close,lo=1e12,hi=0;for(var i=0;i<n;i++){if(cl[i]){lo=Math.min(lo,cl[i]);hi=Math.max(hi,cl[i]);}}
+  // price ticks at round levels (節目) on the right
+  if(hi>lo){var st=[250,500,1000,2000,2500,5000,10000],sp=10000;for(var j=0;j<st.length;j++){if((hi-lo)/st[j]<=4){sp=st[j];break;}}
+    for(var v=Math.ceil(lo/sp)*sp;v<=hi;v+=sp){var yy=(T+(1-(v-lo)/(hi-lo))*(PB-T)).toFixed(1);
+      s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="#2a3142" stroke-dasharray="2 3" stroke-width="0.7"/>';
+      s+='<text x="'+(W-2)+'" y="'+(+yy+3)+'" text-anchor="end" font-size="9" fill="#8888aa">'+v.toLocaleString()+'</text>';}}
+  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+mid+'" y2="'+mid+'" stroke="#3a4256"/>';
   for(var i=0;i<n;i++){
     var c=p.chg[i];if(c===null||c===undefined)continue;
     var h=Math.max(1,Math.min(1,Math.abs(c)/mx)*half),x=L+i*cw+cw*0.18,y=c>0?mid-h:mid;
     s+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(cw*0.64).toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+(FT_COL[p.v[i]]||'#5b647a')+'" rx="1.5"/>';
     if(p.v[i]==='sq')s+='<text x="'+(x+cw*0.32).toFixed(1)+'" y="'+(c>0?y-3:y+h+10).toFixed(1)+'" text-anchor="middle" font-size="8" fill="#c4b5fd">SQ</text>';
   }
-  var cl=D.close,lo=1e12,hi=0;for(var i=0;i<n;i++){if(cl[i]){lo=Math.min(lo,cl[i]);hi=Math.max(hi,cl[i]);}}
   if(hi>lo){var pts=[];for(var i=0;i<n;i++){if(!cl[i])continue;pts.push((L+i*cw+cw/2).toFixed(1)+','+(T+(1-(cl[i]-lo)/(hi-lo))*(PB-T)).toFixed(1));}
     s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#c7d2fe" stroke-width="1.6"/>';
-    s+='<text x="'+(W-R)+'" y="11" text-anchor="end" font-size="9" fill="#8888aa">日経平均 '+ftN(lo)+'〜'+ftN(hi)+'</text>';}
+    s+='<text x="'+(W-2)+'" y="11" text-anchor="end" font-size="9" fill="#8888aa">日経平均</text>';}
   s+='<text x="'+L+'" y="11" font-size="9" fill="#8888aa">建玉の前日比（目盛り ±'+ftN(mx)+'、SQ日を除く）</text>';
   // volume: bars from the bottom, dashed line = period average, bright = 1.5x average or more
   var vm=0,vs=0,vn=0;for(var i=0;i<n;i++){var v=p.vol[i];if(v){vm=Math.max(vm,v);vs+=v;vn++;}}
-  if(vm>0){var avg=vs/vn,vh=VB-VT;
+  if(vm>0){var avg=vs/vn,vh=VB-VT-10;
     s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+VB+'" y2="'+VB+'" stroke="#2a3142"/>';
     for(var i=0;i<n;i++){var v=p.vol[i];if(!v)continue;
       var h=Math.max(1,v/vm*vh),x=L+i*cw+cw*0.18,hot=v>=avg*1.5;

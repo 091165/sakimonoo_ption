@@ -1925,7 +1925,7 @@ def build_dashboard_html(data, oi_ts=None, wt=None, iv=None, ivts=None, greeks=N
         h += _tc.data_script(futures_flow)
         h += _tc.TECH_CARD_JS
     if _ob and opt_blocks:
-        h += _ob.data_script(opt_blocks, s03, data.get('s05'))
+        h += _ob.data_script(opt_blocks, s03, data.get('s05'), oi_ts)
         h += _ob.OB_CARD_JS
     if _tk and opt_tekuchi and opt_tekuchi.get('dates'):
         h += _tk.data_script(opt_tekuchi, optw)

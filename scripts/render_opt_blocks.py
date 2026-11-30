@@ -59,13 +59,48 @@ def build(store, s03=None):
     }
 
 
-def data_script(store, s03=None, s05=None):
+def flow(store, oi_ts, n=20):
+    """Last n days of large-option put/call volume (from the 手口 store) with
+    the day's put/call OI change summed over the contract months present on
+    both days (so a month expiring at SQ does not show as a huge drop), and
+    the Nikkei close."""
+    if not store or not store.get('dates') or not oi_ts:
+        return None
+    snaps = oi_ts.get('_snapshots') or {}
+    sd = sorted(snaps)
+    out = {'dates': [], 'put_vol': [], 'call_vol': [], 'put_chg': [], 'call_chg': [], 'close': []}
+    for d in store['dates']:
+        pc = (store['days'][d].get('pc') or {})
+        if not pc.get('put') or d not in snaps:
+            continue
+        i = sd.index(d)
+        agg = (snaps[d].get('options') or {}).get('aggregate') or {}
+        pchg = cchg = None
+        if i > 0:
+            prev = (snaps[sd[i - 1]].get('options') or {}).get('aggregate') or {}
+            both = [e for e in agg if e in prev]
+            if both:
+                pchg = sum(agg[e]['put_total'] - prev[e]['put_total'] for e in both)
+                cchg = sum(agg[e]['call_total'] - prev[e]['call_total'] for e in both)
+        out['dates'].append(d)
+        out['put_vol'].append(pc['put'])
+        out['call_vol'].append(pc['call'])
+        out['put_chg'].append(round(pchg) if pchg is not None else None)
+        out['call_chg'].append(round(cchg) if cchg is not None else None)
+        out['close'].append(snaps[d].get('nikkei'))
+    for k in out:
+        out[k] = out[k][-n:]
+    return out if out['dates'] else None
+
+
+def data_script(store, s03=None, s05=None, oi_ts=None):
     d = build(store, s03)
     if not d:
         return ''
     # ±300 OI changes for the volume card (data.json s05, all expiries)
     d['moves'] = sorted((m for m in (s05 or []) if isinstance(m, dict) and m.get('change')),
                         key=lambda m: -abs(m['change']))
+    d['flow'] = flow(store, oi_ts)
     return 'window.OB_DATA = %s;\n' % json.dumps(d, ensure_ascii=False, separators=(',', ':'))
 
 
@@ -108,6 +143,7 @@ OB_CARD_CSS = r"""
 .ob-sec:first-child{margin-top:0}
 .ob-sum{font-size:13px;color:var(--text);line-height:1.7;margin:0 2px}
 .ob-flag{font-size:13px;font-weight:600;color:#fbbf24;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.45);border-radius:8px;padding:6px 10px;margin:6px 0}
+.ob-svg{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:9px;background:#0f1220;margin-top:4px}
 .ob-pcs{display:flex;align-items:flex-end;gap:2px;height:34px;margin:8px 0 2px}
 .ob-pcs i{flex:1;background:#5b647a;border-radius:2px 2px 0 0;min-height:2px}
 .ob-pcs i.sp{background:#fbbf24}
@@ -163,6 +199,46 @@ function obBlock(b){
     +' ／ '+b.sessions.map(function(s){return s==='day'?'日中':'夜間';}).join('・')+'</div></div>';
   return h;
 }
+
+// price ticks at round levels (節目) for the Nikkei line
+function obTicks(lo,hi){var st=[250,500,1000,2000,2500,5000,10000],s=st[st.length-1];
+  for(var i=0;i<st.length;i++){if((hi-lo)/st[i]<=4){s=st[i];break;}}
+  var t=[];for(var v=Math.ceil(lo/s)*s;v<=hi;v+=s)t.push(v);return t;}
+function obFlowChart(){
+  var F=window.OB_DATA.flow;if(!F||F.dates.length<3)return '';
+  var n=F.dates.length,W=360,H=262,L=8,R=44,T=14,PB=176,VT=190,VB=236,cw=(W-L-R)/n;
+  var mx=1;for(var i=0;i<n;i++){if(F.put_chg[i]!==null)mx=Math.max(mx,Math.abs(F.put_chg[i]),Math.abs(F.call_chg[i]));}
+  var mid=T+(PB-T)/2,half=(PB-T)/2-2,bw=cw*0.34;
+  var s='<svg class="ob-svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">';
+  var cl=F.close,lo=1e12,hi=0;for(var i=0;i<n;i++){if(cl[i]){lo=Math.min(lo,cl[i]);hi=Math.max(hi,cl[i]);}}
+  var py=function(v){return T+(1-(v-lo)/(hi-lo))*(PB-T);};
+  if(hi>lo){obTicks(lo,hi).forEach(function(v){var y=py(v).toFixed(1);
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#2a3142" stroke-dasharray="2 3" stroke-width="0.7"/>';
+    s+='<text x="'+(W-2)+'" y="'+(+y+3)+'" text-anchor="end" font-size="9" fill="#8888aa">'+v.toLocaleString()+'</text>';});}
+  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+mid+'" y2="'+mid+'" stroke="#3a4256"/>';
+  for(var i=0;i<n;i++){var x0=L+i*cw+cw*0.14;
+    [[F.put_chg[i],'#f87171',0],[F.call_chg[i],'#60a5fa',1]].forEach(function(a){var c=a[0];if(c===null||c===undefined)return;
+      var h=Math.max(1,Math.abs(c)/mx*half),y=c>0?mid-h:mid;
+      s+='<rect x="'+(x0+a[2]*bw).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw*0.95).toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+a[1]+'" rx="1"/>';});}
+  if(hi>lo){var pts=[];for(var i=0;i<n;i++){if(cl[i])pts.push((L+i*cw+cw/2).toFixed(1)+','+py(cl[i]).toFixed(1));}
+    s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#c7d2fe" stroke-width="1.6"/>';}
+  s+='<text x="'+L+'" y="11" font-size="9" fill="#8888aa">建玉の前日比（全限月、目盛り ±'+obN(mx)+'）</text>';
+  s+='<text x="'+(W-2)+'" y="11" text-anchor="end" font-size="9" fill="#8888aa">日経平均</text>';
+  var vm=0,vs=0;for(var i=0;i<n;i++){var t=F.put_vol[i]+F.call_vol[i];vm=Math.max(vm,t);vs+=t;}
+  var avg=vs/n,vh=VB-VT-12;
+  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+VB+'" y2="'+VB+'" stroke="#2a3142"/>';
+  for(var i=0;i<n;i++){var x=L+i*cw+cw*0.18,pv=F.put_vol[i],cv=F.call_vol[i],t=pv+cv;
+    var hp=pv/vm*vh,hc=cv/vm*vh;
+    s+='<rect x="'+x.toFixed(1)+'" y="'+(VB-hp).toFixed(1)+'" width="'+(cw*0.64).toFixed(1)+'" height="'+hp.toFixed(1)+'" fill="#f87171"/>';
+    s+='<rect x="'+x.toFixed(1)+'" y="'+(VB-hp-hc).toFixed(1)+'" width="'+(cw*0.64).toFixed(1)+'" height="'+hc.toFixed(1)+'" fill="#60a5fa"/>';
+    if(t>=avg*1.5)s+='<path d="M'+(x+cw*0.32).toFixed(1)+' '+(VB-hp-hc-2).toFixed(1)+' l-3 -5 h6 z" fill="#fbbf24"/>';}
+  var ay=VB-avg/vm*vh;
+  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+ay.toFixed(1)+'" y2="'+ay.toFixed(1)+'" stroke="#8888aa" stroke-dasharray="3 3" stroke-width="0.8"/>';
+  s+='<text x="'+L+'" y="'+(VT-3)+'" font-size="9" fill="#8888aa">取引高（プット＋コール、最大 '+obN(vm)+'、点線＝平均、▼＝平均の1.5倍以上）</text>';
+  for(var i=0;i<n;i+=Math.ceil(n/5)){var d=F.dates[i];s+='<text x="'+(L+i*cw+cw/2).toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" font-size="9" fill="#8888aa">'+(+d.slice(4,6))+'/'+(+d.slice(6,8))+'</text>';}
+  return '<div class="ob-sec">直近'+n+'日のプット・コールの建玉の増減（棒）と日経平均（線）、取引高（下段）</div>'+s+'</svg>'
+    +'<div class="ob-pcl" style="justify-content:flex-start;gap:12px;margin-top:4px"><span><i style="display:inline-block;width:10px;height:10px;background:#f87171;vertical-align:middle"></i> プット</span><span><i style="display:inline-block;width:10px;height:10px;background:#60a5fa;vertical-align:middle"></i> コール</span><span>ラージ。建玉は前日にもあった限月だけで比べた増減（SQで消えた限月は除く）</span></div>';
+}
 function obVolBuild(){
   var D=window.OB_DATA;if(!D)return '<div class="insight">データなし</div>';
   var h='<div class="ob-sec">今日のオプション取引高（ラージ）</div>';
@@ -172,6 +248,7 @@ function obVolBuild(){
       +(s.call_volume?'（PCR '+(s.put_volume/s.call_volume).toFixed(2)+'）':'')+' ／ J-NET比率 '+(s.jnet_ratio===null||s.jnet_ratio===undefined?'—':s.jnet_ratio+'%')+'</div>';
   }
   if(D.today_special) h+='<div class="ob-flag">特異日：コールの取引高がプットを上回った（普段はプットの方が多い）</div>';
+  h+=obFlowChart();
   if(D.pc_hist&&D.pc_hist.length>2){
     var mx=0;for(var i=0;i<D.pc_hist.length;i++)mx=Math.max(mx,D.pc_hist[i].put/D.pc_hist[i].call);
     h+='<div class="ob-pcs">';
