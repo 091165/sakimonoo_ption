@@ -3130,7 +3130,7 @@
             "topix": -633.0,
             "direction": "ショート",
             "summary": "N225 -7043 / mini +11940 / TOPIX -633",
-            "nk225_large_delta": -3084.0
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -3158,30 +3158,9 @@
           "call_total": -713.0,
           "significance": 1999.0,
           "is_new": false,
-          "deltas": {
-            "58500": {
-              "put": 412.0,
-              "call": -385.0
-            },
-            "58625": {
-              "put": 0,
-              "call": 2.0
-            },
-            "58750": {
-              "put": 27.0,
-              "call": 8.0
-            },
-            "58875": {
-              "put": 4.0,
-              "call": 1.0
-            },
-            "59000": {
-              "put": 843.0,
-              "call": -339.0
-            }
-          },
-          "put_total_delta": 989.0,
-          "call_total_delta": -763.0
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0.0
         },
         {
           "name": "バークレイズ証券",
@@ -3194,7 +3173,7 @@
             "topix": -3327.0,
             "direction": "ロング",
             "summary": "N225 +5823 / mini +23276 / TOPIX -3327",
-            "nk225_large_delta": 516.0
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -3222,22 +3201,9 @@
           "call_total": 1149.0,
           "significance": 1977.0,
           "is_new": false,
-          "deltas": {
-            "58500": {
-              "put": -199.0,
-              "call": -2.0
-            },
-            "58750": {
-              "put": 12.0,
-              "call": 0
-            },
-            "59000": {
-              "put": -641.0,
-              "call": 1151.0
-            }
-          },
-          "put_total_delta": -811.0,
-          "call_total_delta": 1149.0
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0.0
         },
         {
           "name": "ゴールドマン証券",
@@ -3250,7 +3216,7 @@
             "topix": 9848.0,
             "direction": "ショート",
             "summary": "N225 -873 / mini -15663 / TOPIX +9848",
-            "nk225_large_delta": -1983.0
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -3278,18 +3244,9 @@
           "call_total": 445.0,
           "significance": 1490.0,
           "is_new": false,
-          "deltas": {
-            "58500": {
-              "put": -299.0,
-              "call": 150.0
-            },
-            "59000": {
-              "put": -746.0,
-              "call": 295.0
-            }
-          },
-          "put_total_delta": -972.0,
-          "call_total_delta": 445.0
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0.0
         },
         {
           "name": "ビーオブエー証券",
@@ -3302,7 +3259,7 @@
             "topix": 11134.0,
             "direction": "ロング",
             "summary": "N225 -2244 / mini +33609 / TOPIX +11134",
-            "nk225_large_delta": -247.0
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -3330,18 +3287,9 @@
           "call_total": -549.0,
           "significance": 1224.0,
           "is_new": false,
-          "deltas": {
-            "58500": {
-              "put": 0,
-              "call": 1.0
-            },
-            "59000": {
-              "put": 675.0,
-              "call": -550.0
-            }
-          },
-          "put_total_delta": 641.0,
-          "call_total_delta": -449.0
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0.0
         },
         {
           "name": "ＢＮＰパリバ証券",
@@ -3354,7 +3302,7 @@
             "topix": -22819.0,
             "direction": "ロング",
             "summary": "N225 +6371 / mini -30503 / TOPIX -22819",
-            "nk225_large_delta": 1558.0
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -3382,22 +3330,9 @@
           "call_total": -649.0,
           "significance": 900.0,
           "is_new": false,
-          "deltas": {
-            "58500": {
-              "put": 300.0,
-              "call": -195.0
-            },
-            "58750": {
-              "put": 38.0,
-              "call": 1.0
-            },
-            "59000": {
-              "put": -87.0,
-              "call": -455.0
-            }
-          },
-          "put_total_delta": -462.0,
-          "call_total_delta": -699.0
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0.0
         },
         {
           "name": "サスケハナ・ホンコン",
@@ -3410,7 +3345,7 @@
             "topix": -797.0,
             "direction": "ロング",
             "summary": "N225 +186 / mini -493 / TOPIX -797",
-            "nk225_large_delta": -781.0
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -3438,18 +3373,9 @@
           "call_total": 500.0,
           "significance": 700.0,
           "is_new": false,
-          "deltas": {
-            "58500": {
-              "put": 200.0,
-              "call": 400.0
-            },
-            "59000": {
-              "put": -400.0,
-              "call": 100.0
-            }
-          },
-          "put_total_delta": -200.0,
-          "call_total_delta": 500.0
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0.0
         },
         {
           "name": "ＵＢＳ証券",
@@ -3462,7 +3388,7 @@
             "topix": -14535.0,
             "direction": "ロング",
             "summary": "N225 +1437 / mini +6212 / TOPIX -14535",
-            "nk225_large_delta": 64.0
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -3490,18 +3416,9 @@
           "call_total": -251.0,
           "significance": 379.0,
           "is_new": false,
-          "deltas": {
-            "58500": {
-              "put": 73.0,
-              "call": -60.0
-            },
-            "59000": {
-              "put": 55.0,
-              "call": -191.0
-            }
-          },
-          "put_total_delta": 593.0,
-          "call_total_delta": -201.0
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0.0
         },
         {
           "name": "ＪＰモルガン証券",
@@ -3514,7 +3431,7 @@
             "topix": 15065.0,
             "direction": "ロング",
             "summary": "N225 +4801 / mini -16253 / TOPIX +15065",
-            "nk225_large_delta": -297.0
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -3542,30 +3459,9 @@
           "call_total": -123.0,
           "significance": 288.0,
           "is_new": false,
-          "deltas": {
-            "58500": {
-              "put": -542.0,
-              "call": 125.0
-            },
-            "58625": {
-              "put": -1.0,
-              "call": -1.0
-            },
-            "58750": {
-              "put": -34.0,
-              "call": -7.0
-            },
-            "58875": {
-              "put": -4.0,
-              "call": -2.0
-            },
-            "59000": {
-              "put": 416.0,
-              "call": -238.0
-            }
-          },
-          "put_total_delta": 426.0,
-          "call_total_delta": -123.0
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0.0
         },
         {
           "name": "モルガンＭＵＦＧ証券",
@@ -3578,7 +3474,7 @@
             "topix": 31737.0,
             "direction": "ショート",
             "summary": "N225 -10966 / mini -3731 / TOPIX +31737",
-            "nk225_large_delta": -314.0
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -3606,26 +3502,9 @@
           "call_total": 74.0,
           "significance": 273.0,
           "is_new": false,
-          "deltas": {
-            "58500": {
-              "put": 272.0,
-              "call": -56.0
-            },
-            "58625": {
-              "put": 1.0,
-              "call": 0
-            },
-            "58750": {
-              "put": -25.0,
-              "call": 0
-            },
-            "59000": {
-              "put": -49.0,
-              "call": 130.0
-            }
-          },
-          "put_total_delta": 167.0,
-          "call_total_delta": 106.0
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0.0
         },
         {
           "name": "ドイツ証券",
@@ -3637,7 +3516,8 @@
             "nk225_mini": 0,
             "topix": 8136.0,
             "direction": "ロング",
-            "summary": "N225 +5727 / TOPIX +8136"
+            "summary": "N225 +5727 / TOPIX +8136",
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -3664,7 +3544,10 @@
           "put_total": -100.0,
           "call_total": 100.0,
           "significance": 200.0,
-          "is_new": true
+          "is_new": false,
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0.0
         },
         {
           "name": "みずほ証券",
@@ -3676,7 +3559,8 @@
             "nk225_mini": 14505.0,
             "topix": -8957.0,
             "direction": "ショート",
-            "summary": "N225 -15631 / mini +14505 / TOPIX -8957"
+            "summary": "N225 -15631 / mini +14505 / TOPIX -8957",
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -3703,7 +3587,10 @@
           "put_total": -45.0,
           "call_total": 110.0,
           "significance": 155.0,
-          "is_new": true
+          "is_new": false,
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0.0
         },
         {
           "name": "大和証券",
@@ -3716,7 +3603,7 @@
             "topix": -2888.0,
             "direction": "ロング",
             "summary": "N225 +2320 / mini -10952 / TOPIX -2888",
-            "nk225_large_delta": 454.0
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -3744,14 +3631,9 @@
           "call_total": 0,
           "significance": 100.0,
           "is_new": false,
-          "deltas": {
-            "59000": {
-              "put": -100.0,
-              "call": 0
-            }
-          },
-          "put_total_delta": -150.0,
-          "call_total_delta": -50.0
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0
         },
         {
           "name": "シティグループ証券",
@@ -3764,7 +3646,7 @@
             "topix": 421.0,
             "direction": "ロング",
             "summary": "N225 +2050 / mini +3438 / TOPIX +421",
-            "nk225_large_delta": -1157.0
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -3792,14 +3674,9 @@
           "call_total": -100.0,
           "significance": 100.0,
           "is_new": false,
-          "deltas": {
-            "59000": {
-              "put": 0,
-              "call": -100.0
-            }
-          },
-          "put_total_delta": 27.0,
-          "call_total_delta": -100.0
+          "deltas": {},
+          "put_total_delta": 0,
+          "call_total_delta": 0.0
         },
         {
           "name": "ソシエテＧ証券",
@@ -3812,7 +3689,7 @@
             "topix": 8132.0,
             "direction": "ショート",
             "summary": "N225 +2421 / mini -31676 / TOPIX +8132",
-            "nk225_large_delta": 1392.0
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -3840,18 +3717,9 @@
           "call_total": 50.0,
           "significance": 69.0,
           "is_new": false,
-          "deltas": {
-            "58500": {
-              "put": 0,
-              "call": -50.0
-            },
-            "59000": {
-              "put": 19.0,
-              "call": 100.0
-            }
-          },
-          "put_total_delta": -59.0,
-          "call_total_delta": 150.0
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0.0
         },
         {
           "name": "ＳＢＩ証券",
@@ -3864,7 +3732,7 @@
             "topix": -5170.0,
             "direction": "ショート",
             "summary": "N225 -2550 / mini +3345 / TOPIX -5170",
-            "nk225_large_delta": 198.0
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -3892,18 +3760,9 @@
           "call_total": -27.0,
           "significance": 52.0,
           "is_new": false,
-          "deltas": {
-            "58500": {
-              "put": 1.0,
-              "call": -9.0
-            },
-            "59000": {
-              "put": -26.0,
-              "call": -18.0
-            }
-          },
-          "put_total_delta": -17.0,
-          "call_total_delta": -27.0
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0.0
         },
         {
           "name": "野村証券",
@@ -3916,7 +3775,7 @@
             "topix": -3009.0,
             "direction": "ロング",
             "summary": "N225 +41217 / mini -19251 / TOPIX -3009",
-            "nk225_large_delta": 4752.0
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -3944,18 +3803,9 @@
           "call_total": 0,
           "significance": 42.0,
           "is_new": false,
-          "deltas": {
-            "58750": {
-              "put": -17.0,
-              "call": 0
-            },
-            "59000": {
-              "put": -25.0,
-              "call": 0
-            }
-          },
-          "put_total_delta": -42.0,
-          "call_total_delta": -33.0
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0
         },
         {
           "name": "ＳＭＢＣ日興証券",
@@ -3968,7 +3818,7 @@
             "topix": 1693.0,
             "direction": "ロング",
             "summary": "N225 +4666 / mini -401 / TOPIX +1693",
-            "nk225_large_delta": -570.0
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -3996,18 +3846,9 @@
           "call_total": -10.0,
           "significance": 10.0,
           "is_new": false,
-          "deltas": {
-            "58500": {
-              "put": -10.0,
-              "call": -20.0
-            },
-            "59000": {
-              "put": 10.0,
-              "call": 10.0
-            }
-          },
-          "put_total_delta": 5.0,
-          "call_total_delta": -10.0
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0.0
         },
         {
           "name": "ＨＳＢＣ証券",
@@ -4020,7 +3861,7 @@
             "topix": -18257.0,
             "direction": "ショート",
             "summary": "N225 -30241 / mini +12198 / TOPIX -18257",
-            "nk225_large_delta": 41.0
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -4048,18 +3889,9 @@
           "call_total": 0,
           "significance": 10.0,
           "is_new": false,
-          "deltas": {
-            "58500": {
-              "put": -4.0,
-              "call": 0
-            },
-            "59000": {
-              "put": -6.0,
-              "call": 0
-            }
-          },
-          "put_total_delta": -10.0,
-          "call_total_delta": -100.0
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0
         },
         {
           "name": "松井証券",
@@ -4072,7 +3904,7 @@
             "topix": 178.0,
             "direction": "ロング",
             "summary": "N225 +162 / mini +1102 / TOPIX +178",
-            "nk225_large_delta": -12.0
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -4100,26 +3932,9 @@
           "call_total": -9.0,
           "significance": 10.0,
           "is_new": false,
-          "deltas": {
-            "58500": {
-              "put": 0,
-              "call": -3.0
-            },
-            "58625": {
-              "put": 0,
-              "call": -1.0
-            },
-            "58750": {
-              "put": -1.0,
-              "call": -1.0
-            },
-            "59000": {
-              "put": 0,
-              "call": -4.0
-            }
-          },
-          "put_total_delta": 3.0,
-          "call_total_delta": -9.0
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0.0
         },
         {
           "name": "三菱ＵＦＪｅスマート",
@@ -4132,7 +3947,7 @@
             "topix": 141.0,
             "direction": "ロング",
             "summary": "N225 +131 / mini +1139 / TOPIX +141",
-            "nk225_large_delta": 131.0
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -4160,18 +3975,9 @@
           "call_total": -4.0,
           "significance": 5.0,
           "is_new": false,
-          "deltas": {
-            "58500": {
-              "put": -4.0,
-              "call": 0
-            },
-            "59000": {
-              "put": 5.0,
-              "call": -4.0
-            }
-          },
-          "put_total_delta": 5.0,
-          "call_total_delta": -4.0
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0.0
         },
         {
           "name": "楽天証券",
@@ -4184,7 +3990,7 @@
             "topix": 0,
             "direction": "フラット",
             "summary": "mini +689",
-            "nk225_large_delta": -140.0
+            "nk225_large_delta": 0
           },
           "positions": {
             "58500": {
@@ -4212,26 +4018,9 @@
           "call_total": 2.0,
           "significance": 4.0,
           "is_new": false,
-          "deltas": {
-            "58500": {
-              "put": 1.0,
-              "call": -1.0
-            },
-            "58750": {
-              "put": 0,
-              "call": -1.0
-            },
-            "58875": {
-              "put": 0,
-              "call": 1.0
-            },
-            "59000": {
-              "put": 1.0,
-              "call": 3.0
-            }
-          },
-          "put_total_delta": 13.0,
-          "call_total_delta": 2.0
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0.0
         },
         {
           "name": "マネックス証券",
@@ -4244,7 +4033,7 @@
             "topix": 0,
             "direction": "フラット",
             "summary": "N225 +52 / mini +464",
-            "nk225_large_delta": 52.0
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -4272,18 +4061,9 @@
           "call_total": 3.0,
           "significance": 3.0,
           "is_new": false,
-          "deltas": {
-            "58500": {
-              "put": 0,
-              "call": 5.0
-            },
-            "59000": {
-              "put": 0,
-              "call": -2.0
-            }
-          },
-          "put_total_delta": 1.0,
-          "call_total_delta": 3.0
+          "deltas": {},
+          "put_total_delta": 0,
+          "call_total_delta": 0.0
         },
         {
           "name": "インタラクティブ証券",
@@ -4296,7 +4076,7 @@
             "topix": -276.0,
             "direction": "TOPIX ショート",
             "summary": "N225 -221 / mini +1421 / TOPIX -276",
-            "nk225_large_delta": -12.0
+            "nk225_large_delta": 0.0
           },
           "positions": {
             "58500": {
@@ -4324,14 +4104,9 @@
           "call_total": 2.0,
           "significance": 3.0,
           "is_new": false,
-          "deltas": {
-            "59000": {
-              "put": 1.0,
-              "call": 2.0
-            }
-          },
-          "put_total_delta": -1.0,
-          "call_total_delta": 2.0
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0.0
         },
         {
           "name": "岩井コスモ証券",
@@ -4372,17 +4147,12 @@
           "call_total": 0,
           "significance": 1.0,
           "is_new": false,
-          "deltas": {
-            "58500": {
-              "put": -1.0,
-              "call": 0
-            }
-          },
-          "put_total_delta": -1.0,
-          "call_total_delta": 1.0
+          "deltas": {},
+          "put_total_delta": 0.0,
+          "call_total_delta": 0
         }
       ],
-      "prev_date": "20261127"
+      "prev_date": "20261130"
     }
   },
   "s10": {
@@ -6062,6 +5832,6 @@
       "signal": "ニュートラル"
     }
   },
-  "s08_assessment": "本日終値は60,071(前日比+1360、+2.32%)で上昇。*本欄はデータから自動生成した定型サマリー(手動分析が無い日)。\n\nIV・スキュー：12月限ATM IVは35.0%(前日比-2.0pt)、期間構造は12月35.0＞1月31.4＞2月29.9、プットスキュー(下方10%−ATM)は+10.6pt。スキューが厚いほど下方ヘッジ需要が強い。\n\nOI・壁：前日比で建玉が増えた主な行使価格は P59,000(+459)。OI増加は新規/手仕舞い両方を含むため出来高と併せて解釈する。\n\nGEX・ガンマ：netΓは A-1.1・B+1.1・B2-2.8。本日はIV変動-2.0ptにつきB2基準が妥当で、ゼロガンマ転換点は65,637(現値の上)。現値の地合いは🟥不安定(加速方向)。高ガンマ(ピン候補)は 60,000・62,000・58,000。正ガンマ＝ピン/安定、負ガンマ＝ブレイク時に加速。\n\n構造まとめ(方向は断定しない)：現値はゼロガンマの下＝加速ゾーンで、転換点(65,637)回復でピン/安定側に戻りやすい。上下の厚い壁(59,000)が目先の攻防ライン。J-NET手口は売買区分が無いため方向は断定せず翌日の値動きで事後確認する。",
-  "s08_source": "auto"
+  "s08_assessment": "11/30｜日経平均 60,071（+1,360、+2.32%）｜日経VI 28.8（−0.2）｜12月SQ（12/11）まで9営業日\n\n結論：\n・**60,000を終値で回復し、ほぼ高値引け（高値60,089）。** 11/20の急落前の水準（11/19終値59,444）を上回った。終値で60,000を超えたのは11/12以来。\n・**SQまで9営業日で、現値がちょうど最大の壁の上。** 12月限はP60,000が18,182枚、C60,000が14,097枚、MaxPainも60,000。60,000は「上値の壁」から「引き寄せの中心」に変わった。\n・**下に新しいプットの建玉。** P53,000 +672、P59,000 +459、P52,000 +429、P54,000 +261。上げても下方の保険を積み増す動き。遠いプット（P40,000 −871、P43,000 −626）は減った。\n・**IVは低下が続き、実現ボラを大きく下回る**（12月限ATM IV 35.0% vs 実現ボラ40.8%）。この条件の翌日に大きく動いたのは**下げ10回・上げ2回**（41日中、偏りのp値0.04）。上げた日でも、急な下げへの備えは外さない方がよい。\n・12月SQまでの想定レンジは**56,600〜63,500**（12月限ATM付近のIV約33%から見た1σ）。日経VIから見た明日の想定値幅は**58,980〜61,160**。\n\n先物の動き（方向の判断材料：上記のIV条件のみ）：\n・mini +14,726（12月限+14,199）、ラージ+2,213（12月限+2,023）。上昇日に建玉が増えた（新規の買い）。ただし、この形の翌日の方向に過去の偏りはない（39日中、大きな上げ3回・下げ5回、p値0.73）。\n・TOPIXは12月限−986・3月限+2,093と、ロールが進んでいる。\n・週次の参加者別建玉（11/27時点）：ラージは海外Net −24,091。\n・先物ベーシス（JPXの清算値段から）：+159（+0.26%）。\n・地合いの判定は割れた：A −1.06（転換点62,008）、B +1.14（転換点57,144、現値はプット側＝落ち着きやすい）、B2 −2.81（転換点65,637）。\n・前日比±2%以上の翌日に反対方向へ動いたのは57%（51回中29回）で、方向を書く基準（±3%以上）には届かない。\n\n押し目買い・戻り売りの水準：\n| 水準 | 価格 | 根拠 |\n|---|---|---|\n| 上の抵抗 | **62,000〜63,500** | ゼロガンマA 62,008、C62,000（4,140）・C63,000（4,327）、ボリンジャー+2σ 63,509、1σ上限63,546 |\n| 上値の目安 | 61,000〜61,600 | C61,000（+155）、ボリンジャー+1σ 61,626、明日の想定上限61,163 |\n| 中心（引き寄せ） | **60,000** | P60,000（18,182）・C60,000（14,097）、MaxPain 60,000 |\n| 押し目買い候補 | 58,000〜59,000 | P59,000（3,565、+459）・P58,000（4,544、+186）、明日の想定下限58,978 |\n| 強い下値支持 | **55,000〜56,000** | P55,000（7,664）・P56,000（4,040）、ボリンジャー−2σ 55,980 |\n\nOP売りのエッジ：\n・**IV < 実現ボラ**（35.0% vs 40.8%、差−5.8pt）。オプションは値動きに比べて安い。売り手に有利な局面ではない。\n・同じくらいの確率なら、プットとコールの値段はほぼ同じ：P56,000（OTM確率83%、340円）とC63,000（81%、400円）。スキューは14.5→12.5ptに縮小。\n| 候補（12月限） | SQ時OTM確率 | 理論価格 | 建玉 |\n|---|---|---|---|\n| P57,000 | 77% | 510円 | 3,095 |\n| P56,000 | 83% | 340円 | 4,040 |\n| C63,000 | 81% | 400円 | 4,327 |\n| C64,000 | 88% | 231円 | 2,879 |\n| C65,000 | 92% | 128円 | 6,111 |\n・SQに向けて60,000付近に引き寄せられやすい構図で、上下とも外側の売り（P56,000以下・C63,000以上）は組みやすい。ただしIVが安いので、受け取れる値段は小さい。\n※OTM確率は12月限の各行使価格のIV（残存11日）から計算した理論値で、実際の確率を保証するものではない。\n\n注目点（判定用。期限つき）：\n・① 明日（12/1）の終値は、日経VIから見た想定値幅（58,980〜61,160）の内側に収まる。\n・② SQ（12/11）の前日まで、終値は58,500〜61,500の範囲で推移する（60,000への引き寄せ）。\n・③ SQまでに終値で61,600を超えたら、その後SQまでに62,000〜63,000まで上がる。\n・④ SQまでに終値で58,000を割ったら、その後SQまでに56,500まで下がる。\n\n▼詳細\n\n| 指標（12月限） | 11/30 | 11/27 |\n|---|---|---|\n| 日経VI | 28.76 | 28.91 |\n| ATM IV | 35.03% | 37.05% |\n| 実現ボラ（HV20日） | 40.82% | 40.03% |\n| スキュー | 12.45pt | 14.54pt |\n| PCR（出来高 / 建玉） | 2.14 / 1.73 | 1.90 / 1.73 |\n| GEX A / B / B2 | −1.06 / +1.14 / −2.81 | −1.58 / −1.01 / −1.62 |\n| ゼロガンマ A / B / B2 | 62,008 / 57,144 / 65,637 | 61,919 / 61,536 / なし |\n| MaxPain | 60,000 | 60,000 |\n| 先物ベーシス | +159（+0.26%） | +119（+0.20%） |\n\n建玉の動き：12月限はP40,000 −871、P53,000 +672、P43,000 −626、P59,000 +459、P52,000 +429、C59,750 −386、P54,000 +261、C60,000 −240、C64,000 +207、P58,000 +186、C59,500 −176、P53,500 +174、C61,000 +155。1月限はP52,000 +717、P30,000 +660、P54,000 +442、C60,000 +321。\n\n大口手口（J-NET）：C60,000でバークレイズ600、ＡＢＮ500、ＢＮＰ400、ＵＢＳ200、みずほ100（計1,800枚だが建玉は−240で、新規としてはほぼ残らず）。P60,000でバークレイズ400、野村100。\n\n値動き：始値59,290、高値60,089、安値59,279、終値60,071（ほぼ高値引け）。\n\n自己照合（11/27の注視点）：\n・① △ 「59,500〜60,000を超えると11/20の急落を全部取り戻し、C60,000の買い戻しが加われば61,500〜61,900まで伸びうる」→ 終値60,071で急落前の水準を回復した。ただしC60,000の建玉は−240にとどまり買い戻しの加速は見られず、高値は60,089で61,500には届いていない。\n・② ○ 「先物の方向は中立〜やや強め」→ +2.32%と上げた。\n・③ － 「57,500を割ると56,400の二番底を再び試しやすい」→ 条件（57,500割れ）が起きなかった。安値は59,279。\n・④ － 「SQに向けて60,000付近への引き寄せが働くか」→ 確認項目で予想ではない。終値は60,071と60,000のすぐ上。\n\n自己照合（11/26の注視点・持ち越し）：\n・① ○ 「58,000を終値で回復すると、59,000〜60,000へ戻りやすい」→ 11/27に終値58,711で条件が成立し、11/30に終値60,071まで戻った。",
+  "s08_source": "manual"
 }
