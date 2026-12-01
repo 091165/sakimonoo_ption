@@ -1,7 +1,7 @@
 {
   "nikkei_close": 60355.85,
   "nikkei_spot": 60355.85,
-  "futures_close": 60800.0,
+  "futures_close": 60810.0,
   "futures_source": "yahoo:NIY=F",
   "basis": 14,
   "basis_signal": "コンタンゴ（先物プレミアム）",
@@ -11,7 +11,7 @@
   "vi_source": "nikkei",
   "vi_date": "2026-12-01",
   "source": "ohlc_history",
-  "timestamp": "2026-12-01T11:01:26.957098",
+  "timestamp": "2026-12-01T11:03:57.357396",
   "ohlc_history": [
     {
       "date": "2026-10-26",
