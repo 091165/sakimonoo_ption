@@ -1519,26 +1519,9 @@
         "call_total": -713.0,
         "significance": 1999.0,
         "is_new": false,
-        "deltas": {
-          "58500": {
-            "put": 412.0,
-            "call": -385.0
-          },
-          "58625": {
-            "put": 0,
-            "call": 2.0
-          },
-          "58750": {
-            "put": 27.0,
-            "call": 8.0
-          },
-          "58875": {
-            "put": 4.0,
-            "call": 1.0
-          }
-        },
-        "put_total_delta": 443.0,
-        "call_total_delta": -374.0
+        "deltas": {},
+        "put_total_delta": 0.0,
+        "call_total_delta": 0.0
       },
       {
         "name": "バークレイズ証券",
@@ -1579,18 +1562,9 @@
         "call_total": 1149.0,
         "significance": 1977.0,
         "is_new": false,
-        "deltas": {
-          "58500": {
-            "put": -199.0,
-            "call": -2.0
-          },
-          "58750": {
-            "put": 12.0,
-            "call": 0
-          }
-        },
-        "put_total_delta": -187.0,
-        "call_total_delta": -2.0
+        "deltas": {},
+        "put_total_delta": 0.0,
+        "call_total_delta": 0.0
       },
       {
         "name": "ゴールドマン証券",
@@ -1631,14 +1605,9 @@
         "call_total": 445.0,
         "significance": 1490.0,
         "is_new": false,
-        "deltas": {
-          "58500": {
-            "put": -299.0,
-            "call": 150.0
-          }
-        },
-        "put_total_delta": -299.0,
-        "call_total_delta": 150.0
+        "deltas": {},
+        "put_total_delta": 0.0,
+        "call_total_delta": 0.0
       },
       {
         "name": "ビーオブエー証券",
@@ -1679,14 +1648,9 @@
         "call_total": -549.0,
         "significance": 1224.0,
         "is_new": false,
-        "deltas": {
-          "58500": {
-            "put": 0,
-            "call": 1.0
-          }
-        },
+        "deltas": {},
         "put_total_delta": 0.0,
-        "call_total_delta": 1.0
+        "call_total_delta": 0.0
       },
       {
         "name": "ＢＮＰパリバ証券",
@@ -1727,18 +1691,9 @@
         "call_total": -649.0,
         "significance": 900.0,
         "is_new": false,
-        "deltas": {
-          "58500": {
-            "put": 300.0,
-            "call": -195.0
-          },
-          "58750": {
-            "put": 38.0,
-            "call": 1.0
-          }
-        },
-        "put_total_delta": 338.0,
-        "call_total_delta": -194.0
+        "deltas": {},
+        "put_total_delta": 0.0,
+        "call_total_delta": 0.0
       },
       {
         "name": "サスケハナ・ホンコン",
@@ -1779,14 +1734,9 @@
         "call_total": 500.0,
         "significance": 700.0,
         "is_new": false,
-        "deltas": {
-          "58500": {
-            "put": 200.0,
-            "call": 400.0
-          }
-        },
-        "put_total_delta": 200.0,
-        "call_total_delta": 400.0
+        "deltas": {},
+        "put_total_delta": 0.0,
+        "call_total_delta": 0.0
       },
       {
         "name": "ＵＢＳ証券",
@@ -1827,14 +1777,9 @@
         "call_total": -251.0,
         "significance": 379.0,
         "is_new": false,
-        "deltas": {
-          "58500": {
-            "put": 73.0,
-            "call": -60.0
-          }
-        },
-        "put_total_delta": 73.0,
-        "call_total_delta": -60.0
+        "deltas": {},
+        "put_total_delta": 0.0,
+        "call_total_delta": 0.0
       },
       {
         "name": "ＪＰモルガン証券",
@@ -1875,26 +1820,9 @@
         "call_total": -123.0,
         "significance": 288.0,
         "is_new": false,
-        "deltas": {
-          "58500": {
-            "put": -542.0,
-            "call": 125.0
-          },
-          "58625": {
-            "put": -1.0,
-            "call": -1.0
-          },
-          "58750": {
-            "put": -34.0,
-            "call": -7.0
-          },
-          "58875": {
-            "put": -4.0,
-            "call": -2.0
-          }
-        },
-        "put_total_delta": -581.0,
-        "call_total_delta": 115.0
+        "deltas": {},
+        "put_total_delta": 0.0,
+        "call_total_delta": 0.0
       },
       {
         "name": "モルガンＭＵＦＧ証券",
@@ -1935,22 +1863,9 @@
         "call_total": 74.0,
         "significance": 273.0,
         "is_new": false,
-        "deltas": {
-          "58500": {
-            "put": 272.0,
-            "call": -56.0
-          },
-          "58625": {
-            "put": 1.0,
-            "call": 0
-          },
-          "58750": {
-            "put": -25.0,
-            "call": 0
-          }
-        },
-        "put_total_delta": 248.0,
-        "call_total_delta": -56.0
+        "deltas": {},
+        "put_total_delta": 0.0,
+        "call_total_delta": 0.0
       },
       {
         "name": "ドイツ証券",
@@ -2034,14 +1949,9 @@
         "call_total": 110.0,
         "significance": 155.0,
         "is_new": false,
-        "deltas": {
-          "58500": {
-            "put": -200.0,
-            "call": 100.0
-          }
-        },
-        "put_total_delta": -200.0,
-        "call_total_delta": 100.0
+        "deltas": {},
+        "put_total_delta": 0.0,
+        "call_total_delta": 0.0
       },
       {
         "name": "大和証券",
@@ -2168,14 +2078,9 @@
         "call_total": 50.0,
         "significance": 69.0,
         "is_new": false,
-        "deltas": {
-          "58500": {
-            "put": 0,
-            "call": -50.0
-          }
-        },
+        "deltas": {},
         "put_total_delta": 0.0,
-        "call_total_delta": -50.0
+        "call_total_delta": 0.0
       },
       {
         "name": "ＳＢＩ証券",
@@ -2216,14 +2121,9 @@
         "call_total": -27.0,
         "significance": 52.0,
         "is_new": false,
-        "deltas": {
-          "58500": {
-            "put": 1.0,
-            "call": -9.0
-          }
-        },
-        "put_total_delta": 1.0,
-        "call_total_delta": -9.0
+        "deltas": {},
+        "put_total_delta": 0.0,
+        "call_total_delta": 0.0
       },
       {
         "name": "野村証券",
@@ -2264,13 +2164,8 @@
         "call_total": 0,
         "significance": 42.0,
         "is_new": false,
-        "deltas": {
-          "58750": {
-            "put": -17.0,
-            "call": 0
-          }
-        },
-        "put_total_delta": -17.0,
+        "deltas": {},
+        "put_total_delta": 0.0,
         "call_total_delta": 0
       },
       {
@@ -2312,14 +2207,9 @@
         "call_total": -10.0,
         "significance": 10.0,
         "is_new": false,
-        "deltas": {
-          "58500": {
-            "put": -10.0,
-            "call": -20.0
-          }
-        },
-        "put_total_delta": -10.0,
-        "call_total_delta": -20.0
+        "deltas": {},
+        "put_total_delta": 0.0,
+        "call_total_delta": 0.0
       },
       {
         "name": "ＨＳＢＣ証券",
@@ -2360,13 +2250,8 @@
         "call_total": 0,
         "significance": 10.0,
         "is_new": false,
-        "deltas": {
-          "58500": {
-            "put": -4.0,
-            "call": 0
-          }
-        },
-        "put_total_delta": -4.0,
+        "deltas": {},
+        "put_total_delta": 0.0,
         "call_total_delta": 0
       },
       {
@@ -2408,22 +2293,9 @@
         "call_total": -9.0,
         "significance": 10.0,
         "is_new": false,
-        "deltas": {
-          "58500": {
-            "put": 0,
-            "call": -3.0
-          },
-          "58625": {
-            "put": 0,
-            "call": -1.0
-          },
-          "58750": {
-            "put": -1.0,
-            "call": -1.0
-          }
-        },
-        "put_total_delta": -1.0,
-        "call_total_delta": -5.0
+        "deltas": {},
+        "put_total_delta": 0.0,
+        "call_total_delta": 0.0
       },
       {
         "name": "三菱ＵＦＪｅスマート",
@@ -2464,13 +2336,8 @@
         "call_total": -4.0,
         "significance": 5.0,
         "is_new": false,
-        "deltas": {
-          "58500": {
-            "put": -4.0,
-            "call": 0
-          }
-        },
-        "put_total_delta": -4.0,
+        "deltas": {},
+        "put_total_delta": 0.0,
         "call_total_delta": 0.0
       },
       {
@@ -2512,22 +2379,9 @@
         "call_total": 2.0,
         "significance": 4.0,
         "is_new": false,
-        "deltas": {
-          "58500": {
-            "put": 1.0,
-            "call": -1.0
-          },
-          "58750": {
-            "put": 0,
-            "call": -1.0
-          },
-          "58875": {
-            "put": 0,
-            "call": 1.0
-          }
-        },
-        "put_total_delta": 1.0,
-        "call_total_delta": -1.0
+        "deltas": {},
+        "put_total_delta": 0.0,
+        "call_total_delta": 0.0
       },
       {
         "name": "マネックス証券",
@@ -2568,14 +2422,9 @@
         "call_total": 3.0,
         "significance": 3.0,
         "is_new": false,
-        "deltas": {
-          "58500": {
-            "put": 0,
-            "call": 5.0
-          }
-        },
+        "deltas": {},
         "put_total_delta": 0,
-        "call_total_delta": 5.0
+        "call_total_delta": 0.0
       },
       {
         "name": "インタラクティブ証券",
@@ -2630,7 +2479,8 @@
           "nk225_mini": 0,
           "topix": 0,
           "direction": "OP専業",
-          "summary": ""
+          "summary": "",
+          "nk225_large_delta": 0
         },
         "positions": {
           "58500": {
@@ -2657,9 +2507,12 @@
         "put_total": -1.0,
         "call_total": 0,
         "significance": 1.0,
-        "is_new": true
+        "is_new": false,
+        "deltas": {},
+        "put_total_delta": 0.0,
+        "call_total_delta": 0
       }
     ],
-    "prev_date": "20261203"
+    "prev_date": "20261204"
   }
 }
