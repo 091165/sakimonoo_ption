@@ -4,48 +4,53 @@
       "sellers": [
         {
           "name": "ＨＳＢＣ証券",
-          "volume": 30241.0,
+          "volume": 29908.0,
           "category": "eu"
         },
         {
           "name": "みずほ証券",
-          "volume": 15631.0,
+          "volume": 15964.0,
           "category": "domestic"
         },
         {
           "name": "モルガンＭＵＦＧ証券",
-          "volume": 10966.0,
+          "volume": 12526.0,
           "category": "us"
         },
         {
           "name": "ＡＢＮクリアリン証券",
-          "volume": 7043.0,
+          "volume": 4479.0,
           "category": "hf"
         },
         {
           "name": "三菱ＵＦＪ証券",
-          "volume": 6038.0,
-          "category": "domestic"
-        },
-        {
-          "name": "ＳＢＩ証券",
-          "volume": 2550.0,
+          "volume": 4170.0,
           "category": "domestic"
         },
         {
           "name": "ビーオブエー証券",
-          "volume": 2244.0,
+          "volume": 3060.0,
           "category": "us"
+        },
+        {
+          "name": "ＳＢＩ証券",
+          "volume": 1745.0,
+          "category": "domestic"
         },
         {
           "name": "ゴールドマン証券",
-          "volume": 873.0,
+          "volume": 541.0,
           "category": "us"
         },
         {
-          "name": "フィリップ・キャ証券",
-          "volume": 869.0,
-          "category": "hf"
+          "name": "日産証券",
+          "volume": 515.0,
+          "category": "domestic"
+        },
+        {
+          "name": "ＵＢＳ証券",
+          "volume": 479.0,
+          "category": "eu"
         },
         {
           "name": "ナティクシス証券",
@@ -53,314 +58,299 @@
           "category": "eu"
         },
         {
-          "name": "日産証券",
-          "volume": 276.0,
-          "category": "domestic"
+          "name": "フィリップ・キャ証券",
+          "volume": 323.0,
+          "category": "hf"
         },
         {
           "name": "インタラクティブ証券",
-          "volume": 221.0,
+          "volume": 234.0,
           "category": "hf"
         },
         {
           "name": "立花証券",
-          "volume": 77.0,
+          "volume": 129.0,
           "category": "domestic"
         },
         {
-          "name": "広田証券",
-          "volume": 37.0,
-          "category": "domestic"
-        },
-        {
-          "name": "光世証券",
-          "volume": 34.0,
+          "name": "岡三証券",
+          "volume": 30.0,
           "category": "domestic"
         }
       ],
       "buyers": [
         {
           "name": "野村証券",
-          "volume": 41217.0,
+          "volume": 40619.0,
           "category": "domestic"
         },
         {
-          "name": "ＢＮＰパリバ証券",
-          "volume": 6371.0,
-          "category": "hf"
+          "name": "ＪＰモルガン証券",
+          "volume": 5829.0,
+          "category": "us"
         },
         {
           "name": "バークレイズ証券",
-          "volume": 5823.0,
+          "volume": 5793.0,
           "category": "eu"
         },
         {
           "name": "ドイツ証券",
-          "volume": 5727.0,
+          "volume": 5013.0,
           "category": "eu"
         },
         {
-          "name": "ＪＰモルガン証券",
-          "volume": 4801.0,
-          "category": "us"
-        },
-        {
           "name": "ＳＭＢＣ日興証券",
-          "volume": 4666.0,
+          "volume": 4985.0,
           "category": "domestic"
         },
         {
+          "name": "ＢＮＰパリバ証券",
+          "volume": 4522.0,
+          "category": "hf"
+        },
+        {
           "name": "ソシエテＧ証券",
-          "volume": 2421.0,
+          "volume": 3460.0,
           "category": "eu"
         },
         {
           "name": "大和証券",
-          "volume": 2320.0,
+          "volume": 1957.0,
           "category": "domestic"
         },
         {
           "name": "シティグループ証券",
-          "volume": 2050.0,
+          "volume": 1762.0,
           "category": "us"
         },
         {
-          "name": "ＵＢＳ証券",
-          "volume": 1437.0,
-          "category": "eu"
-        },
-        {
-          "name": "サスケハナ・ホンコン",
-          "volume": 186.0,
-          "category": "hf"
+          "name": "東海東京証券",
+          "volume": 202.0,
+          "category": "domestic"
         },
         {
           "name": "松井証券",
-          "volume": 162.0,
+          "volume": 172.0,
           "category": "domestic"
+        },
+        {
+          "name": "サスケハナ・ホンコン",
+          "volume": 146.0,
+          "category": "hf"
         },
         {
           "name": "三菱ＵＦＪｅスマート",
-          "volume": 131.0,
-          "category": "domestic"
-        },
-        {
-          "name": "東海東京証券",
-          "volume": 120.0,
+          "volume": 42.0,
           "category": "domestic"
         },
         {
           "name": "マネックス証券",
-          "volume": 52.0,
+          "volume": 36.0,
           "category": "other"
+        },
+        {
+          "name": "楽天証券",
+          "volume": 32.0,
+          "category": "domestic"
         }
       ],
-      "overseas_net": -24091.0,
-      "domestic_net": 24025.0
+      "overseas_net": -25475.0,
+      "domestic_net": 25492.0
     },
     "nk225_mini": {
       "sellers": [
         {
           "name": "ソシエテＧ証券",
-          "volume": 31676.0,
+          "volume": 33061.0,
           "category": "eu"
         },
         {
           "name": "ＢＮＰパリバ証券",
-          "volume": 30503.0,
+          "volume": 31856.0,
           "category": "hf"
         },
         {
+          "name": "ＡＢＮクリアリン証券",
+          "volume": 20292.0,
+          "category": "hf"
+        },
+        {
+          "name": "ゴールドマン証券",
+          "volume": 16924.0,
+          "category": "us"
+        },
+        {
           "name": "野村証券",
-          "volume": 19251.0,
+          "volume": 11253.0,
+          "category": "domestic"
+        },
+        {
+          "name": "大和証券",
+          "volume": 9788.0,
           "category": "domestic"
         },
         {
           "name": "ＪＰモルガン証券",
-          "volume": 16253.0,
+          "volume": 4903.0,
           "category": "us"
-        },
-        {
-          "name": "ゴールドマン証券",
-          "volume": 15663.0,
-          "category": "us"
-        },
-        {
-          "name": "大和証券",
-          "volume": 10952.0,
-          "category": "domestic"
-        },
-        {
-          "name": "モルガンＭＵＦＧ証券",
-          "volume": 3731.0,
-          "category": "us"
-        },
-        {
-          "name": "安藤証券",
-          "volume": 814.0,
-          "category": "domestic"
-        },
-        {
-          "name": "フィリップ・キャ証券",
-          "volume": 568.0,
-          "category": "hf"
         },
         {
           "name": "サスケハナ・ホンコン",
-          "volume": 493.0,
+          "volume": 3232.0,
           "category": "hf"
         },
         {
           "name": "東海東京証券",
-          "volume": 467.0,
+          "volume": 2172.0,
+          "category": "domestic"
+        },
+        {
+          "name": "フィリップ・キャ証券",
+          "volume": 655.0,
+          "category": "hf"
+        },
+        {
+          "name": "安藤証券",
+          "volume": 525.0,
           "category": "domestic"
         },
         {
           "name": "ＳＭＢＣ日興証券",
-          "volume": 401.0,
+          "volume": 481.0,
           "category": "domestic"
         },
         {
-          "name": "豊証券",
-          "volume": 64.0,
-          "category": "domestic"
+          "name": "ドイツ証券",
+          "volume": 112.0,
+          "category": "eu"
         },
         {
-          "name": "山和証券",
-          "volume": 57.0,
-          "category": "other"
+          "name": "インタラクティブ証券",
+          "volume": 112.0,
+          "category": "hf"
         },
         {
-          "name": "広田証券",
-          "volume": 41.0,
+          "name": "光世証券",
+          "volume": 43.0,
           "category": "domestic"
         }
       ],
       "buyers": [
         {
           "name": "ビーオブエー証券",
-          "volume": 33609.0,
+          "volume": 35819.0,
           "category": "us"
         },
         {
           "name": "バークレイズ証券",
-          "volume": 23276.0,
+          "volume": 24421.0,
           "category": "eu"
         },
         {
-          "name": "みずほ証券",
-          "volume": 14505.0,
+          "name": "日産証券",
+          "volume": 17486.0,
           "category": "domestic"
         },
         {
-          "name": "日産証券",
-          "volume": 13398.0,
+          "name": "みずほ証券",
+          "volume": 14840.0,
           "category": "domestic"
         },
         {
           "name": "ＨＳＢＣ証券",
-          "volume": 12198.0,
+          "volume": 12887.0,
           "category": "eu"
         },
         {
-          "name": "ＡＢＮクリアリン証券",
-          "volume": 11940.0,
-          "category": "hf"
+          "name": "シティグループ証券",
+          "volume": 6491.0,
+          "category": "us"
+        },
+        {
+          "name": "モルガンＭＵＦＧ証券",
+          "volume": 6115.0,
+          "category": "us"
         },
         {
           "name": "ＵＢＳ証券",
-          "volume": 6212.0,
+          "volume": 5853.0,
           "category": "eu"
         },
         {
           "name": "三菱ＵＦＪ証券",
-          "volume": 3676.0,
+          "volume": 3671.0,
           "category": "domestic"
-        },
-        {
-          "name": "シティグループ証券",
-          "volume": 3438.0,
-          "category": "us"
         },
         {
           "name": "ＳＢＩ証券",
-          "volume": 3345.0,
-          "category": "domestic"
-        },
-        {
-          "name": "インタラクティブ証券",
-          "volume": 1421.0,
-          "category": "hf"
-        },
-        {
-          "name": "三菱ＵＦＪｅスマート",
-          "volume": 1139.0,
+          "volume": 3308.0,
           "category": "domestic"
         },
         {
           "name": "松井証券",
-          "volume": 1102.0,
+          "volume": 1584.0,
+          "category": "domestic"
+        },
+        {
+          "name": "三菱ＵＦＪｅスマート",
+          "volume": 1069.0,
           "category": "domestic"
         },
         {
           "name": "楽天証券",
-          "volume": 689.0,
+          "volume": 1037.0,
           "category": "domestic"
         },
         {
           "name": "マネックス証券",
-          "volume": 464.0,
+          "volume": 607.0,
           "category": "other"
+        },
+        {
+          "name": "広田証券",
+          "volume": 128.0,
+          "category": "domestic"
         }
       ],
-      "overseas_net": -6793.0,
-      "domestic_net": 6271.0
+      "overseas_net": -19561.0,
+      "domestic_net": 19468.0
     },
     "topix": {
       "sellers": [
         {
           "name": "ＢＮＰパリバ証券",
-          "volume": 22819.0,
+          "volume": 25500.0,
           "category": "hf"
         },
         {
           "name": "ＨＳＢＣ証券",
-          "volume": 18257.0,
+          "volume": 14783.0,
           "category": "eu"
         },
         {
           "name": "ＵＢＳ証券",
-          "volume": 14535.0,
+          "volume": 13434.0,
           "category": "eu"
         },
         {
           "name": "みずほ証券",
-          "volume": 8957.0,
+          "volume": 10078.0,
           "category": "domestic"
         },
         {
           "name": "ＳＢＩ証券",
-          "volume": 5170.0,
+          "volume": 5062.0,
           "category": "domestic"
         },
         {
           "name": "三菱ＵＦＪ証券",
-          "volume": 4591.0,
-          "category": "domestic"
-        },
-        {
-          "name": "バークレイズ証券",
-          "volume": 3327.0,
-          "category": "eu"
-        },
-        {
-          "name": "野村証券",
-          "volume": 3009.0,
+          "volume": 4010.0,
           "category": "domestic"
         },
         {
           "name": "大和証券",
-          "volume": 2888.0,
+          "volume": 3562.0,
           "category": "domestic"
         },
         {
@@ -369,442 +359,270 @@
           "category": "domestic"
         },
         {
-          "name": "サスケハナ・ホンコン",
-          "volume": 797.0,
-          "category": "hf"
-        },
-        {
           "name": "ＡＢＮクリアリン証券",
-          "volume": 633.0,
+          "volume": 1063.0,
           "category": "hf"
         },
         {
-          "name": "インタラクティブ証券",
-          "volume": 276.0,
+          "name": "サスケハナ・ホンコン",
+          "volume": 786.0,
           "category": "hf"
         },
         {
-          "name": "東海東京証券",
-          "volume": 86.0,
+          "name": "日産証券",
+          "volume": 537.0,
           "category": "domestic"
         },
         {
-          "name": "三田証券",
-          "volume": 13.0,
+          "name": "野村証券",
+          "volume": 370.0,
+          "category": "domestic"
+        },
+        {
+          "name": "インタラクティブ証券",
+          "volume": 308.0,
+          "category": "hf"
+        },
+        {
+          "name": "広田証券",
+          "volume": 41.0,
+          "category": "domestic"
+        },
+        {
+          "name": "東海東京証券",
+          "volume": 39.0,
           "category": "domestic"
         }
       ],
       "buyers": [
         {
           "name": "モルガンＭＵＦＧ証券",
-          "volume": 31737.0,
-          "category": "us"
-        },
-        {
-          "name": "ＪＰモルガン証券",
-          "volume": 15065.0,
-          "category": "us"
-        },
-        {
-          "name": "ビーオブエー証券",
-          "volume": 11134.0,
+          "volume": 27162.0,
           "category": "us"
         },
         {
           "name": "ゴールドマン証券",
-          "volume": 9848.0,
+          "volume": 14161.0,
           "category": "us"
         },
         {
-          "name": "ドイツ証券",
-          "volume": 8136.0,
-          "category": "eu"
+          "name": "ビーオブエー証券",
+          "volume": 10067.0,
+          "category": "us"
+        },
+        {
+          "name": "シティグループ証券",
+          "volume": 8699.0,
+          "category": "us"
         },
         {
           "name": "ソシエテＧ証券",
-          "volume": 8132.0,
+          "volume": 7645.0,
+          "category": "eu"
+        },
+        {
+          "name": "ドイツ証券",
+          "volume": 7388.0,
+          "category": "eu"
+        },
+        {
+          "name": "バークレイズ証券",
+          "volume": 4221.0,
           "category": "eu"
         },
         {
           "name": "ＳＭＢＣ日興証券",
-          "volume": 1693.0,
+          "volume": 818.0,
           "category": "domestic"
         },
         {
-          "name": "シティグループ証券",
-          "volume": 421.0,
+          "name": "ＪＰモルガン証券",
+          "volume": 373.0,
           "category": "us"
         },
         {
           "name": "松井証券",
-          "volume": 178.0,
+          "volume": 171.0,
           "category": "domestic"
         },
         {
           "name": "三菱ＵＦＪｅスマート",
-          "volume": 141.0,
-          "category": "domestic"
-        },
-        {
-          "name": "日産証券",
-          "volume": 73.0,
-          "category": "domestic"
-        },
-        {
-          "name": "広田証券",
-          "volume": 33.0,
+          "volume": 132.0,
           "category": "domestic"
         },
         {
           "name": "フィリップ・キャ証券",
           "volume": 29.0,
           "category": "hf"
-        },
-        {
-          "name": "山和証券",
-          "volume": 2.0,
-          "category": "other"
-        },
-        {
-          "name": "安藤証券",
-          "volume": 1.0,
-          "category": "domestic"
         }
       ],
-      "overseas_net": 23858.0,
-      "domestic_net": -23833.0
+      "overseas_net": 23871.0,
+      "domestic_net": -23818.0
     }
   },
   "options": {
-    "ＪＰモルガン証券": {
-      "category": "us",
-      "category_label": "米系",
-      "put_sell": 581.0,
-      "put_buy": 416.0,
-      "put_net": -165.0,
-      "call_sell": 248.0,
-      "call_buy": 125.0,
-      "call_net": -123.0,
-      "total_volume": 1370.0,
-      "put_sell_detail": [
-        {
-          "strike": 58500,
-          "volume": 542.0
-        },
-        {
-          "strike": 58750,
-          "volume": 34.0
-        },
-        {
-          "strike": 58875,
-          "volume": 4.0
-        },
-        {
-          "strike": 58625,
-          "volume": 1.0
-        }
-      ],
-      "put_buy_detail": [
-        {
-          "strike": 59000,
-          "volume": 416.0
-        }
-      ],
-      "call_sell_detail": [
-        {
-          "strike": 59000,
-          "volume": 238.0
-        },
-        {
-          "strike": 58750,
-          "volume": 7.0
-        },
-        {
-          "strike": 58875,
-          "volume": 2.0
-        },
-        {
-          "strike": 58625,
-          "volume": 1.0
-        }
-      ],
-      "call_buy_detail": [
-        {
-          "strike": 58500,
-          "volume": 125.0
-        }
-      ]
-    },
     "ＡＢＮクリアリン証券": {
       "category": "hf",
       "category_label": "HF代理",
-      "put_sell": 0,
-      "put_buy": 1286.0,
-      "put_net": 1286.0,
-      "call_sell": 724.0,
-      "call_buy": 11.0,
-      "call_net": -713.0,
-      "total_volume": 2021.0,
-      "put_sell_detail": [],
-      "put_buy_detail": [
-        {
-          "strike": 59000,
-          "volume": 843.0
-        },
-        {
-          "strike": 58500,
-          "volume": 412.0
-        },
-        {
-          "strike": 58750,
-          "volume": 27.0
-        },
-        {
-          "strike": 58875,
-          "volume": 4.0
-        }
-      ],
-      "call_sell_detail": [
-        {
-          "strike": 58500,
-          "volume": 385.0
-        },
-        {
-          "strike": 59000,
-          "volume": 339.0
-        }
-      ],
-      "call_buy_detail": [
-        {
-          "strike": 58750,
-          "volume": 8.0
-        },
-        {
-          "strike": 58625,
-          "volume": 2.0
-        },
-        {
-          "strike": 58875,
-          "volume": 1.0
-        }
-      ]
-    },
-    "サスケハナ・ホンコン": {
-      "category": "hf",
-      "category_label": "HF代理",
-      "put_sell": 400.0,
-      "put_buy": 200.0,
-      "put_net": -200.0,
+      "put_sell": 5027.0,
+      "put_buy": 140.0,
+      "put_net": -4887.0,
       "call_sell": 0,
-      "call_buy": 500.0,
-      "call_net": 500.0,
-      "total_volume": 1100.0,
+      "call_buy": 3462.0,
+      "call_net": 3462.0,
+      "total_volume": 8629.0,
       "put_sell_detail": [
         {
-          "strike": 59000,
-          "volume": 400.0
+          "strike": 60000,
+          "volume": 4962.0
+        },
+        {
+          "strike": 59750,
+          "volume": 65.0
         }
       ],
       "put_buy_detail": [
         {
-          "strike": 58500,
-          "volume": 200.0
+          "strike": 60250,
+          "volume": 73.0
+        },
+        {
+          "strike": 59875,
+          "volume": 45.0
+        },
+        {
+          "strike": 60125,
+          "volume": 22.0
         }
       ],
       "call_sell_detail": [],
       "call_buy_detail": [
         {
-          "strike": 58500,
-          "volume": 400.0
+          "strike": 60000,
+          "volume": 3342.0
         },
         {
-          "strike": 59000,
-          "volume": 100.0
+          "strike": 60125,
+          "volume": 44.0
+        },
+        {
+          "strike": 60250,
+          "volume": 38.0
+        },
+        {
+          "strike": 59750,
+          "volume": 33.0
+        },
+        {
+          "strike": 59875,
+          "volume": 5.0
         }
       ]
     },
-    "ゴールドマン証券": {
+    "ビーオブエー証券": {
       "category": "us",
       "category_label": "米系",
-      "put_sell": 1045.0,
-      "put_buy": 0,
-      "put_net": -1045.0,
-      "call_sell": 0,
-      "call_buy": 445.0,
-      "call_net": 445.0,
-      "total_volume": 1490.0,
-      "put_sell_detail": [
+      "put_sell": 0,
+      "put_buy": 1091.0,
+      "put_net": 1091.0,
+      "call_sell": 909.0,
+      "call_buy": 0,
+      "call_net": -909.0,
+      "total_volume": 2000.0,
+      "put_sell_detail": [],
+      "put_buy_detail": [
         {
-          "strike": 59000,
-          "volume": 746.0
+          "strike": 60000,
+          "volume": 927.0
         },
         {
-          "strike": 58500,
-          "volume": 299.0
+          "strike": 59750,
+          "volume": 142.0
+        },
+        {
+          "strike": 60250,
+          "volume": 22.0
+        }
+      ],
+      "call_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 659.0
+        },
+        {
+          "strike": 59750,
+          "volume": 250.0
+        }
+      ],
+      "call_buy_detail": []
+    },
+    "サスケハナ・ホンコン": {
+      "category": "hf",
+      "category_label": "HF代理",
+      "put_sell": 1074.0,
+      "put_buy": 0,
+      "put_net": -1074.0,
+      "call_sell": 0,
+      "call_buy": 1650.0,
+      "call_net": 1650.0,
+      "total_volume": 2724.0,
+      "put_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 1074.0
         }
       ],
       "put_buy_detail": [],
       "call_sell_detail": [],
       "call_buy_detail": [
         {
-          "strike": 59000,
-          "volume": 295.0
+          "strike": 60000,
+          "volume": 1450.0
         },
         {
-          "strike": 58500,
-          "volume": 150.0
-        }
-      ]
-    },
-    "ＢＮＰパリバ証券": {
-      "category": "hf",
-      "category_label": "HF代理",
-      "put_sell": 87.0,
-      "put_buy": 338.0,
-      "put_net": 251.0,
-      "call_sell": 650.0,
-      "call_buy": 1.0,
-      "call_net": -649.0,
-      "total_volume": 1076.0,
-      "put_sell_detail": [
-        {
-          "strike": 59000,
-          "volume": 87.0
-        }
-      ],
-      "put_buy_detail": [
-        {
-          "strike": 58500,
-          "volume": 300.0
-        },
-        {
-          "strike": 58750,
-          "volume": 38.0
-        }
-      ],
-      "call_sell_detail": [
-        {
-          "strike": 59000,
-          "volume": 455.0
-        },
-        {
-          "strike": 58500,
-          "volume": 195.0
-        }
-      ],
-      "call_buy_detail": [
-        {
-          "strike": 58750,
-          "volume": 1.0
-        }
-      ]
-    },
-    "みずほ証券": {
-      "category": "domestic",
-      "category_label": "国内",
-      "put_sell": 200.0,
-      "put_buy": 155.0,
-      "put_net": -45.0,
-      "call_sell": 0,
-      "call_buy": 110.0,
-      "call_net": 110.0,
-      "total_volume": 465.0,
-      "put_sell_detail": [
-        {
-          "strike": 58500,
+          "strike": 59750,
           "volume": 200.0
-        }
-      ],
-      "put_buy_detail": [
-        {
-          "strike": 59000,
-          "volume": 155.0
-        }
-      ],
-      "call_sell_detail": [],
-      "call_buy_detail": [
-        {
-          "strike": 58500,
-          "volume": 100.0
-        },
-        {
-          "strike": 59000,
-          "volume": 10.0
         }
       ]
     },
     "モルガンＭＵＦＧ証券": {
       "category": "us",
       "category_label": "米系",
-      "put_sell": 74.0,
-      "put_buy": 273.0,
-      "put_net": 199.0,
-      "call_sell": 56.0,
-      "call_buy": 130.0,
-      "call_net": 74.0,
-      "total_volume": 533.0,
+      "put_sell": 130.0,
+      "put_buy": 2179.0,
+      "put_net": 2049.0,
+      "call_sell": 1947.0,
+      "call_buy": 0,
+      "call_net": -1947.0,
+      "total_volume": 4256.0,
       "put_sell_detail": [
         {
-          "strike": 59000,
-          "volume": 49.0
+          "strike": 59750,
+          "volume": 61.0
         },
         {
-          "strike": 58750,
-          "volume": 25.0
-        }
-      ],
-      "put_buy_detail": [
-        {
-          "strike": 58500,
-          "volume": 272.0
-        },
-        {
-          "strike": 58625,
-          "volume": 1.0
-        }
-      ],
-      "call_sell_detail": [
-        {
-          "strike": 58500,
-          "volume": 56.0
-        }
-      ],
-      "call_buy_detail": [
-        {
-          "strike": 59000,
-          "volume": 130.0
-        }
-      ]
-    },
-    "ＵＢＳ証券": {
-      "category": "eu",
-      "category_label": "欧系",
-      "put_sell": 0,
-      "put_buy": 128.0,
-      "put_net": 128.0,
-      "call_sell": 251.0,
-      "call_buy": 0,
-      "call_net": -251.0,
-      "total_volume": 379.0,
-      "put_sell_detail": [],
-      "put_buy_detail": [
-        {
-          "strike": 58500,
-          "volume": 73.0
-        },
-        {
-          "strike": 59000,
+          "strike": 60250,
           "volume": 55.0
+        },
+        {
+          "strike": 60125,
+          "volume": 12.0
+        },
+        {
+          "strike": 59875,
+          "volume": 2.0
+        }
+      ],
+      "put_buy_detail": [
+        {
+          "strike": 60000,
+          "volume": 2179.0
         }
       ],
       "call_sell_detail": [
         {
-          "strike": 59000,
-          "volume": 191.0
-        },
-        {
-          "strike": 58500,
-          "volume": 60.0
+          "strike": 60000,
+          "volume": 1947.0
         }
       ],
       "call_buy_detail": []
@@ -812,106 +630,669 @@
     "バークレイズ証券": {
       "category": "eu",
       "category_label": "欧系",
-      "put_sell": 840.0,
-      "put_buy": 12.0,
-      "put_net": -828.0,
-      "call_sell": 2.0,
-      "call_buy": 1151.0,
-      "call_net": 1149.0,
-      "total_volume": 2005.0,
-      "put_sell_detail": [
-        {
-          "strike": 59000,
-          "volume": 641.0
-        },
-        {
-          "strike": 58500,
-          "volume": 199.0
-        }
-      ],
-      "put_buy_detail": [
-        {
-          "strike": 58750,
-          "volume": 12.0
-        }
-      ],
-      "call_sell_detail": [
-        {
-          "strike": 58500,
-          "volume": 2.0
-        }
-      ],
-      "call_buy_detail": [
-        {
-          "strike": 59000,
-          "volume": 1151.0
-        }
-      ]
-    },
-    "ＳＭＢＣ日興証券": {
-      "category": "domestic",
-      "category_label": "国内",
-      "put_sell": 10.0,
-      "put_buy": 10.0,
-      "put_net": 0.0,
-      "call_sell": 20.0,
-      "call_buy": 10.0,
-      "call_net": -10.0,
-      "total_volume": 50.0,
-      "put_sell_detail": [
-        {
-          "strike": 58500,
-          "volume": 10.0
-        }
-      ],
-      "put_buy_detail": [
-        {
-          "strike": 59000,
-          "volume": 10.0
-        }
-      ],
-      "call_sell_detail": [
-        {
-          "strike": 58500,
-          "volume": 20.0
-        }
-      ],
-      "call_buy_detail": [
-        {
-          "strike": 59000,
-          "volume": 10.0
-        }
-      ]
-    },
-    "ソシエテＧ証券": {
-      "category": "eu",
-      "category_label": "欧系",
       "put_sell": 0,
-      "put_buy": 19.0,
-      "put_net": 19.0,
-      "call_sell": 50.0,
-      "call_buy": 100.0,
-      "call_net": 50.0,
-      "total_volume": 169.0,
+      "put_buy": 912.0,
+      "put_net": 912.0,
+      "call_sell": 46.0,
+      "call_buy": 139.0,
+      "call_net": 93.0,
+      "total_volume": 1097.0,
       "put_sell_detail": [],
       "put_buy_detail": [
         {
-          "strike": 59000,
-          "volume": 19.0
+          "strike": 60000,
+          "volume": 876.0
+        },
+        {
+          "strike": 60250,
+          "volume": 34.0
+        },
+        {
+          "strike": 59750,
+          "volume": 2.0
         }
       ],
       "call_sell_detail": [
         {
-          "strike": 58500,
+          "strike": 60250,
+          "volume": 46.0
+        }
+      ],
+      "call_buy_detail": [
+        {
+          "strike": 60000,
+          "volume": 126.0
+        },
+        {
+          "strike": 59750,
+          "volume": 13.0
+        }
+      ]
+    },
+    "野村証券": {
+      "category": "domestic",
+      "category_label": "国内",
+      "put_sell": 729.0,
+      "put_buy": 0,
+      "put_net": -729.0,
+      "call_sell": 210.0,
+      "call_buy": 10.0,
+      "call_net": -200.0,
+      "total_volume": 949.0,
+      "put_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 729.0
+        }
+      ],
+      "put_buy_detail": [],
+      "call_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 160.0
+        },
+        {
+          "strike": 59750,
           "volume": 50.0
         }
       ],
       "call_buy_detail": [
         {
-          "strike": 59000,
+          "strike": 60250,
+          "volume": 10.0
+        }
+      ]
+    },
+    "ＢＮＰパリバ証券": {
+      "category": "hf",
+      "category_label": "HF代理",
+      "put_sell": 1442.0,
+      "put_buy": 9.0,
+      "put_net": -1433.0,
+      "call_sell": 2.0,
+      "call_buy": 1559.0,
+      "call_net": 1557.0,
+      "total_volume": 3012.0,
+      "put_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 1442.0
+        }
+      ],
+      "put_buy_detail": [
+        {
+          "strike": 60250,
+          "volume": 8.0
+        },
+        {
+          "strike": 59875,
+          "volume": 1.0
+        }
+      ],
+      "call_sell_detail": [
+        {
+          "strike": 59875,
+          "volume": 2.0
+        }
+      ],
+      "call_buy_detail": [
+        {
+          "strike": 60000,
+          "volume": 1492.0
+        },
+        {
+          "strike": 59750,
+          "volume": 67.0
+        }
+      ]
+    },
+    "ＵＢＳ証券": {
+      "category": "eu",
+      "category_label": "欧系",
+      "put_sell": 943.0,
+      "put_buy": 0,
+      "put_net": -943.0,
+      "call_sell": 0,
+      "call_buy": 1215.0,
+      "call_net": 1215.0,
+      "total_volume": 2158.0,
+      "put_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 935.0
+        },
+        {
+          "strike": 59750,
+          "volume": 8.0
+        }
+      ],
+      "put_buy_detail": [],
+      "call_sell_detail": [],
+      "call_buy_detail": [
+        {
+          "strike": 60000,
+          "volume": 1215.0
+        }
+      ]
+    },
+    "ＪＰモルガン証券": {
+      "category": "us",
+      "category_label": "米系",
+      "put_sell": 94.0,
+      "put_buy": 1346.0,
+      "put_net": 1252.0,
+      "call_sell": 1450.0,
+      "call_buy": 0,
+      "call_net": -1450.0,
+      "total_volume": 2890.0,
+      "put_sell_detail": [
+        {
+          "strike": 60250,
+          "volume": 73.0
+        },
+        {
+          "strike": 60125,
+          "volume": 10.0
+        },
+        {
+          "strike": 59750,
+          "volume": 7.0
+        },
+        {
+          "strike": 59875,
+          "volume": 4.0
+        }
+      ],
+      "put_buy_detail": [
+        {
+          "strike": 60000,
+          "volume": 1346.0
+        }
+      ],
+      "call_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 1390.0
+        },
+        {
+          "strike": 60125,
+          "volume": 43.0
+        },
+        {
+          "strike": 59750,
+          "volume": 12.0
+        },
+        {
+          "strike": 59875,
+          "volume": 3.0
+        },
+        {
+          "strike": 60250,
+          "volume": 2.0
+        }
+      ],
+      "call_buy_detail": []
+    },
+    "ソシエテＧ証券": {
+      "category": "eu",
+      "category_label": "欧系",
+      "put_sell": 179.0,
+      "put_buy": 3.0,
+      "put_net": -176.0,
+      "call_sell": 1.0,
+      "call_buy": 400.0,
+      "call_net": 399.0,
+      "total_volume": 583.0,
+      "put_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 179.0
+        }
+      ],
+      "put_buy_detail": [
+        {
+          "strike": 60250,
+          "volume": 3.0
+        }
+      ],
+      "call_sell_detail": [
+        {
+          "strike": 59750,
+          "volume": 1.0
+        }
+      ],
+      "call_buy_detail": [
+        {
+          "strike": 60000,
+          "volume": 400.0
+        }
+      ]
+    },
+    "ＳＢＩ証券": {
+      "category": "domestic",
+      "category_label": "国内",
+      "put_sell": 2.0,
+      "put_buy": 51.0,
+      "put_net": 49.0,
+      "call_sell": 38.0,
+      "call_buy": 0,
+      "call_net": -38.0,
+      "total_volume": 91.0,
+      "put_sell_detail": [
+        {
+          "strike": 59750,
+          "volume": 2.0
+        }
+      ],
+      "put_buy_detail": [
+        {
+          "strike": 60000,
+          "volume": 50.0
+        },
+        {
+          "strike": 60250,
+          "volume": 1.0
+        }
+      ],
+      "call_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 36.0
+        },
+        {
+          "strike": 60125,
+          "volume": 1.0
+        },
+        {
+          "strike": 60250,
+          "volume": 1.0
+        }
+      ],
+      "call_buy_detail": []
+    },
+    "楽天証券": {
+      "category": "domestic",
+      "category_label": "国内",
+      "put_sell": 4.0,
+      "put_buy": 4.0,
+      "put_net": 0.0,
+      "call_sell": 8.0,
+      "call_buy": 0,
+      "call_net": -8.0,
+      "total_volume": 16.0,
+      "put_sell_detail": [
+        {
+          "strike": 60250,
+          "volume": 3.0
+        },
+        {
+          "strike": 59750,
+          "volume": 1.0
+        }
+      ],
+      "put_buy_detail": [
+        {
+          "strike": 60000,
+          "volume": 4.0
+        }
+      ],
+      "call_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 8.0
+        }
+      ],
+      "call_buy_detail": []
+    },
+    "ゴールドマン証券": {
+      "category": "us",
+      "category_label": "米系",
+      "put_sell": 40.0,
+      "put_buy": 4488.0,
+      "put_net": 4448.0,
+      "call_sell": 4300.0,
+      "call_buy": 0,
+      "call_net": -4300.0,
+      "total_volume": 8828.0,
+      "put_sell_detail": [
+        {
+          "strike": 59875,
+          "volume": 40.0
+        }
+      ],
+      "put_buy_detail": [
+        {
+          "strike": 60000,
+          "volume": 4488.0
+        }
+      ],
+      "call_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 4300.0
+        }
+      ],
+      "call_buy_detail": []
+    },
+    "シティグループ証券": {
+      "category": "us",
+      "category_label": "米系",
+      "put_sell": 10.0,
+      "put_buy": 332.0,
+      "put_net": 322.0,
+      "call_sell": 250.0,
+      "call_buy": 0,
+      "call_net": -250.0,
+      "total_volume": 592.0,
+      "put_sell_detail": [
+        {
+          "strike": 60250,
+          "volume": 10.0
+        }
+      ],
+      "put_buy_detail": [
+        {
+          "strike": 60000,
+          "volume": 332.0
+        }
+      ],
+      "call_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 250.0
+        }
+      ],
+      "call_buy_detail": []
+    },
+    "みずほ証券": {
+      "category": "domestic",
+      "category_label": "国内",
+      "put_sell": 227.0,
+      "put_buy": 0,
+      "put_net": -227.0,
+      "call_sell": 0,
+      "call_buy": 292.0,
+      "call_net": 292.0,
+      "total_volume": 519.0,
+      "put_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 227.0
+        }
+      ],
+      "put_buy_detail": [],
+      "call_sell_detail": [],
+      "call_buy_detail": [
+        {
+          "strike": 60000,
+          "volume": 292.0
+        }
+      ]
+    },
+    "大和証券": {
+      "category": "domestic",
+      "category_label": "国内",
+      "put_sell": 225.0,
+      "put_buy": 0,
+      "put_net": -225.0,
+      "call_sell": 0,
+      "call_buy": 275.0,
+      "call_net": 275.0,
+      "total_volume": 500.0,
+      "put_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 225.0
+        }
+      ],
+      "put_buy_detail": [],
+      "call_sell_detail": [],
+      "call_buy_detail": [
+        {
+          "strike": 60000,
+          "volume": 275.0
+        }
+      ]
+    },
+    "安藤証券": {
+      "category": "domestic",
+      "category_label": "国内",
+      "put_sell": 0,
+      "put_buy": 5.0,
+      "put_net": 5.0,
+      "call_sell": 4.0,
+      "call_buy": 0,
+      "call_net": -4.0,
+      "total_volume": 9.0,
+      "put_sell_detail": [],
+      "put_buy_detail": [
+        {
+          "strike": 60000,
+          "volume": 5.0
+        }
+      ],
+      "call_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 4.0
+        }
+      ],
+      "call_buy_detail": []
+    },
+    "フィリップ・キャ証券": {
+      "category": "hf",
+      "category_label": "HF代理",
+      "put_sell": 25.0,
+      "put_buy": 0,
+      "put_net": -25.0,
+      "call_sell": 13.0,
+      "call_buy": 0,
+      "call_net": -13.0,
+      "total_volume": 38.0,
+      "put_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 25.0
+        }
+      ],
+      "put_buy_detail": [],
+      "call_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 13.0
+        }
+      ],
+      "call_buy_detail": []
+    },
+    "ＨＳＢＣ証券": {
+      "category": "eu",
+      "category_label": "欧系",
+      "put_sell": 150.0,
+      "put_buy": 0,
+      "put_net": -150.0,
+      "call_sell": 0,
+      "call_buy": 100.0,
+      "call_net": 100.0,
+      "total_volume": 250.0,
+      "put_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 150.0
+        }
+      ],
+      "put_buy_detail": [],
+      "call_sell_detail": [],
+      "call_buy_detail": [
+        {
+          "strike": 60000,
           "volume": 100.0
         }
       ]
+    },
+    "三菱ＵＦＪｅスマート": {
+      "category": "domestic",
+      "category_label": "国内",
+      "put_sell": 24.0,
+      "put_buy": 0,
+      "put_net": -24.0,
+      "call_sell": 12.0,
+      "call_buy": 0,
+      "call_net": -12.0,
+      "total_volume": 36.0,
+      "put_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 24.0
+        }
+      ],
+      "put_buy_detail": [],
+      "call_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 12.0
+        }
+      ],
+      "call_buy_detail": []
+    },
+    "三菱ＵＦＪ証券": {
+      "category": "domestic",
+      "category_label": "国内",
+      "put_sell": 92.0,
+      "put_buy": 0,
+      "put_net": -92.0,
+      "call_sell": 0,
+      "call_buy": 20.0,
+      "call_net": 20.0,
+      "total_volume": 112.0,
+      "put_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 92.0
+        }
+      ],
+      "put_buy_detail": [],
+      "call_sell_detail": [],
+      "call_buy_detail": [
+        {
+          "strike": 60000,
+          "volume": 20.0
+        }
+      ]
+    },
+    "松井証券": {
+      "category": "domestic",
+      "category_label": "国内",
+      "put_sell": 0,
+      "put_buy": 0,
+      "put_net": 0,
+      "call_sell": 9.0,
+      "call_buy": 1.0,
+      "call_net": -8.0,
+      "total_volume": 10.0,
+      "put_sell_detail": [],
+      "put_buy_detail": [],
+      "call_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 9.0
+        }
+      ],
+      "call_buy_detail": [
+        {
+          "strike": 60250,
+          "volume": 1.0
+        }
+      ]
+    },
+    "ドイツ証券": {
+      "category": "eu",
+      "category_label": "欧系",
+      "put_sell": 31.0,
+      "put_buy": 0,
+      "put_net": -31.0,
+      "call_sell": 0,
+      "call_buy": 31.0,
+      "call_net": 31.0,
+      "total_volume": 62.0,
+      "put_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 31.0
+        }
+      ],
+      "put_buy_detail": [],
+      "call_sell_detail": [],
+      "call_buy_detail": [
+        {
+          "strike": 60000,
+          "volume": 31.0
+        }
+      ]
+    },
+    "東海東京証券": {
+      "category": "domestic",
+      "category_label": "国内",
+      "put_sell": 70.0,
+      "put_buy": 0,
+      "put_net": -70.0,
+      "call_sell": 1.0,
+      "call_buy": 0,
+      "call_net": -1.0,
+      "total_volume": 71.0,
+      "put_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 70.0
+        }
+      ],
+      "put_buy_detail": [],
+      "call_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 1.0
+        }
+      ],
+      "call_buy_detail": []
+    },
+    "ＳＭＢＣ日興証券": {
+      "category": "domestic",
+      "category_label": "国内",
+      "put_sell": 0,
+      "put_buy": 0,
+      "put_net": 0,
+      "call_sell": 0,
+      "call_buy": 20.0,
+      "call_net": 20.0,
+      "total_volume": 20.0,
+      "put_sell_detail": [],
+      "put_buy_detail": [],
+      "call_sell_detail": [],
+      "call_buy_detail": [
+        {
+          "strike": 60000,
+          "volume": 20.0
+        }
+      ]
+    },
+    "日産証券": {
+      "category": "domestic",
+      "category_label": "国内",
+      "put_sell": 0,
+      "put_buy": 0,
+      "put_net": 0,
+      "call_sell": 3.0,
+      "call_buy": 0,
+      "call_net": -3.0,
+      "total_volume": 3.0,
+      "put_sell_detail": [],
+      "put_buy_detail": [],
+      "call_sell_detail": [
+        {
+          "strike": 60000,
+          "volume": 3.0
+        }
+      ],
+      "call_buy_detail": []
     },
     "マネックス証券": {
       "category": "other",
@@ -919,353 +1300,42 @@
       "put_sell": 0,
       "put_buy": 0,
       "put_net": 0,
-      "call_sell": 2.0,
-      "call_buy": 5.0,
-      "call_net": 3.0,
-      "total_volume": 7.0,
+      "call_sell": 0,
+      "call_buy": 20.0,
+      "call_net": 20.0,
+      "total_volume": 20.0,
       "put_sell_detail": [],
-      "put_buy_detail": [],
-      "call_sell_detail": [
-        {
-          "strike": 59000,
-          "volume": 2.0
-        }
-      ],
-      "call_buy_detail": [
-        {
-          "strike": 58500,
-          "volume": 5.0
-        }
-      ]
-    },
-    "三菱ＵＦＪｅスマート": {
-      "category": "domestic",
-      "category_label": "国内",
-      "put_sell": 4.0,
-      "put_buy": 5.0,
-      "put_net": 1.0,
-      "call_sell": 4.0,
-      "call_buy": 0,
-      "call_net": -4.0,
-      "total_volume": 13.0,
-      "put_sell_detail": [
-        {
-          "strike": 58500,
-          "volume": 4.0
-        }
-      ],
-      "put_buy_detail": [
-        {
-          "strike": 59000,
-          "volume": 5.0
-        }
-      ],
-      "call_sell_detail": [
-        {
-          "strike": 59000,
-          "volume": 4.0
-        }
-      ],
-      "call_buy_detail": []
-    },
-    "ＳＢＩ証券": {
-      "category": "domestic",
-      "category_label": "国内",
-      "put_sell": 26.0,
-      "put_buy": 1.0,
-      "put_net": -25.0,
-      "call_sell": 27.0,
-      "call_buy": 0,
-      "call_net": -27.0,
-      "total_volume": 54.0,
-      "put_sell_detail": [
-        {
-          "strike": 59000,
-          "volume": 26.0
-        }
-      ],
-      "put_buy_detail": [
-        {
-          "strike": 58500,
-          "volume": 1.0
-        }
-      ],
-      "call_sell_detail": [
-        {
-          "strike": 59000,
-          "volume": 18.0
-        },
-        {
-          "strike": 58500,
-          "volume": 9.0
-        }
-      ],
-      "call_buy_detail": []
-    },
-    "ビーオブエー証券": {
-      "category": "us",
-      "category_label": "米系",
-      "put_sell": 0,
-      "put_buy": 675.0,
-      "put_net": 675.0,
-      "call_sell": 550.0,
-      "call_buy": 1.0,
-      "call_net": -549.0,
-      "total_volume": 1226.0,
-      "put_sell_detail": [],
-      "put_buy_detail": [
-        {
-          "strike": 59000,
-          "volume": 675.0
-        }
-      ],
-      "call_sell_detail": [
-        {
-          "strike": 59000,
-          "volume": 550.0
-        }
-      ],
-      "call_buy_detail": [
-        {
-          "strike": 58500,
-          "volume": 1.0
-        }
-      ]
-    },
-    "ＨＳＢＣ証券": {
-      "category": "eu",
-      "category_label": "欧系",
-      "put_sell": 10.0,
-      "put_buy": 0,
-      "put_net": -10.0,
-      "call_sell": 0,
-      "call_buy": 0,
-      "call_net": 0,
-      "total_volume": 10.0,
-      "put_sell_detail": [
-        {
-          "strike": 59000,
-          "volume": 6.0
-        },
-        {
-          "strike": 58500,
-          "volume": 4.0
-        }
-      ],
-      "put_buy_detail": [],
-      "call_sell_detail": [],
-      "call_buy_detail": []
-    },
-    "楽天証券": {
-      "category": "domestic",
-      "category_label": "国内",
-      "put_sell": 0,
-      "put_buy": 2.0,
-      "put_net": 2.0,
-      "call_sell": 2.0,
-      "call_buy": 4.0,
-      "call_net": 2.0,
-      "total_volume": 8.0,
-      "put_sell_detail": [],
-      "put_buy_detail": [
-        {
-          "strike": 58500,
-          "volume": 1.0
-        },
-        {
-          "strike": 59000,
-          "volume": 1.0
-        }
-      ],
-      "call_sell_detail": [
-        {
-          "strike": 58500,
-          "volume": 1.0
-        },
-        {
-          "strike": 58750,
-          "volume": 1.0
-        }
-      ],
-      "call_buy_detail": [
-        {
-          "strike": 59000,
-          "volume": 3.0
-        },
-        {
-          "strike": 58875,
-          "volume": 1.0
-        }
-      ]
-    },
-    "岩井コスモ証券": {
-      "category": "domestic",
-      "category_label": "国内",
-      "put_sell": 1.0,
-      "put_buy": 0,
-      "put_net": -1.0,
-      "call_sell": 0,
-      "call_buy": 0,
-      "call_net": 0,
-      "total_volume": 1.0,
-      "put_sell_detail": [
-        {
-          "strike": 58500,
-          "volume": 1.0
-        }
-      ],
-      "put_buy_detail": [],
-      "call_sell_detail": [],
-      "call_buy_detail": []
-    },
-    "松井証券": {
-      "category": "domestic",
-      "category_label": "国内",
-      "put_sell": 1.0,
-      "put_buy": 0,
-      "put_net": -1.0,
-      "call_sell": 9.0,
-      "call_buy": 0,
-      "call_net": -9.0,
-      "total_volume": 10.0,
-      "put_sell_detail": [
-        {
-          "strike": 58750,
-          "volume": 1.0
-        }
-      ],
-      "put_buy_detail": [],
-      "call_sell_detail": [
-        {
-          "strike": 59000,
-          "volume": 4.0
-        },
-        {
-          "strike": 58500,
-          "volume": 3.0
-        },
-        {
-          "strike": 58625,
-          "volume": 1.0
-        },
-        {
-          "strike": 58750,
-          "volume": 1.0
-        }
-      ],
-      "call_buy_detail": []
-    },
-    "野村証券": {
-      "category": "domestic",
-      "category_label": "国内",
-      "put_sell": 42.0,
-      "put_buy": 0,
-      "put_net": -42.0,
-      "call_sell": 0,
-      "call_buy": 0,
-      "call_net": 0,
-      "total_volume": 42.0,
-      "put_sell_detail": [
-        {
-          "strike": 59000,
-          "volume": 25.0
-        },
-        {
-          "strike": 58750,
-          "volume": 17.0
-        }
-      ],
-      "put_buy_detail": [],
-      "call_sell_detail": [],
-      "call_buy_detail": []
-    },
-    "大和証券": {
-      "category": "domestic",
-      "category_label": "国内",
-      "put_sell": 100.0,
-      "put_buy": 0,
-      "put_net": -100.0,
-      "call_sell": 0,
-      "call_buy": 0,
-      "call_net": 0,
-      "total_volume": 100.0,
-      "put_sell_detail": [
-        {
-          "strike": 59000,
-          "volume": 100.0
-        }
-      ],
-      "put_buy_detail": [],
-      "call_sell_detail": [],
-      "call_buy_detail": []
-    },
-    "ドイツ証券": {
-      "category": "eu",
-      "category_label": "欧系",
-      "put_sell": 100.0,
-      "put_buy": 0,
-      "put_net": -100.0,
-      "call_sell": 0,
-      "call_buy": 100.0,
-      "call_net": 100.0,
-      "total_volume": 200.0,
-      "put_sell_detail": [
-        {
-          "strike": 59000,
-          "volume": 100.0
-        }
-      ],
       "put_buy_detail": [],
       "call_sell_detail": [],
       "call_buy_detail": [
         {
-          "strike": 59000,
-          "volume": 100.0
+          "strike": 60000,
+          "volume": 20.0
         }
       ]
-    },
-    "シティグループ証券": {
-      "category": "us",
-      "category_label": "米系",
-      "put_sell": 0,
-      "put_buy": 0,
-      "put_net": 0,
-      "call_sell": 100.0,
-      "call_buy": 0,
-      "call_net": -100.0,
-      "total_volume": 100.0,
-      "put_sell_detail": [],
-      "put_buy_detail": [],
-      "call_sell_detail": [
-        {
-          "strike": 59000,
-          "volume": 100.0
-        }
-      ],
-      "call_buy_detail": []
     },
     "インタラクティブ証券": {
       "category": "hf",
       "category_label": "HF代理",
-      "put_sell": 0,
-      "put_buy": 1.0,
-      "put_net": 1.0,
+      "put_sell": 18.0,
+      "put_buy": 0,
+      "put_net": -18.0,
       "call_sell": 0,
-      "call_buy": 2.0,
-      "call_net": 2.0,
-      "total_volume": 3.0,
-      "put_sell_detail": [],
-      "put_buy_detail": [
+      "call_buy": 9.0,
+      "call_net": 9.0,
+      "total_volume": 27.0,
+      "put_sell_detail": [
         {
-          "strike": 59000,
-          "volume": 1.0
+          "strike": 60000,
+          "volume": 18.0
         }
       ],
+      "put_buy_detail": [],
       "call_sell_detail": [],
       "call_buy_detail": [
         {
-          "strike": 59000,
-          "volume": 2.0
+          "strike": 60000,
+          "volume": 9.0
         }
       ]
     }
@@ -1275,554 +1345,326 @@
       "name": "ＨＳＢＣ証券",
       "category": "eu",
       "category_label": "欧系",
-      "nk225_large": -30241.0,
-      "nk225_mini": 12198.0,
-      "topix": -18257.0,
-      "put_net": -10.0,
-      "call_net": 0,
-      "op_detail": "P59000売6 / P58500売4",
-      "strategy": "ベア（弱気）",
-      "significance": 49727.8
-    },
-    {
-      "name": "野村証券",
-      "category": "domestic",
-      "category_label": "国内",
-      "nk225_large": 41217.0,
-      "nk225_mini": -19251.0,
-      "topix": -3009.0,
-      "put_net": -42.0,
-      "call_net": 0,
-      "op_detail": "P59000売25 / P58750売17",
-      "strategy": "ブル（強気）",
-      "significance": 46193.1
+      "nk225_large": -29908.0,
+      "nk225_mini": 12887.0,
+      "topix": -14783.0,
+      "put_net": -150.0,
+      "call_net": 100.0,
+      "op_detail": "P60000売150 / C60000買100",
+      "strategy": "リバーサル（強気転換）",
+      "significance": 46229.7
     },
     {
       "name": "モルガンＭＵＦＧ証券",
       "category": "us",
       "category_label": "米系",
-      "nk225_large": -10966.0,
-      "nk225_mini": -3731.0,
-      "topix": 31737.0,
-      "put_net": 199.0,
-      "call_net": 74.0,
-      "op_detail": "P59000売49 / P58750売25 / P58500買272 / P58625買1 / C58500売56 / C59000買130",
-      "strategy": "ベア（弱気）",
-      "significance": 43349.1
+      "nk225_large": -12526.0,
+      "nk225_mini": 6115.0,
+      "topix": 27162.0,
+      "put_net": 2049.0,
+      "call_net": -1947.0,
+      "op_detail": "P59750売61 / P60250売55 / P60125売12 / P60000買2179 / C60000売1947",
+      "strategy": "ベア（全方位弱気）",
+      "significance": 44295.5
+    },
+    {
+      "name": "野村証券",
+      "category": "domestic",
+      "category_label": "国内",
+      "nk225_large": 40619.0,
+      "nk225_mini": -11253.0,
+      "topix": -370.0,
+      "put_net": -729.0,
+      "call_net": -200.0,
+      "op_detail": "P60000売729 / C60000売160 / C59750売50 / C60250買10",
+      "strategy": "カバードコール",
+      "significance": 43043.3
     },
     {
       "name": "ＢＮＰパリバ証券",
       "category": "hf",
       "category_label": "HF代理",
-      "nk225_large": 6371.0,
-      "nk225_mini": -30503.0,
-      "topix": -22819.0,
-      "put_net": 251.0,
-      "call_net": -649.0,
-      "op_detail": "P59000売87 / P58500買300 / P58750買38 / C59000売455 / C58500売195 / C58750買1",
-      "strategy": "カバードコール",
-      "significance": 33140.3
+      "nk225_large": 4522.0,
+      "nk225_mini": -31856.0,
+      "topix": -25500.0,
+      "put_net": -1433.0,
+      "call_net": 1557.0,
+      "op_detail": "P60000売1442 / P60250買8 / P59875買1 / C59875売2 / C60000買1492 / C59750買67",
+      "strategy": "リバーサル（強気転換）",
+      "significance": 36197.6
     },
     {
       "name": "みずほ証券",
       "category": "domestic",
       "category_label": "国内",
-      "nk225_large": -15631.0,
-      "nk225_mini": 14505.0,
-      "topix": -8957.0,
-      "put_net": -45.0,
-      "call_net": 110.0,
-      "op_detail": "P58500売200 / P59000買155 / C58500買100 / C59000買10",
+      "nk225_large": -15964.0,
+      "nk225_mini": 14840.0,
+      "topix": -10078.0,
+      "put_net": -227.0,
+      "call_net": 292.0,
+      "op_detail": "P60000売227 / C60000買292",
       "strategy": "リバーサル（強気転換）",
-      "significance": 26193.5
-    },
-    {
-      "name": "ＪＰモルガン証券",
-      "category": "us",
-      "category_label": "米系",
-      "nk225_large": 4801.0,
-      "nk225_mini": -16253.0,
-      "topix": 15065.0,
-      "put_net": -165.0,
-      "call_net": -123.0,
-      "op_detail": "P58500売542 / P58750売34 / P58875売4 / P59000買416 / C59000売238 / C58750売7 / C58875売2 / C58500買125",
-      "strategy": "カバードコール",
-      "significance": 21779.3
-    },
-    {
-      "name": "ビーオブエー証券",
-      "category": "us",
-      "category_label": "米系",
-      "nk225_large": -2244.0,
-      "nk225_mini": 33609.0,
-      "topix": 11134.0,
-      "put_net": 675.0,
-      "call_net": -549.0,
-      "op_detail": "P59000買675 / C59000売550 / C58500買1",
-      "strategy": "カバードコール",
-      "significance": 17962.9
-    },
-    {
-      "name": "ＵＢＳ証券",
-      "category": "eu",
-      "category_label": "欧系",
-      "nk225_large": 1437.0,
-      "nk225_mini": 6212.0,
-      "topix": -14535.0,
-      "put_net": 128.0,
-      "call_net": -251.0,
-      "op_detail": "P58500買73 / P59000買55 / C59000売191 / C58500売60",
-      "strategy": "カバードコール",
-      "significance": 16972.2
-    },
-    {
-      "name": "ドイツ証券",
-      "category": "eu",
-      "category_label": "欧系",
-      "nk225_large": 5727.0,
-      "nk225_mini": 0,
-      "topix": 8136.0,
-      "put_net": -100.0,
-      "call_net": 100.0,
-      "op_detail": "P59000売100 / C59000買100",
-      "strategy": "リバーサル（強気転換）",
-      "significance": 14063.0
-    },
-    {
-      "name": "ソシエテＧ証券",
-      "category": "eu",
-      "category_label": "欧系",
-      "nk225_large": 2421.0,
-      "nk225_mini": -31676.0,
-      "topix": 8132.0,
-      "put_net": 19.0,
-      "call_net": 50.0,
-      "op_detail": "P59000買19 / C58500売50 / C59000買100",
-      "strategy": "ベア（弱気）",
-      "significance": 13789.6
+      "significance": 28045.0
     },
     {
       "name": "ゴールドマン証券",
       "category": "us",
       "category_label": "米系",
-      "nk225_large": -873.0,
-      "nk225_mini": -15663.0,
-      "topix": 9848.0,
-      "put_net": -1045.0,
-      "call_net": 445.0,
-      "op_detail": "P59000売746 / P58500売299 / C59000買295 / C58500買150",
-      "strategy": "リバーサル（強気転換）",
-      "significance": 13777.3
+      "nk225_large": -541.0,
+      "nk225_mini": -16924.0,
+      "topix": 14161.0,
+      "put_net": 4448.0,
+      "call_net": -4300.0,
+      "op_detail": "P59875売40 / P60000買4488 / C60000売4300",
+      "strategy": "ベア（全方位弱気）",
+      "significance": 25142.4
     },
     {
-      "name": "バークレイズ証券",
+      "name": "ビーオブエー証券",
+      "category": "us",
+      "category_label": "米系",
+      "nk225_large": -3060.0,
+      "nk225_mini": 35819.0,
+      "topix": 10067.0,
+      "put_net": 1091.0,
+      "call_net": -909.0,
+      "op_detail": "P60000買927 / P59750買142 / P60250買22 / C60000売659 / C59750売250",
+      "strategy": "カバードコール",
+      "significance": 18708.9
+    },
+    {
+      "name": "ＵＢＳ証券",
       "category": "eu",
       "category_label": "欧系",
-      "nk225_large": 5823.0,
-      "nk225_mini": 23276.0,
-      "topix": -3327.0,
-      "put_net": -828.0,
-      "call_net": 1149.0,
-      "op_detail": "P59000売641 / P58500売199 / P58750買12 / C58500売2 / C59000買1151",
+      "nk225_large": -479.0,
+      "nk225_mini": 5853.0,
+      "topix": -13434.0,
+      "put_net": -943.0,
+      "call_net": 1215.0,
+      "op_detail": "P60000売935 / P59750売8 / C60000買1215",
       "strategy": "リバーサル（強気転換）",
-      "significance": 13454.6
-    },
-    {
-      "name": "三菱ＵＦＪ証券",
-      "category": "domestic",
-      "category_label": "国内",
-      "nk225_large": -6038.0,
-      "nk225_mini": 3676.0,
-      "topix": -4591.0,
-      "put_net": 0,
-      "call_net": 0,
-      "op_detail": "",
-      "strategy": "ベア（弱気）",
-      "significance": 10996.6
+      "significance": 16656.3
     },
     {
       "name": "ＡＢＮクリアリン証券",
       "category": "hf",
       "category_label": "HF代理",
-      "nk225_large": -7043.0,
-      "nk225_mini": 11940.0,
-      "topix": -633.0,
-      "put_net": 1286.0,
-      "call_net": -713.0,
-      "op_detail": "P59000買843 / P58500買412 / P58750買27 / C58500売385 / C59000売339 / C58750買8 / C58625買2 / C58875買1",
-      "strategy": "ベア（全方位弱気）",
-      "significance": 10869.0
+      "nk225_large": -4479.0,
+      "nk225_mini": -20292.0,
+      "topix": -1063.0,
+      "put_net": -4887.0,
+      "call_net": 3462.0,
+      "op_detail": "P60000売4962 / P59750売65 / P60250買73 / P59875買45 / P60125買22 / C60000買3342 / C60125買44 / C60250買38",
+      "strategy": "リバーサル（強気転換）",
+      "significance": 15920.2
     },
     {
-      "name": "ＳＢＩ証券",
+      "name": "ソシエテＧ証券",
+      "category": "eu",
+      "category_label": "欧系",
+      "nk225_large": 3460.0,
+      "nk225_mini": -33061.0,
+      "topix": 7645.0,
+      "put_net": -176.0,
+      "call_net": 399.0,
+      "op_detail": "P60000売179 / P60250買3 / C59750売1 / C60000買400",
+      "strategy": "リバーサル（強気転換）",
+      "significance": 14986.1
+    },
+    {
+      "name": "バークレイズ証券",
+      "category": "eu",
+      "category_label": "欧系",
+      "nk225_large": 5793.0,
+      "nk225_mini": 24421.0,
+      "topix": 4221.0,
+      "put_net": 912.0,
+      "call_net": 93.0,
+      "op_detail": "P60000買876 / P60250買34 / P59750買2 / C60250売46 / C60000買126 / C59750買13",
+      "strategy": "プロテクティブ・プット",
+      "significance": 13461.1
+    },
+    {
+      "name": "ドイツ証券",
+      "category": "eu",
+      "category_label": "欧系",
+      "nk225_large": 5013.0,
+      "nk225_mini": -112.0,
+      "topix": 7388.0,
+      "put_net": -31.0,
+      "call_net": 31.0,
+      "op_detail": "P60000売31 / C60000買31",
+      "strategy": "リバーサル（強気転換）",
+      "significance": 12474.2
+    },
+    {
+      "name": "シティグループ証券",
+      "category": "us",
+      "category_label": "米系",
+      "nk225_large": 1762.0,
+      "nk225_mini": 6491.0,
+      "topix": 8699.0,
+      "put_net": 322.0,
+      "call_net": -250.0,
+      "op_detail": "P60250売10 / P60000買332 / C60000売250",
+      "strategy": "カバードコール",
+      "significance": 11682.1
+    },
+    {
+      "name": "ＪＰモルガン証券",
+      "category": "us",
+      "category_label": "米系",
+      "nk225_large": 5829.0,
+      "nk225_mini": -4903.0,
+      "topix": 373.0,
+      "put_net": 1252.0,
+      "call_net": -1450.0,
+      "op_detail": "P60250売73 / P60125売10 / P59750売7 / P60000買1346 / C60000売1390 / C60125売43 / C59750売12",
+      "strategy": "カバードコール",
+      "significance": 9394.3
+    },
+    {
+      "name": "三菱ＵＦＪ証券",
       "category": "domestic",
       "category_label": "国内",
-      "nk225_large": -2550.0,
-      "nk225_mini": 3345.0,
-      "topix": -5170.0,
-      "put_net": -25.0,
-      "call_net": -27.0,
-      "op_detail": "P59000売26 / P58500買1 / C59000売18 / C58500売9",
-      "strategy": "ベア（全方位弱気）",
-      "significance": 8106.5
+      "nk225_large": -4170.0,
+      "nk225_mini": 3671.0,
+      "topix": -4010.0,
+      "put_net": -92.0,
+      "call_net": 20.0,
+      "op_detail": "P60000売92 / C60000買20",
+      "strategy": "リバーサル（強気転換）",
+      "significance": 8659.1
     }
   ],
   "source": "live",
-  "data_date": "20261204",
+  "data_date": "20261207",
   "strike_matrix": {
-    "atm": 60000,
-    "atm_round": 60000,
+    "atm": 59500,
+    "atm_round": 59500,
     "strikes": [
-      58500,
-      58625,
-      58750,
-      58875,
-      59000
+      59750,
+      59875,
+      60000,
+      60125,
+      60250
     ],
     "participants": [
-      {
-        "name": "ＡＢＮクリアリン証券",
-        "category": "hf",
-        "category_label": "HF代理",
-        "customer_type": "アービトラージ（裁定取引）",
-        "futures": {
-          "nk225_large": -7043.0,
-          "nk225_mini": 11940.0,
-          "topix": -633.0,
-          "direction": "ショート",
-          "summary": "N225 -7043 / mini +11940 / TOPIX -633",
-          "nk225_large_delta": 0.0
-        },
-        "positions": {
-          "58500": {
-            "put": 412.0,
-            "call": -385.0
-          },
-          "58625": {
-            "put": 0,
-            "call": 2.0
-          },
-          "58750": {
-            "put": 27.0,
-            "call": 8.0
-          },
-          "58875": {
-            "put": 4.0,
-            "call": 1.0
-          },
-          "59000": {
-            "put": 843.0,
-            "call": -339.0
-          }
-        },
-        "put_total": 1286.0,
-        "call_total": -713.0,
-        "significance": 1999.0,
-        "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
-      },
-      {
-        "name": "バークレイズ証券",
-        "category": "eu",
-        "category_label": "欧系",
-        "customer_type": "ー",
-        "futures": {
-          "nk225_large": 5823.0,
-          "nk225_mini": 23276.0,
-          "topix": -3327.0,
-          "direction": "ロング",
-          "summary": "N225 +5823 / mini +23276 / TOPIX -3327",
-          "nk225_large_delta": 0.0
-        },
-        "positions": {
-          "58500": {
-            "put": -199.0,
-            "call": -2.0
-          },
-          "58625": {
-            "put": 0,
-            "call": 0
-          },
-          "58750": {
-            "put": 12.0,
-            "call": 0
-          },
-          "58875": {
-            "put": 0,
-            "call": 0
-          },
-          "59000": {
-            "put": -641.0,
-            "call": 1151.0
-          }
-        },
-        "put_total": -828.0,
-        "call_total": 1149.0,
-        "significance": 1977.0,
-        "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
-      },
       {
         "name": "ゴールドマン証券",
         "category": "us",
         "category_label": "米系",
         "customer_type": "グローバルマクロ",
         "futures": {
-          "nk225_large": -873.0,
-          "nk225_mini": -15663.0,
-          "topix": 9848.0,
+          "nk225_large": -541.0,
+          "nk225_mini": -16924.0,
+          "topix": 14161.0,
           "direction": "ショート",
-          "summary": "N225 -873 / mini -15663 / TOPIX +9848",
-          "nk225_large_delta": 0.0
+          "summary": "N225 -541 / mini -16924 / TOPIX +14161",
+          "nk225_large_delta": 332.0
         },
         "positions": {
-          "58500": {
-            "put": -299.0,
-            "call": 150.0
-          },
-          "58625": {
+          "59750": {
             "put": 0,
             "call": 0
           },
-          "58750": {
+          "59875": {
+            "put": -40.0,
+            "call": 0
+          },
+          "60000": {
+            "put": 4488.0,
+            "call": -4300.0
+          },
+          "60125": {
             "put": 0,
             "call": 0
           },
-          "58875": {
+          "60250": {
             "put": 0,
             "call": 0
-          },
-          "59000": {
-            "put": -746.0,
-            "call": 295.0
           }
         },
-        "put_total": -1045.0,
-        "call_total": 445.0,
-        "significance": 1490.0,
+        "put_total": 4448.0,
+        "call_total": -4300.0,
+        "significance": 8748.0,
         "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
-      },
-      {
-        "name": "ビーオブエー証券",
-        "category": "us",
-        "category_label": "米系",
-        "customer_type": "長期投資志向",
-        "futures": {
-          "nk225_large": -2244.0,
-          "nk225_mini": 33609.0,
-          "topix": 11134.0,
-          "direction": "ロング",
-          "summary": "N225 -2244 / mini +33609 / TOPIX +11134",
-          "nk225_large_delta": 0.0
-        },
-        "positions": {
-          "58500": {
-            "put": 0,
-            "call": 1.0
-          },
-          "58625": {
-            "put": 0,
+        "deltas": {
+          "59875": {
+            "put": -40.0,
             "call": 0
           },
-          "58750": {
-            "put": 0,
-            "call": 0
-          },
-          "58875": {
-            "put": 0,
-            "call": 0
-          },
-          "59000": {
-            "put": 675.0,
-            "call": -550.0
+          "60000": {
+            "put": 4488.0,
+            "call": -4300.0
           }
         },
-        "put_total": 675.0,
-        "call_total": -549.0,
-        "significance": 1224.0,
-        "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
+        "put_total_delta": 5493.0,
+        "call_total_delta": -4745.0
       },
       {
-        "name": "ＢＮＰパリバ証券",
+        "name": "ＡＢＮクリアリン証券",
         "category": "hf",
         "category_label": "HF代理",
         "customer_type": "アービトラージ（裁定取引）",
         "futures": {
-          "nk225_large": 6371.0,
-          "nk225_mini": -30503.0,
-          "topix": -22819.0,
-          "direction": "ロング",
-          "summary": "N225 +6371 / mini -30503 / TOPIX -22819",
-          "nk225_large_delta": 0.0
+          "nk225_large": -4479.0,
+          "nk225_mini": -20292.0,
+          "topix": -1063.0,
+          "direction": "ショート",
+          "summary": "N225 -4479 / mini -20292 / TOPIX -1063",
+          "nk225_large_delta": 2564.0
         },
         "positions": {
-          "58500": {
-            "put": 300.0,
-            "call": -195.0
+          "59750": {
+            "put": -65.0,
+            "call": 33.0
           },
-          "58625": {
-            "put": 0,
-            "call": 0
+          "59875": {
+            "put": 45.0,
+            "call": 5.0
           },
-          "58750": {
-            "put": 38.0,
-            "call": 1.0
+          "60000": {
+            "put": -4962.0,
+            "call": 3342.0
           },
-          "58875": {
-            "put": 0,
-            "call": 0
+          "60125": {
+            "put": 22.0,
+            "call": 44.0
           },
-          "59000": {
-            "put": -87.0,
-            "call": -455.0
-          }
-        },
-        "put_total": 251.0,
-        "call_total": -649.0,
-        "significance": 900.0,
-        "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
-      },
-      {
-        "name": "サスケハナ・ホンコン",
-        "category": "hf",
-        "category_label": "HF代理",
-        "customer_type": "ー",
-        "futures": {
-          "nk225_large": 186.0,
-          "nk225_mini": -493.0,
-          "topix": -797.0,
-          "direction": "ロング",
-          "summary": "N225 +186 / mini -493 / TOPIX -797",
-          "nk225_large_delta": 0.0
-        },
-        "positions": {
-          "58500": {
-            "put": 200.0,
-            "call": 400.0
-          },
-          "58625": {
-            "put": 0,
-            "call": 0
-          },
-          "58750": {
-            "put": 0,
-            "call": 0
-          },
-          "58875": {
-            "put": 0,
-            "call": 0
-          },
-          "59000": {
-            "put": -400.0,
-            "call": 100.0
-          }
-        },
-        "put_total": -200.0,
-        "call_total": 500.0,
-        "significance": 700.0,
-        "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
-      },
-      {
-        "name": "ＵＢＳ証券",
-        "category": "eu",
-        "category_label": "欧系",
-        "customer_type": "ー",
-        "futures": {
-          "nk225_large": 1437.0,
-          "nk225_mini": 6212.0,
-          "topix": -14535.0,
-          "direction": "ロング",
-          "summary": "N225 +1437 / mini +6212 / TOPIX -14535",
-          "nk225_large_delta": 0.0
-        },
-        "positions": {
-          "58500": {
+          "60250": {
             "put": 73.0,
-            "call": -60.0
-          },
-          "58625": {
-            "put": 0,
-            "call": 0
-          },
-          "58750": {
-            "put": 0,
-            "call": 0
-          },
-          "58875": {
-            "put": 0,
-            "call": 0
-          },
-          "59000": {
-            "put": 55.0,
-            "call": -191.0
+            "call": 38.0
           }
         },
-        "put_total": 128.0,
-        "call_total": -251.0,
-        "significance": 379.0,
+        "put_total": -4887.0,
+        "call_total": 3462.0,
+        "significance": 8349.0,
         "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
-      },
-      {
-        "name": "ＪＰモルガン証券",
-        "category": "us",
-        "category_label": "米系",
-        "customer_type": "グローバルマクロ",
-        "futures": {
-          "nk225_large": 4801.0,
-          "nk225_mini": -16253.0,
-          "topix": 15065.0,
-          "direction": "ロング",
-          "summary": "N225 +4801 / mini -16253 / TOPIX +15065",
-          "nk225_large_delta": 0.0
-        },
-        "positions": {
-          "58500": {
-            "put": -542.0,
-            "call": 125.0
+        "deltas": {
+          "59750": {
+            "put": -65.0,
+            "call": 33.0
           },
-          "58625": {
-            "put": -1.0,
-            "call": -1.0
+          "59875": {
+            "put": 45.0,
+            "call": 5.0
           },
-          "58750": {
-            "put": -34.0,
-            "call": -7.0
+          "60000": {
+            "put": -4962.0,
+            "call": 3342.0
           },
-          "58875": {
-            "put": -4.0,
-            "call": -2.0
+          "60125": {
+            "put": 22.0,
+            "call": 44.0
           },
-          "59000": {
-            "put": 416.0,
-            "call": -238.0
+          "60250": {
+            "put": 73.0,
+            "call": 38.0
           }
         },
-        "put_total": -165.0,
-        "call_total": -123.0,
-        "significance": 288.0,
-        "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
+        "put_total_delta": -6173.0,
+        "call_total_delta": 4175.0
       },
       {
         "name": "モルガンＭＵＦＧ証券",
@@ -1830,300 +1672,403 @@
         "category_label": "米系",
         "customer_type": "トレンドフォロー（CTA）",
         "futures": {
-          "nk225_large": -10966.0,
-          "nk225_mini": -3731.0,
-          "topix": 31737.0,
+          "nk225_large": -12526.0,
+          "nk225_mini": 6115.0,
+          "topix": 27162.0,
           "direction": "ショート",
-          "summary": "N225 -10966 / mini -3731 / TOPIX +31737",
-          "nk225_large_delta": 0.0
+          "summary": "N225 -12526 / mini +6115 / TOPIX +27162",
+          "nk225_large_delta": -1560.0
         },
         "positions": {
-          "58500": {
-            "put": 272.0,
-            "call": -56.0
+          "59750": {
+            "put": -61.0,
+            "call": 0
           },
-          "58625": {
+          "59875": {
+            "put": -2.0,
+            "call": 0
+          },
+          "60000": {
+            "put": 2179.0,
+            "call": -1947.0
+          },
+          "60125": {
+            "put": -12.0,
+            "call": 0
+          },
+          "60250": {
+            "put": -55.0,
+            "call": 0
+          }
+        },
+        "put_total": 2049.0,
+        "call_total": -1947.0,
+        "significance": 3996.0,
+        "is_new": false,
+        "deltas": {
+          "59750": {
+            "put": -61.0,
+            "call": 0
+          },
+          "59875": {
+            "put": -2.0,
+            "call": 0
+          },
+          "60000": {
+            "put": 2179.0,
+            "call": -1947.0
+          },
+          "60125": {
+            "put": -12.0,
+            "call": 0
+          },
+          "60250": {
+            "put": -55.0,
+            "call": 0
+          }
+        },
+        "put_total_delta": 1850.0,
+        "call_total_delta": -2021.0
+      },
+      {
+        "name": "ＢＮＰパリバ証券",
+        "category": "hf",
+        "category_label": "HF代理",
+        "customer_type": "アービトラージ（裁定取引）",
+        "futures": {
+          "nk225_large": 4522.0,
+          "nk225_mini": -31856.0,
+          "topix": -25500.0,
+          "direction": "ロング",
+          "summary": "N225 +4522 / mini -31856 / TOPIX -25500",
+          "nk225_large_delta": -1849.0
+        },
+        "positions": {
+          "59750": {
+            "put": 0,
+            "call": 67.0
+          },
+          "59875": {
             "put": 1.0,
-            "call": 0
+            "call": -2.0
           },
-          "58750": {
-            "put": -25.0,
-            "call": 0
+          "60000": {
+            "put": -1442.0,
+            "call": 1492.0
           },
-          "58875": {
+          "60125": {
             "put": 0,
             "call": 0
           },
-          "59000": {
-            "put": -49.0,
-            "call": 130.0
+          "60250": {
+            "put": 8.0,
+            "call": 0
           }
         },
-        "put_total": 199.0,
-        "call_total": 74.0,
-        "significance": 273.0,
+        "put_total": -1433.0,
+        "call_total": 1557.0,
+        "significance": 2990.0,
         "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
+        "deltas": {
+          "59750": {
+            "put": 0,
+            "call": 67.0
+          },
+          "59875": {
+            "put": 1.0,
+            "call": -2.0
+          },
+          "60000": {
+            "put": -1442.0,
+            "call": 1492.0
+          },
+          "60250": {
+            "put": 8.0,
+            "call": 0
+          }
+        },
+        "put_total_delta": -1684.0,
+        "call_total_delta": 2206.0
       },
       {
-        "name": "ドイツ証券",
-        "category": "eu",
-        "category_label": "欧系",
+        "name": "サスケハナ・ホンコン",
+        "category": "hf",
+        "category_label": "HF代理",
         "customer_type": "ー",
         "futures": {
-          "nk225_large": 5727.0,
-          "nk225_mini": 0,
-          "topix": 8136.0,
-          "direction": "ロング",
-          "summary": "N225 +5727 / TOPIX +8136",
-          "nk225_large_delta": 0.0
-        },
-        "positions": {
-          "58500": {
-            "put": 0,
-            "call": 0
-          },
-          "58625": {
-            "put": 0,
-            "call": 0
-          },
-          "58750": {
-            "put": 0,
-            "call": 0
-          },
-          "58875": {
-            "put": 0,
-            "call": 0
-          },
-          "59000": {
-            "put": -100.0,
-            "call": 100.0
-          }
-        },
-        "put_total": -100.0,
-        "call_total": 100.0,
-        "significance": 200.0,
-        "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
-      },
-      {
-        "name": "みずほ証券",
-        "category": "domestic",
-        "category_label": "国内",
-        "customer_type": "国内機関投資家",
-        "futures": {
-          "nk225_large": -15631.0,
-          "nk225_mini": 14505.0,
-          "topix": -8957.0,
+          "nk225_large": 146.0,
+          "nk225_mini": -3232.0,
+          "topix": -786.0,
           "direction": "ショート",
-          "summary": "N225 -15631 / mini +14505 / TOPIX -8957",
-          "nk225_large_delta": 0.0
+          "summary": "N225 +146 / mini -3232 / TOPIX -786",
+          "nk225_large_delta": -40.0
         },
         "positions": {
-          "58500": {
-            "put": -200.0,
-            "call": 100.0
+          "59750": {
+            "put": 0,
+            "call": 200.0
           },
-          "58625": {
+          "59875": {
             "put": 0,
             "call": 0
           },
-          "58750": {
+          "60000": {
+            "put": -1074.0,
+            "call": 1450.0
+          },
+          "60125": {
             "put": 0,
             "call": 0
           },
-          "58875": {
+          "60250": {
             "put": 0,
-            "call": 0
-          },
-          "59000": {
-            "put": 155.0,
-            "call": 10.0
-          }
-        },
-        "put_total": -45.0,
-        "call_total": 110.0,
-        "significance": 155.0,
-        "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
-      },
-      {
-        "name": "大和証券",
-        "category": "domestic",
-        "category_label": "国内",
-        "customer_type": "ー",
-        "futures": {
-          "nk225_large": 2320.0,
-          "nk225_mini": -10952.0,
-          "topix": -2888.0,
-          "direction": "ロング",
-          "summary": "N225 +2320 / mini -10952 / TOPIX -2888",
-          "nk225_large_delta": 0.0
-        },
-        "positions": {
-          "58500": {
-            "put": 0,
-            "call": 0
-          },
-          "58625": {
-            "put": 0,
-            "call": 0
-          },
-          "58750": {
-            "put": 0,
-            "call": 0
-          },
-          "58875": {
-            "put": 0,
-            "call": 0
-          },
-          "59000": {
-            "put": -100.0,
             "call": 0
           }
         },
-        "put_total": -100.0,
-        "call_total": 0,
-        "significance": 100.0,
+        "put_total": -1074.0,
+        "call_total": 1650.0,
+        "significance": 2724.0,
         "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0
+        "deltas": {
+          "59750": {
+            "put": 0,
+            "call": 200.0
+          },
+          "60000": {
+            "put": -1074.0,
+            "call": 1450.0
+          }
+        },
+        "put_total_delta": -874.0,
+        "call_total_delta": 1150.0
       },
       {
-        "name": "シティグループ証券",
+        "name": "ＪＰモルガン証券",
         "category": "us",
         "category_label": "米系",
         "customer_type": "グローバルマクロ",
         "futures": {
-          "nk225_large": 2050.0,
-          "nk225_mini": 3438.0,
-          "topix": 421.0,
+          "nk225_large": 5829.0,
+          "nk225_mini": -4903.0,
+          "topix": 373.0,
           "direction": "ロング",
-          "summary": "N225 +2050 / mini +3438 / TOPIX +421",
-          "nk225_large_delta": 0.0
+          "summary": "N225 +5829 / mini -4903 / TOPIX +373",
+          "nk225_large_delta": 1028.0
         },
         "positions": {
-          "58500": {
-            "put": 0,
-            "call": 0
+          "59750": {
+            "put": -7.0,
+            "call": -12.0
           },
-          "58625": {
-            "put": 0,
-            "call": 0
+          "59875": {
+            "put": -4.0,
+            "call": -3.0
           },
-          "58750": {
-            "put": 0,
-            "call": 0
+          "60000": {
+            "put": 1346.0,
+            "call": -1390.0
           },
-          "58875": {
-            "put": 0,
-            "call": 0
+          "60125": {
+            "put": -10.0,
+            "call": -43.0
           },
-          "59000": {
-            "put": 0,
-            "call": -100.0
+          "60250": {
+            "put": -73.0,
+            "call": -2.0
           }
         },
-        "put_total": 0,
-        "call_total": -100.0,
-        "significance": 100.0,
+        "put_total": 1252.0,
+        "call_total": -1450.0,
+        "significance": 2702.0,
         "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0,
-        "call_total_delta": 0.0
+        "deltas": {
+          "59750": {
+            "put": -7.0,
+            "call": -12.0
+          },
+          "59875": {
+            "put": -4.0,
+            "call": -3.0
+          },
+          "60000": {
+            "put": 1346.0,
+            "call": -1390.0
+          },
+          "60125": {
+            "put": -10.0,
+            "call": -43.0
+          },
+          "60250": {
+            "put": -73.0,
+            "call": -2.0
+          }
+        },
+        "put_total_delta": 1417.0,
+        "call_total_delta": -1327.0
       },
       {
-        "name": "ソシエテＧ証券",
+        "name": "ＵＢＳ証券",
         "category": "eu",
         "category_label": "欧系",
-        "customer_type": "アービトラージ（裁定取引）",
+        "customer_type": "ー",
         "futures": {
-          "nk225_large": 2421.0,
-          "nk225_mini": -31676.0,
-          "topix": 8132.0,
-          "direction": "ショート",
-          "summary": "N225 +2421 / mini -31676 / TOPIX +8132",
-          "nk225_large_delta": 0.0
+          "nk225_large": -479.0,
+          "nk225_mini": 5853.0,
+          "topix": -13434.0,
+          "direction": "ロング",
+          "summary": "N225 -479 / mini +5853 / TOPIX -13434",
+          "nk225_large_delta": -1916.0
         },
         "positions": {
-          "58500": {
-            "put": 0,
-            "call": -50.0
+          "59750": {
+            "put": -8.0,
+            "call": 0
           },
-          "58625": {
+          "59875": {
             "put": 0,
             "call": 0
           },
-          "58750": {
+          "60000": {
+            "put": -935.0,
+            "call": 1215.0
+          },
+          "60125": {
             "put": 0,
             "call": 0
           },
-          "58875": {
+          "60250": {
             "put": 0,
             "call": 0
-          },
-          "59000": {
-            "put": 19.0,
-            "call": 100.0
           }
         },
-        "put_total": 19.0,
-        "call_total": 50.0,
-        "significance": 69.0,
+        "put_total": -943.0,
+        "call_total": 1215.0,
+        "significance": 2158.0,
         "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
+        "deltas": {
+          "59750": {
+            "put": -8.0,
+            "call": 0
+          },
+          "60000": {
+            "put": -935.0,
+            "call": 1215.0
+          }
+        },
+        "put_total_delta": -1071.0,
+        "call_total_delta": 1466.0
       },
       {
-        "name": "ＳＢＩ証券",
-        "category": "domestic",
-        "category_label": "国内",
-        "customer_type": "国内個人投資家（ネットトレーダー）",
+        "name": "ビーオブエー証券",
+        "category": "us",
+        "category_label": "米系",
+        "customer_type": "長期投資志向",
         "futures": {
-          "nk225_large": -2550.0,
-          "nk225_mini": 3345.0,
-          "topix": -5170.0,
-          "direction": "ショート",
-          "summary": "N225 -2550 / mini +3345 / TOPIX -5170",
-          "nk225_large_delta": 0.0
+          "nk225_large": -3060.0,
+          "nk225_mini": 35819.0,
+          "topix": 10067.0,
+          "direction": "ロング",
+          "summary": "N225 -3060 / mini +35819 / TOPIX +10067",
+          "nk225_large_delta": -816.0
         },
         "positions": {
-          "58500": {
-            "put": 1.0,
-            "call": -9.0
+          "59750": {
+            "put": 142.0,
+            "call": -250.0
           },
-          "58625": {
+          "59875": {
             "put": 0,
             "call": 0
           },
-          "58750": {
+          "60000": {
+            "put": 927.0,
+            "call": -659.0
+          },
+          "60125": {
             "put": 0,
             "call": 0
           },
-          "58875": {
-            "put": 0,
+          "60250": {
+            "put": 22.0,
             "call": 0
-          },
-          "59000": {
-            "put": -26.0,
-            "call": -18.0
           }
         },
-        "put_total": -25.0,
-        "call_total": -27.0,
-        "significance": 52.0,
+        "put_total": 1091.0,
+        "call_total": -909.0,
+        "significance": 2000.0,
         "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
+        "deltas": {
+          "59750": {
+            "put": 142.0,
+            "call": -250.0
+          },
+          "60000": {
+            "put": 927.0,
+            "call": -659.0
+          },
+          "60250": {
+            "put": 22.0,
+            "call": 0
+          }
+        },
+        "put_total_delta": 416.0,
+        "call_total_delta": -360.0
+      },
+      {
+        "name": "バークレイズ証券",
+        "category": "eu",
+        "category_label": "欧系",
+        "customer_type": "ー",
+        "futures": {
+          "nk225_large": 5793.0,
+          "nk225_mini": 24421.0,
+          "topix": 4221.0,
+          "direction": "ロング",
+          "summary": "N225 +5793 / mini +24421 / TOPIX +4221",
+          "nk225_large_delta": -30.0
+        },
+        "positions": {
+          "59750": {
+            "put": 2.0,
+            "call": 13.0
+          },
+          "59875": {
+            "put": 0,
+            "call": 0
+          },
+          "60000": {
+            "put": 876.0,
+            "call": 126.0
+          },
+          "60125": {
+            "put": 0,
+            "call": 0
+          },
+          "60250": {
+            "put": 34.0,
+            "call": -46.0
+          }
+        },
+        "put_total": 912.0,
+        "call_total": 93.0,
+        "significance": 1005.0,
+        "is_new": false,
+        "deltas": {
+          "59750": {
+            "put": 2.0,
+            "call": 13.0
+          },
+          "60000": {
+            "put": 876.0,
+            "call": 126.0
+          },
+          "60250": {
+            "put": 34.0,
+            "call": -46.0
+          }
+        },
+        "put_total_delta": 1740.0,
+        "call_total_delta": -1056.0
       },
       {
         "name": "野村証券",
@@ -2131,85 +2076,259 @@
         "category_label": "国内",
         "customer_type": "国内機関投資家",
         "futures": {
-          "nk225_large": 41217.0,
-          "nk225_mini": -19251.0,
-          "topix": -3009.0,
+          "nk225_large": 40619.0,
+          "nk225_mini": -11253.0,
+          "topix": -370.0,
           "direction": "ロング",
-          "summary": "N225 +41217 / mini -19251 / TOPIX -3009",
-          "nk225_large_delta": 0.0
+          "summary": "N225 +40619 / mini -11253 / TOPIX -370",
+          "nk225_large_delta": -598.0
         },
         "positions": {
-          "58500": {
+          "59750": {
+            "put": 0,
+            "call": -50.0
+          },
+          "59875": {
             "put": 0,
             "call": 0
           },
-          "58625": {
+          "60000": {
+            "put": -729.0,
+            "call": -160.0
+          },
+          "60125": {
             "put": 0,
             "call": 0
           },
-          "58750": {
-            "put": -17.0,
-            "call": 0
+          "60250": {
+            "put": 0,
+            "call": 10.0
+          }
+        },
+        "put_total": -729.0,
+        "call_total": -200.0,
+        "significance": 929.0,
+        "is_new": false,
+        "deltas": {
+          "59750": {
+            "put": 0,
+            "call": -50.0
           },
-          "58875": {
+          "60000": {
+            "put": -729.0,
+            "call": -160.0
+          },
+          "60250": {
+            "put": 0,
+            "call": 10.0
+          }
+        },
+        "put_total_delta": -687.0,
+        "call_total_delta": -200.0
+      },
+      {
+        "name": "ソシエテＧ証券",
+        "category": "eu",
+        "category_label": "欧系",
+        "customer_type": "アービトラージ（裁定取引）",
+        "futures": {
+          "nk225_large": 3460.0,
+          "nk225_mini": -33061.0,
+          "topix": 7645.0,
+          "direction": "ロング",
+          "summary": "N225 +3460 / mini -33061 / TOPIX +7645",
+          "nk225_large_delta": 1039.0
+        },
+        "positions": {
+          "59750": {
+            "put": 0,
+            "call": -1.0
+          },
+          "59875": {
             "put": 0,
             "call": 0
           },
-          "59000": {
-            "put": -25.0,
+          "60000": {
+            "put": -179.0,
+            "call": 400.0
+          },
+          "60125": {
+            "put": 0,
+            "call": 0
+          },
+          "60250": {
+            "put": 3.0,
             "call": 0
           }
         },
-        "put_total": -42.0,
-        "call_total": 0,
-        "significance": 42.0,
+        "put_total": -176.0,
+        "call_total": 399.0,
+        "significance": 575.0,
         "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0
+        "deltas": {
+          "59750": {
+            "put": 0,
+            "call": -1.0
+          },
+          "60000": {
+            "put": -179.0,
+            "call": 400.0
+          },
+          "60250": {
+            "put": 3.0,
+            "call": 0
+          }
+        },
+        "put_total_delta": -195.0,
+        "call_total_delta": 349.0
       },
       {
-        "name": "ＳＭＢＣ日興証券",
+        "name": "シティグループ証券",
+        "category": "us",
+        "category_label": "米系",
+        "customer_type": "グローバルマクロ",
+        "futures": {
+          "nk225_large": 1762.0,
+          "nk225_mini": 6491.0,
+          "topix": 8699.0,
+          "direction": "ロング",
+          "summary": "N225 +1762 / mini +6491 / TOPIX +8699",
+          "nk225_large_delta": -288.0
+        },
+        "positions": {
+          "59750": {
+            "put": 0,
+            "call": 0
+          },
+          "59875": {
+            "put": 0,
+            "call": 0
+          },
+          "60000": {
+            "put": 332.0,
+            "call": -250.0
+          },
+          "60125": {
+            "put": 0,
+            "call": 0
+          },
+          "60250": {
+            "put": -10.0,
+            "call": 0
+          }
+        },
+        "put_total": 322.0,
+        "call_total": -250.0,
+        "significance": 572.0,
+        "is_new": false,
+        "deltas": {
+          "60000": {
+            "put": 332.0,
+            "call": -250.0
+          },
+          "60250": {
+            "put": -10.0,
+            "call": 0
+          }
+        },
+        "put_total_delta": 322.0,
+        "call_total_delta": -150.0
+      },
+      {
+        "name": "みずほ証券",
+        "category": "domestic",
+        "category_label": "国内",
+        "customer_type": "国内機関投資家",
+        "futures": {
+          "nk225_large": -15964.0,
+          "nk225_mini": 14840.0,
+          "topix": -10078.0,
+          "direction": "ショート",
+          "summary": "N225 -15964 / mini +14840 / TOPIX -10078",
+          "nk225_large_delta": -333.0
+        },
+        "positions": {
+          "59750": {
+            "put": 0,
+            "call": 0
+          },
+          "59875": {
+            "put": 0,
+            "call": 0
+          },
+          "60000": {
+            "put": -227.0,
+            "call": 292.0
+          },
+          "60125": {
+            "put": 0,
+            "call": 0
+          },
+          "60250": {
+            "put": 0,
+            "call": 0
+          }
+        },
+        "put_total": -227.0,
+        "call_total": 292.0,
+        "significance": 519.0,
+        "is_new": false,
+        "deltas": {
+          "60000": {
+            "put": -227.0,
+            "call": 292.0
+          }
+        },
+        "put_total_delta": -182.0,
+        "call_total_delta": 182.0
+      },
+      {
+        "name": "大和証券",
         "category": "domestic",
         "category_label": "国内",
         "customer_type": "ー",
         "futures": {
-          "nk225_large": 4666.0,
-          "nk225_mini": -401.0,
-          "topix": 1693.0,
+          "nk225_large": 1957.0,
+          "nk225_mini": -9788.0,
+          "topix": -3562.0,
           "direction": "ロング",
-          "summary": "N225 +4666 / mini -401 / TOPIX +1693",
-          "nk225_large_delta": 0.0
+          "summary": "N225 +1957 / mini -9788 / TOPIX -3562",
+          "nk225_large_delta": -363.0
         },
         "positions": {
-          "58500": {
-            "put": -10.0,
-            "call": -20.0
-          },
-          "58625": {
+          "59750": {
             "put": 0,
             "call": 0
           },
-          "58750": {
+          "59875": {
             "put": 0,
             "call": 0
           },
-          "58875": {
+          "60000": {
+            "put": -225.0,
+            "call": 275.0
+          },
+          "60125": {
             "put": 0,
             "call": 0
           },
-          "59000": {
-            "put": 10.0,
-            "call": 10.0
+          "60250": {
+            "put": 0,
+            "call": 0
           }
         },
-        "put_total": 0.0,
-        "call_total": -10.0,
-        "significance": 10.0,
+        "put_total": -225.0,
+        "call_total": 275.0,
+        "significance": 500.0,
         "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
+        "deltas": {
+          "60000": {
+            "put": -225.0,
+            "call": 275.0
+          }
+        },
+        "put_total_delta": -125.0,
+        "call_total_delta": 275.0
       },
       {
         "name": "ＨＳＢＣ証券",
@@ -2217,85 +2336,272 @@
         "category_label": "欧系",
         "customer_type": "ー",
         "futures": {
-          "nk225_large": -30241.0,
-          "nk225_mini": 12198.0,
-          "topix": -18257.0,
+          "nk225_large": -29908.0,
+          "nk225_mini": 12887.0,
+          "topix": -14783.0,
           "direction": "ショート",
-          "summary": "N225 -30241 / mini +12198 / TOPIX -18257",
-          "nk225_large_delta": 0.0
+          "summary": "N225 -29908 / mini +12887 / TOPIX -14783",
+          "nk225_large_delta": 333.0
         },
         "positions": {
-          "58500": {
-            "put": -4.0,
-            "call": 0
-          },
-          "58625": {
+          "59750": {
             "put": 0,
             "call": 0
           },
-          "58750": {
+          "59875": {
             "put": 0,
             "call": 0
           },
-          "58875": {
+          "60000": {
+            "put": -150.0,
+            "call": 100.0
+          },
+          "60125": {
             "put": 0,
             "call": 0
           },
-          "59000": {
-            "put": -6.0,
+          "60250": {
+            "put": 0,
             "call": 0
           }
         },
-        "put_total": -10.0,
-        "call_total": 0,
-        "significance": 10.0,
+        "put_total": -150.0,
+        "call_total": 100.0,
+        "significance": 250.0,
         "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0
+        "deltas": {
+          "60000": {
+            "put": -150.0,
+            "call": 100.0
+          }
+        },
+        "put_total_delta": -140.0,
+        "call_total_delta": 100.0
       },
       {
-        "name": "松井証券",
+        "name": "三菱ＵＦＪ証券",
+        "category": "domestic",
+        "category_label": "国内",
+        "customer_type": "ー",
+        "futures": {
+          "nk225_large": -4170.0,
+          "nk225_mini": 3671.0,
+          "topix": -4010.0,
+          "direction": "ショート",
+          "summary": "N225 -4170 / mini +3671 / TOPIX -4010"
+        },
+        "positions": {
+          "59750": {
+            "put": 0,
+            "call": 0
+          },
+          "59875": {
+            "put": 0,
+            "call": 0
+          },
+          "60000": {
+            "put": -92.0,
+            "call": 20.0
+          },
+          "60125": {
+            "put": 0,
+            "call": 0
+          },
+          "60250": {
+            "put": 0,
+            "call": 0
+          }
+        },
+        "put_total": -92.0,
+        "call_total": 20.0,
+        "significance": 112.0,
+        "is_new": true
+      },
+      {
+        "name": "ＳＢＩ証券",
         "category": "domestic",
         "category_label": "国内",
         "customer_type": "国内個人投資家（ネットトレーダー）",
         "futures": {
-          "nk225_large": 162.0,
-          "nk225_mini": 1102.0,
-          "topix": 178.0,
-          "direction": "ロング",
-          "summary": "N225 +162 / mini +1102 / TOPIX +178",
-          "nk225_large_delta": 0.0
+          "nk225_large": -1745.0,
+          "nk225_mini": 3308.0,
+          "topix": -5062.0,
+          "direction": "ショート",
+          "summary": "N225 -1745 / mini +3308 / TOPIX -5062",
+          "nk225_large_delta": 805.0
         },
         "positions": {
-          "58500": {
-            "put": 0,
-            "call": -3.0
+          "59750": {
+            "put": -2.0,
+            "call": 0
           },
-          "58625": {
-            "put": 0,
-            "call": -1.0
-          },
-          "58750": {
-            "put": -1.0,
-            "call": -1.0
-          },
-          "58875": {
+          "59875": {
             "put": 0,
             "call": 0
           },
-          "59000": {
+          "60000": {
+            "put": 50.0,
+            "call": -36.0
+          },
+          "60125": {
             "put": 0,
-            "call": -4.0
+            "call": -1.0
+          },
+          "60250": {
+            "put": 1.0,
+            "call": -1.0
           }
         },
-        "put_total": -1.0,
-        "call_total": -9.0,
-        "significance": 10.0,
+        "put_total": 49.0,
+        "call_total": -38.0,
+        "significance": 87.0,
         "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
+        "deltas": {
+          "59750": {
+            "put": -2.0,
+            "call": 0
+          },
+          "60000": {
+            "put": 50.0,
+            "call": -36.0
+          },
+          "60125": {
+            "put": 0,
+            "call": -1.0
+          },
+          "60250": {
+            "put": 1.0,
+            "call": -1.0
+          }
+        },
+        "put_total_delta": 74.0,
+        "call_total_delta": -11.0
+      },
+      {
+        "name": "東海東京証券",
+        "category": "domestic",
+        "category_label": "国内",
+        "customer_type": "ー",
+        "futures": {
+          "nk225_large": 202.0,
+          "nk225_mini": -2172.0,
+          "topix": -39.0,
+          "direction": "フラット",
+          "summary": "N225 +202 / mini -2172 / TOPIX -39"
+        },
+        "positions": {
+          "59750": {
+            "put": 0,
+            "call": 0
+          },
+          "59875": {
+            "put": 0,
+            "call": 0
+          },
+          "60000": {
+            "put": -70.0,
+            "call": -1.0
+          },
+          "60125": {
+            "put": 0,
+            "call": 0
+          },
+          "60250": {
+            "put": 0,
+            "call": 0
+          }
+        },
+        "put_total": -70.0,
+        "call_total": -1.0,
+        "significance": 71.0,
+        "is_new": true
+      },
+      {
+        "name": "ドイツ証券",
+        "category": "eu",
+        "category_label": "欧系",
+        "customer_type": "ー",
+        "futures": {
+          "nk225_large": 5013.0,
+          "nk225_mini": -112.0,
+          "topix": 7388.0,
+          "direction": "ロング",
+          "summary": "N225 +5013 / mini -112 / TOPIX +7388",
+          "nk225_large_delta": -714.0
+        },
+        "positions": {
+          "59750": {
+            "put": 0,
+            "call": 0
+          },
+          "59875": {
+            "put": 0,
+            "call": 0
+          },
+          "60000": {
+            "put": -31.0,
+            "call": 31.0
+          },
+          "60125": {
+            "put": 0,
+            "call": 0
+          },
+          "60250": {
+            "put": 0,
+            "call": 0
+          }
+        },
+        "put_total": -31.0,
+        "call_total": 31.0,
+        "significance": 62.0,
+        "is_new": false,
+        "deltas": {
+          "60000": {
+            "put": -31.0,
+            "call": 31.0
+          }
+        },
+        "put_total_delta": 69.0,
+        "call_total_delta": -69.0
+      },
+      {
+        "name": "フィリップ・キャ証券",
+        "category": "hf",
+        "category_label": "HF代理",
+        "customer_type": "ー",
+        "futures": {
+          "nk225_large": -323.0,
+          "nk225_mini": -655.0,
+          "topix": 29.0,
+          "direction": "ショート",
+          "summary": "N225 -323 / mini -655 / TOPIX +29"
+        },
+        "positions": {
+          "59750": {
+            "put": 0,
+            "call": 0
+          },
+          "59875": {
+            "put": 0,
+            "call": 0
+          },
+          "60000": {
+            "put": -25.0,
+            "call": -13.0
+          },
+          "60125": {
+            "put": 0,
+            "call": 0
+          },
+          "60250": {
+            "put": 0,
+            "call": 0
+          }
+        },
+        "put_total": -25.0,
+        "call_total": -13.0,
+        "significance": 38.0,
+        "is_new": true
       },
       {
         "name": "三菱ＵＦＪｅスマート",
@@ -2303,128 +2609,47 @@
         "category_label": "国内",
         "customer_type": "国内個人投資家（ネットトレーダー）",
         "futures": {
-          "nk225_large": 131.0,
-          "nk225_mini": 1139.0,
-          "topix": 141.0,
+          "nk225_large": 42.0,
+          "nk225_mini": 1069.0,
+          "topix": 132.0,
           "direction": "ロング",
-          "summary": "N225 +131 / mini +1139 / TOPIX +141",
-          "nk225_large_delta": 0.0
+          "summary": "N225 +42 / mini +1069 / TOPIX +132",
+          "nk225_large_delta": -89.0
         },
         "positions": {
-          "58500": {
-            "put": -4.0,
-            "call": 0
-          },
-          "58625": {
+          "59750": {
             "put": 0,
             "call": 0
           },
-          "58750": {
+          "59875": {
             "put": 0,
             "call": 0
           },
-          "58875": {
+          "60000": {
+            "put": -24.0,
+            "call": -12.0
+          },
+          "60125": {
             "put": 0,
             "call": 0
           },
-          "59000": {
-            "put": 5.0,
-            "call": -4.0
+          "60250": {
+            "put": 0,
+            "call": 0
           }
         },
-        "put_total": 1.0,
-        "call_total": -4.0,
-        "significance": 5.0,
+        "put_total": -24.0,
+        "call_total": -12.0,
+        "significance": 36.0,
         "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
-      },
-      {
-        "name": "楽天証券",
-        "category": "domestic",
-        "category_label": "国内",
-        "customer_type": "国内個人投資家（ネットトレーダー）",
-        "futures": {
-          "nk225_large": 0,
-          "nk225_mini": 689.0,
-          "topix": 0,
-          "direction": "フラット",
-          "summary": "mini +689",
-          "nk225_large_delta": 0
-        },
-        "positions": {
-          "58500": {
-            "put": 1.0,
-            "call": -1.0
-          },
-          "58625": {
-            "put": 0,
-            "call": 0
-          },
-          "58750": {
-            "put": 0,
-            "call": -1.0
-          },
-          "58875": {
-            "put": 0,
-            "call": 1.0
-          },
-          "59000": {
-            "put": 1.0,
-            "call": 3.0
+        "deltas": {
+          "60000": {
+            "put": -24.0,
+            "call": -12.0
           }
         },
-        "put_total": 2.0,
-        "call_total": 2.0,
-        "significance": 4.0,
-        "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
-      },
-      {
-        "name": "マネックス証券",
-        "category": "other",
-        "category_label": "その他",
-        "customer_type": "国内個人投資家（ネットトレーダー）",
-        "futures": {
-          "nk225_large": 52.0,
-          "nk225_mini": 464.0,
-          "topix": 0,
-          "direction": "フラット",
-          "summary": "N225 +52 / mini +464",
-          "nk225_large_delta": 0.0
-        },
-        "positions": {
-          "58500": {
-            "put": 0,
-            "call": 5.0
-          },
-          "58625": {
-            "put": 0,
-            "call": 0
-          },
-          "58750": {
-            "put": 0,
-            "call": 0
-          },
-          "58875": {
-            "put": 0,
-            "call": 0
-          },
-          "59000": {
-            "put": 0,
-            "call": -2.0
-          }
-        },
-        "put_total": 0,
-        "call_total": 3.0,
-        "significance": 3.0,
-        "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0,
-        "call_total_delta": 0.0
+        "put_total_delta": -25.0,
+        "call_total_delta": -8.0
       },
       {
         "name": "インタラクティブ証券",
@@ -2432,85 +2657,182 @@
         "category_label": "HF代理",
         "customer_type": "ー",
         "futures": {
-          "nk225_large": -221.0,
-          "nk225_mini": 1421.0,
-          "topix": -276.0,
-          "direction": "TOPIX ショート",
-          "summary": "N225 -221 / mini +1421 / TOPIX -276",
-          "nk225_large_delta": 0.0
+          "nk225_large": -234.0,
+          "nk225_mini": -112.0,
+          "topix": -308.0,
+          "direction": "ショート",
+          "summary": "N225 -234 / mini -112 / TOPIX -308",
+          "nk225_large_delta": -13.0
         },
         "positions": {
-          "58500": {
+          "59750": {
             "put": 0,
             "call": 0
           },
-          "58625": {
+          "59875": {
             "put": 0,
             "call": 0
           },
-          "58750": {
+          "60000": {
+            "put": -18.0,
+            "call": 9.0
+          },
+          "60125": {
             "put": 0,
             "call": 0
           },
-          "58875": {
+          "60250": {
             "put": 0,
             "call": 0
-          },
-          "59000": {
-            "put": 1.0,
-            "call": 2.0
           }
         },
-        "put_total": 1.0,
-        "call_total": 2.0,
-        "significance": 3.0,
+        "put_total": -18.0,
+        "call_total": 9.0,
+        "significance": 27.0,
         "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
+        "deltas": {
+          "60000": {
+            "put": -18.0,
+            "call": 9.0
+          }
+        },
+        "put_total_delta": -19.0,
+        "call_total_delta": 7.0
       },
       {
-        "name": "岩井コスモ証券",
+        "name": "ＳＭＢＣ日興証券",
         "category": "domestic",
         "category_label": "国内",
-        "customer_type": "国内個人投資家（ネットトレーダー）",
+        "customer_type": "ー",
         "futures": {
-          "nk225_large": 0,
-          "nk225_mini": 0,
-          "topix": 0,
-          "direction": "OP専業",
-          "summary": "",
-          "nk225_large_delta": 0
+          "nk225_large": 4985.0,
+          "nk225_mini": -481.0,
+          "topix": 818.0,
+          "direction": "ロング",
+          "summary": "N225 +4985 / mini -481 / TOPIX +818",
+          "nk225_large_delta": 319.0
         },
         "positions": {
-          "58500": {
-            "put": -1.0,
-            "call": 0
-          },
-          "58625": {
+          "59750": {
             "put": 0,
             "call": 0
           },
-          "58750": {
+          "59875": {
             "put": 0,
             "call": 0
           },
-          "58875": {
+          "60000": {
+            "put": 0,
+            "call": 20.0
+          },
+          "60125": {
             "put": 0,
             "call": 0
           },
-          "59000": {
+          "60250": {
             "put": 0,
             "call": 0
           }
         },
-        "put_total": -1.0,
-        "call_total": 0,
-        "significance": 1.0,
+        "put_total": 0,
+        "call_total": 20.0,
+        "significance": 20.0,
         "is_new": false,
-        "deltas": {},
+        "deltas": {
+          "60000": {
+            "put": 0,
+            "call": 20.0
+          }
+        },
         "put_total_delta": 0.0,
-        "call_total_delta": 0
+        "call_total_delta": 30.0
+      },
+      {
+        "name": "マネックス証券",
+        "category": "other",
+        "category_label": "その他",
+        "customer_type": "国内個人投資家（ネットトレーダー）",
+        "futures": {
+          "nk225_large": 36.0,
+          "nk225_mini": 607.0,
+          "topix": 0,
+          "direction": "フラット",
+          "summary": "N225 +36 / mini +607",
+          "nk225_large_delta": -16.0
+        },
+        "positions": {
+          "59750": {
+            "put": 0,
+            "call": 0
+          },
+          "59875": {
+            "put": 0,
+            "call": 0
+          },
+          "60000": {
+            "put": 0,
+            "call": 20.0
+          },
+          "60125": {
+            "put": 0,
+            "call": 0
+          },
+          "60250": {
+            "put": 0,
+            "call": 0
+          }
+        },
+        "put_total": 0,
+        "call_total": 20.0,
+        "significance": 20.0,
+        "is_new": false,
+        "deltas": {
+          "60000": {
+            "put": 0,
+            "call": 20.0
+          }
+        },
+        "put_total_delta": 0,
+        "call_total_delta": 17.0
+      },
+      {
+        "name": "安藤証券",
+        "category": "domestic",
+        "category_label": "国内",
+        "customer_type": "ー",
+        "futures": {
+          "nk225_large": 0,
+          "nk225_mini": -525.0,
+          "topix": 0,
+          "direction": "フラット",
+          "summary": "mini -525"
+        },
+        "positions": {
+          "59750": {
+            "put": 0,
+            "call": 0
+          },
+          "59875": {
+            "put": 0,
+            "call": 0
+          },
+          "60000": {
+            "put": 5.0,
+            "call": -4.0
+          },
+          "60125": {
+            "put": 0,
+            "call": 0
+          },
+          "60250": {
+            "put": 0,
+            "call": 0
+          }
+        },
+        "put_total": 5.0,
+        "call_total": -4.0,
+        "significance": 9.0,
+        "is_new": true
       }
     ],
     "prev_date": "20261204"
