@@ -98,14 +98,21 @@ def build(data_dir):
     rows = []
     for p in fe.get('per_strike') or []:
         k = p['strike']
-        if close and abs(k - close) <= 4600 and k % 500 == 0:
+        if close and abs(k - close) <= 4700 and k % 500 == 0:
             rows.append((k, p.get('put_oi') or 0, p.get('put_oi_chg') or 0,
                          p.get('call_oi') or 0, p.get('call_oi_chg') or 0))
     rows.sort(reverse=True)
 
     concl, levels = _md_parts(os.path.join(data_dir, 'manual_assessment_%s.md' % date))
     ck = render_checks.build(data_dir) if render_checks else None
-    info = dict(date=date, label=meta.get('date_formatted', date), close=close, chg=chg,
+    blocks = []
+    ob = _load(os.path.join(data_dir, 'opt_blocks.json')) or {}
+    if date in (ob.get('days') or {}):
+        for b in sorted(ob['days'][date].get('blocks') or [], key=lambda b: -b['lots'])[:3]:
+            who = '・'.join('%s %s' % (x['broker'].replace('証券', '').replace('クリアリン', '').replace('グループ', '').replace('・ホンコン', ''),
+                                       format(int(x.get('vol') or 0), ',')) for x in (b.get('a') or [])[:2])
+            blocks.append((b['side'], b['k'], b['lots'], who, b.get('verdict') or ''))
+    info = dict(blocks=blocks, date=date, label=meta.get('date_formatted', date), close=close, chg=chg,
                 pct=(chg / prev * 100) if chg is not None else None, vi=vi, iv=iv, skew=skew,
                 days_to_sq=meta.get('days_to_sq'), sq_label=meta.get('sq_label', ''),
                 exp_label=fe.get('label', ''), max_pain=ind.get('max_pain'),
@@ -124,15 +131,29 @@ def _html(i):
     chg = ('%s%s（%+.2f%%）' % ('+' if i['chg'] >= 0 else '−', format(abs(int(round(i['chg']))), ','), i['pct'])) if i['chg'] is not None else ''
     mx = max([max(r[1], r[3]) for r in i['rows']] or [1])
     spot = i['close'] or 0
-    near = min(i['rows'], key=lambda r: abs(r[0] - spot))[0] if i['rows'] else None
-    bars = ''
+    bars, spot_done = '', False
+    k_of = lambda v: ('%.1fk' % (v / 1000)) if v >= 1000 else str(v)
+    # scale to the 3rd-largest bar so one huge strike (P/C 60,000) does not
+    # flatten the other walls; bars past the scale are clipped, with the number shown
+    vals = sorted([v for r in i['rows'] for v in (r[1], r[3]) if v], reverse=True)
+    mx = (vals[2] if len(vals) > 2 else (vals[0] if vals else 1)) * 1.15
+    top_p = set(r[0] for r in sorted(i['rows'], key=lambda r: -r[1])[:3])
+    top_c = set(r[0] for r in sorted(i['rows'], key=lambda r: -r[3])[:3])
     for k, p, pc, c, cc in i['rows']:
-        bars += ('<div class="br%s"><div class="pl"><span class="dv">%s</span><i style="width:%.1f%%"></i></div>'
-                 '<div class="k">%s</div><div class="cl"><i style="width:%.1f%%"></i><span class="dv">%s</span></div></div>'
-                 % (' at' if k == near else '', ('%+d' % pc) if abs(pc) >= 200 else '', min(100, p / mx * 100),
-                    format(k, ','), min(100, c / mx * 100), ('%+d' % cc) if abs(cc) >= 200 else ''))
+        if not spot_done and spot and k < spot:
+            bars += '<div class="sp"><span>日経平均 %s</span></div>' % format(int(round(spot)), ',')
+            spot_done = True
+        big_p, big_c = k in top_p and p > 0, k in top_c and c > 0
+        bars += ('<div class="br"><div class="pl"><span class="dv">%s</span><i style="width:%.1f%%">%s</i></div>'
+                 '<div class="k">%s</div><div class="cl"><i style="width:%.1f%%">%s</i><span class="dv">%s</span></div></div>'
+                 % (('%+d' % pc) if abs(pc) >= 200 else '', min(100, p / mx * 100), ('<b>%s</b>' % k_of(p)) if big_p else '',
+                    format(k, ','), min(100, c / mx * 100), ('<b>%s</b>' % k_of(c)) if big_c else '',
+                    ('%+d' % cc) if abs(cc) >= 200 else ''))
     concl = ''.join('<li>%s</li>' % e(s) for s in i['concl']) or '<li>Claudeの分析はまだありません</li>'
     lv = ''.join('<tr><td class="n">%s</td><td class="p">%s</td></tr>' % (e(r[0]), e(r[1])) for r in i['levels'])
+    bk = ''.join('<tr><td class="n"><span style="color:%s;font-weight:700">%s%s</span> %s枚<br><small>%s%s</small></td></tr>'
+                 % ('#b91c1c' if sd == 'P' else '#1d4ed8', sd, format(k, ','), format(lots, ','), e(who),
+                    ('（%s）' % e(vd)) if vd else '') for sd, k, lots, who, vd in i['blocks'])
     ck = i['ck']
     cks = ('答え合わせ（これまで）　<b class="h">○%d</b> <b class="pt">△%d</b> <b class="m">×%d</b>　的中率 <b>%s%%</b>'
            % (ck['count']['hit'], ck['count']['part'], ck['count']['miss'], ck['score'])) if ck else ''
@@ -159,9 +180,12 @@ td.n{color:#57534e;white-space:nowrap}td.p{font-weight:700;text-align:right;whit
 .br{display:grid;grid-template-columns:1fr 96px 1fr;align-items:center;height:31px}
 .br .k{text-align:center;font-size:20px;color:#57534e}.br.at .k{background:#fbbf24;color:#1c1917;font-weight:700;border-radius:6px}
 .pl,.cl{position:relative;height:20px;display:flex;align-items:center}.pl{justify-content:flex-end}
-.pl i{display:block;height:20px;background:#dc6b6b;border-radius:3px 0 0 3px}.cl i{display:block;height:20px;background:#5b8fd9;border-radius:0 3px 3px 0}
+.pl i{display:flex;align-items:center;justify-content:flex-start;height:20px;background:#dc6b6b;border-radius:3px 0 0 3px;font-style:normal}.cl i{display:flex;align-items:center;justify-content:flex-end;height:20px;background:#5b8fd9;border-radius:0 3px 3px 0;font-style:normal}
+.pl i b,.cl i b{font-size:16px;color:#fff;padding:0 5px;white-space:nowrap}
+.sp{position:relative;height:22px;display:flex;align-items:center;justify-content:center}.sp:before{content:'';position:absolute;left:0;right:0;top:50%%;border-top:2px dashed #d97706}.sp span{position:relative;background:#f6f3ee;color:#b45309;font-size:17px;font-weight:700;padding:0 8px}
+table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-height:1.35}table.bk small{font-size:17px;color:#57534e}
 .dv{font-size:16px;color:#44403c;padding:0 5px;white-space:nowrap}
-.lg{display:flex;justify-content:space-between;font-size:18px;color:#78716c;margin:4px 0}
+.lg{display:flex;justify-content:space-between;font-size:15px;color:#78716c;margin:4px 0;white-space:nowrap;gap:6px}
 .ft{position:absolute;left:52px;right:52px;bottom:36px;display:flex;justify-content:space-between;font-size:20px;color:#57534e;border-top:2px solid #1c1917;padding-top:12px}
 .ft b.h{color:#16a34a}.ft b.pt{color:#d97706}.ft b.m{color:#dc2626}
 </style></head><body>
@@ -173,8 +197,8 @@ td.n{color:#57534e;white-space:nowrap}td.p{font-weight:700;text-align:right;whit
 <div><span>スキュー</span><b>%(skew)s</b></div><div><span>MaxPain</span><b>%(mp)s</b></div>
 <div><span>建玉の壁</span><b style="font-size:22px;line-height:1.25;display:block">P %(pw)s<br>C %(cw)s</b></div></div>
 <div class="rg"><div>明日の想定値幅（日経VIから）<b>%(r1lo)s 〜 %(r1hi)s</b></div><div>SQまでの想定レンジ（1σ）<b>%(sqlo)s 〜 %(sqhi)s</b></div></div>
-<div class="cols"><div><h3>Claudeの分析（結論）</h3><ul>%(concl)s</ul><table>%(lv)s</table></div>
-<div><h3>建玉の分布（%(exp)s）</h3><div class="lg"><span>◀ プット</span><span>数字は前日比（±200枚以上）</span><span>コール ▶</span></div>%(bars)s</div></div>
+<div class="cols"><div><h3>Claudeの分析（結論）</h3><ul>%(concl)s</ul><table>%(lv)s</table>%(bkh)s</div>
+<div><h3>建玉の分布（%(exp)s）</h3><div class="lg"><span>◀ プット</span><span>白字＝建玉 上位3（k＝千枚）／外＝前日比</span><span>コール ▶</span></div>%(bars)s</div></div>
 <div class="ft"><span>%(ck)s</span><span>投資助言ではありません</span></div>
 </body></html>""" % dict(
         date=e(i['date']), label=e(i['label']), sq_label=e(i['sq_label']), dsq=i['days_to_sq'] or '—',
@@ -184,7 +208,8 @@ td.n{color:#57534e;white-space:nowrap}td.p{font-weight:700;text-align:right;whit
         pw=_n(max(i['rows'], key=lambda r: r[1])[0]) if i['rows'] else '—',
         cw=_n(max(i['rows'], key=lambda r: r[3])[0]) if i['rows'] else '—',
         r1lo=_n(r1.get('low')), r1hi=_n(r1.get('high')), sqlo=_n(i['sq_lo']), sqhi=_n(i['sq_hi']),
-        concl=concl, lv=lv, bars=bars, ck=cks)
+        concl=concl, lv=lv, bars=bars, ck=cks,
+        bkh=('<h3 style="margin-top:22px">今日の大口（J-NET）</h3><table class="bk">%s</table>' % bk) if bk else '')
 
 
 def main():

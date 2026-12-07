@@ -93,7 +93,7 @@ def flow(store, oi_ts, n=20):
     return out if out['dates'] else None
 
 
-def data_script(store, s03=None, s05=None, oi_ts=None):
+def data_script(store, s03=None, s05=None, oi_ts=None, s06=None):
     d = build(store, s03)
     if not d:
         return ''
@@ -101,6 +101,20 @@ def data_script(store, s03=None, s05=None, oi_ts=None):
     d['moves'] = sorted((m for m in (s05 or []) if isinstance(m, dict) and m.get('change')),
                         key=lambda m: -abs(m['change']))
     d['flow'] = flow(store, oi_ts)
+    # wall ladder: the front month's 3 biggest call strikes at/above the index
+    # and 3 biggest put strikes at/below it (ATM±5,000), as one price-sorted list
+    dist = (s06 or {}).get('distribution') or []
+    spot = (d['flow'] or {}).get('close', [None])[-1] if d.get('flow') else None
+    spot = spot or (s06 or {}).get('atm')
+    rows = []
+    if dist and spot:
+        calls = sorted((r for r in dist if r['strike'] >= spot - 250 and r.get('call_oi')), key=lambda r: -r['call_oi'])[:3]
+        puts = sorted((r for r in dist if r['strike'] <= spot + 250 and r.get('put_oi')), key=lambda r: -r['put_oi'])[:3]
+        ks = sorted({r['strike'] for r in calls + puts}, reverse=True)
+        by = {r['strike']: r for r in dist}
+        rows = [{'k': k, 'p': by[k]['put_oi'], 'pc': by[k]['put_change'], 'c': by[k]['call_oi'], 'cc': by[k]['call_change']} for k in ks]
+    d['walls'] = {'label': (s06 or {}).get('distribution_label'), 'spot': spot, 'rows': rows}
+
     return 'window.OB_DATA = %s;\n' % json.dumps(d, ensure_ascii=False, separators=(',', ':'))
 
 
@@ -143,6 +157,19 @@ OB_CARD_CSS = r"""
 .ob-sec:first-child{margin-top:0}
 .ob-sum{font-size:13px;color:var(--text);line-height:1.7;margin:0 2px}
 .ob-flag{font-size:13px;font-weight:600;color:#fbbf24;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.45);border-radius:8px;padding:6px 10px;margin:6px 0}
+.ob-kp{margin:12px 0 4px;border:1px solid var(--border);border-radius:9px;padding:6px 10px}
+.ob-kr{padding:6px 0}.ob-kr+.ob-kr{border-top:1px dashed var(--border)}
+.ob-kh{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--sub);margin-bottom:4px}
+.ob-more{font-weight:500;color:var(--accent);cursor:pointer;white-space:nowrap}
+.ob-kl{font-size:13px;line-height:1.7;font-family:'DM Mono',monospace}
+.ob-kc{color:var(--sub);font-size:11px}
+.ob-lad{width:100%;border-collapse:collapse;font-family:'DM Mono',monospace;font-size:13px}
+.ob-lad th{font-size:11px;color:var(--sub);font-weight:500;padding:2px 4px;border-bottom:1px solid var(--border)}
+.ob-lad td{padding:4px;text-align:center;border-bottom:1px solid rgba(38,44,58,.35)}
+.ob-lad td.ob-k{font-weight:600}
+.ob-lad tr.ob-spot td{color:#fbbf24;font-size:11px;padding:2px;border-bottom:0}
+.ob-big{font-weight:700}
+.ob-who2{font-size:11px;color:var(--sub);font-family:inherit}.ob-sep{color:var(--sub);margin:0 4px}
 .ob-svg{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:9px;background:#0f1220;margin-top:4px}
 .ob-pcs{display:flex;align-items:flex-end;gap:2px;height:34px;margin:8px 0 2px}
 .ob-pcs i{flex:1;background:#5b647a;border-radius:2px 2px 0 0;min-height:2px}
@@ -204,6 +231,32 @@ function obBlock(b){
 function obTicks(lo,hi){var st=[250,500,1000,2000,2500,5000,10000],s=st[st.length-1];
   for(var i=0;i<st.length;i++){if((hi-lo)/st[i]<=4){s=st[i];break;}}
   var t=[];for(var v=Math.ceil(lo/s)*s;v<=hi;v+=s)t.push(v);return t;}
+
+// open another card (accordion: the current one closes) and scroll to it
+function obJump(ev,id){ev.stopPropagation();var c=document.querySelector('[data-card="'+id+'"]');
+  if(c&&!c.classList.contains('open')){var h=c.querySelector('.card-hdr');if(h)h.click();}else if(c)c.scrollIntoView({behavior:'smooth',block:'start'});}
+function obKeyPoints(){
+  var D=window.OB_DATA,W=D.walls||{},h='<div class="ob-kp">';
+  if((W.rows||[]).length){
+    var mx=1;W.rows.forEach(function(r){mx=Math.max(mx,r.p,r.c);});
+    var cell=function(v,c,side){var big=v>=mx*0.5;return '<span class="'+(big?'ob-big ':'')+(side==='P'?'ob-p':'ob-c')+'">'+obN(v)+'</span><span class="ob-kc"> '+(c?obS(c):'')+'</span>';};
+    h+='<div class="ob-kr"><div class="ob-kh">建玉の壁'+(W.label?'（'+W.label.replace(/^20\d\d年/,'')+'）':'')
+      +'<a class="ob-more" onclick="obJump(event,\'dist\')">分布を見る ›</a></div>'
+      +'<table class="ob-lad"><thead><tr><th>プット建玉</th><th>行使価格</th><th>コール建玉</th></tr></thead><tbody>';
+    var put=false;
+    W.rows.forEach(function(r){
+      if(!put&&W.spot&&r.k<W.spot){h+='<tr class="ob-spot"><td colspan="3">― 日経平均 '+obN(W.spot)+' ―</td></tr>';put=true;}
+      h+='<tr><td>'+cell(r.p,r.pc,'P')+'</td><td class="ob-k">'+obN(r.k)+'</td><td>'+cell(r.c,r.cc,'C')+'</td></tr>';});
+    if(!put&&W.spot)h+='<tr class="ob-spot"><td colspan="3">― 日経平均 '+obN(W.spot)+' ―</td></tr>';
+    h+='</tbody></table><div class="ob-kc" style="margin-top:2px">現在値より上のコール・下のプットで建玉が多い行使価格（各3つ）。太字＝最大の半分以上、小さい数字＝前日比</div></div>';}
+  var bl=(D.blocks||[]).slice().sort(function(a,b){return b.lots-a.lots;}).slice(0,3);
+  h+='<div class="ob-kr"><div class="ob-kh">今日の大口（J-NET）<a class="ob-more" onclick="obJump(event,\'opt_blocks\')">大口を見る ›</a></div>';
+  if(!bl.length)h+='<div class="ob-kl">該当なし</div>';
+  bl.forEach(function(b){var who=(b.a||[]).slice(0,2).map(function(x){return obNm(x.broker).replace('・ホンコン','')+' '+obN(x.vol);}).join('・');
+    h+='<div class="ob-kl"><span class="'+(b.side==='P'?'ob-p':'ob-c')+'">'+b.side+obN(b.k)+'</span> <b>'+obN(b.lots)+'</b>枚'
+      +(b.verdict?'<span class="ob-kc">（'+b.verdict+'）</span>':'')+'<br><span class="ob-who2">'+who+'</span></div>';});
+  return h+'</div></div>';
+}
 function obFlowChart(){
   var F=window.OB_DATA.flow;if(!F||F.dates.length<3)return '';
   var n=F.dates.length,W=360,H=262,L=8,R=44,T=14,PB=176,VT=190,VB=236,cw=(W-L-R)/n;
@@ -237,7 +290,7 @@ function obFlowChart(){
   s+='<text x="'+L+'" y="'+(VT-3)+'" font-size="9" fill="#8888aa">取引高（プット＋コール、最大 '+obN(vm)+'、点線＝平均、▼＝平均の1.5倍以上）</text>';
   for(var i=0;i<n;i+=Math.ceil(n/5)){var d=F.dates[i];s+='<text x="'+(L+i*cw+cw/2).toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" font-size="9" fill="#8888aa">'+(+d.slice(4,6))+'/'+(+d.slice(6,8))+'</text>';}
   return '<div class="ob-sec">直近'+n+'日のプット・コールの建玉の増減（棒）と日経平均（線）、取引高（下段）</div>'+s+'</svg>'
-    +'<div class="ob-pcl" style="justify-content:flex-start;gap:12px;margin-top:4px"><span><i style="display:inline-block;width:10px;height:10px;background:#f87171;vertical-align:middle"></i> プット</span><span><i style="display:inline-block;width:10px;height:10px;background:#60a5fa;vertical-align:middle"></i> コール</span><span>ラージ。建玉は前日にもあった限月だけで比べた増減（SQで消えた限月は除く）</span></div>';
+    +'<div class="ob-pcl" style="justify-content:flex-start;flex-wrap:wrap;gap:4px 12px;margin-top:4px"><span style="white-space:nowrap"><i style="display:inline-block;width:10px;height:10px;background:#f87171;vertical-align:middle"></i> プット</span><span style="white-space:nowrap"><i style="display:inline-block;width:10px;height:10px;background:#60a5fa;vertical-align:middle"></i> コール</span><span>ラージ。建玉は前日にもあった限月だけで比べた増減（SQで消えた限月は除く）</span></div>';
 }
 function obVolBuild(){
   var D=window.OB_DATA;if(!D)return '<div class="insight">データなし</div>';
@@ -249,6 +302,7 @@ function obVolBuild(){
   }
   if(D.today_special) h+='<div class="ob-flag">特異日：コールの取引高がプットを上回った（普段はプットの方が多い）</div>';
   h+=obFlowChart();
+  h+=obKeyPoints();
   if(D.pc_hist&&D.pc_hist.length>2){
     var mx=0;for(var i=0;i<D.pc_hist.length;i++)mx=Math.max(mx,D.pc_hist[i].put/D.pc_hist[i].call);
     h+='<div class="ob-pcs">';
