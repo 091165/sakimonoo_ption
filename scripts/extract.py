@@ -1118,7 +1118,7 @@ def extract_s07(wb_jnet):
         h_val = safe_num(row[7].value if len(row) > 7 else None)
 
         # Exclude SBI
-        if 'ＳＢＩ' in f_val or 'SBI' in f_val.upper():
+        if any(r in f_val for r in ('ＳＢＩ', '楽天', 'ｅスマート', 'マネックス', '松井', 'カブコム')) or 'SBI' in f_val.upper():
             continue
 
         # Filter >= 100

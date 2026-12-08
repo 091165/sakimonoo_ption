@@ -108,10 +108,14 @@ def build(data_dir):
     blocks = []
     ob = _load(os.path.join(data_dir, 'opt_blocks.json')) or {}
     if date in (ob.get('days') or {}):
+        RET = ('ＳＢＩ', 'SBI', '楽天', 'ｅスマート', 'マネックス', '松井', 'カブコム')
         for b in sorted(ob['days'][date].get('blocks') or [], key=lambda b: -b['lots'])[:3]:
+            legs = sorted((x for x in (b.get('a') or []) + (b.get('b') or []) if not any(r in x['broker'] for r in RET)),
+                          key=lambda x: -(x.get('vol') or 0))
             who = '・'.join('%s %s' % (x['broker'].replace('証券', '').replace('クリアリン', '').replace('グループ', '').replace('・ホンコン', ''),
-                                       format(int(x.get('vol') or 0), ',')) for x in (b.get('a') or [])[:2])
-            blocks.append((b['side'], b['k'], b['lots'], who, b.get('verdict') or ''))
+                                       format(int(x.get('vol') or 0), ',')) for x in legs[:2])
+            oi_chg = b.get('chg')
+            blocks.append((b['side'], b['k'], b['lots'], who, ('建玉 %+d' % oi_chg) if oi_chg is not None else ''))
     info = dict(blocks=blocks, date=date, label=meta.get('date_formatted', date), close=close, chg=chg,
                 pct=(chg / prev * 100) if chg is not None else None, vi=vi, iv=iv, skew=skew,
                 days_to_sq=meta.get('days_to_sq'), sq_label=meta.get('sq_label', ''),
@@ -153,7 +157,7 @@ def _html(i):
     lv = ''.join('<tr><td class="n">%s</td><td class="p">%s</td></tr>' % (e(r[0]), e(r[1])) for r in i['levels'])
     bk = ''.join('<tr><td class="n"><span style="color:%s;font-weight:700">%s%s</span> %s枚<br><small>%s%s</small></td></tr>'
                  % ('#b91c1c' if sd == 'P' else '#1d4ed8', sd, format(k, ','), format(lots, ','), e(who),
-                    ('（%s）' % e(vd)) if vd else '') for sd, k, lots, who, vd in i['blocks'])
+                    ('　%s' % e(vd)) if vd else '') for sd, k, lots, who, vd in i['blocks'])
     ck = i['ck']
     cks = ('答え合わせ（これまで）　<b class="h">○%d</b> <b class="pt">△%d</b> <b class="m">×%d</b>　的中率 <b>%s%%</b>'
            % (ck['count']['hit'], ck['count']['part'], ck['count']['miss'], ck['score'])) if ck else ''
@@ -199,7 +203,7 @@ table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-
 <div class="rg"><div>明日の想定値幅（日経VIから）<b>%(r1lo)s 〜 %(r1hi)s</b></div><div>SQまでの想定レンジ（1σ）<b>%(sqlo)s 〜 %(sqhi)s</b></div></div>
 <div class="cols"><div><h3>Claudeの分析（結論）</h3><ul>%(concl)s</ul><table>%(lv)s</table>%(bkh)s</div>
 <div><h3>建玉の分布（%(exp)s）</h3><div class="lg"><span>◀ プット</span><span>白字＝建玉 上位3（k＝千枚）／外＝前日比</span><span>コール ▶</span></div>%(bars)s</div></div>
-<div class="ft"><span>%(ck)s</span><span>投資助言ではありません</span></div>
+<div class="ft"><span>データ：日本取引所グループ（建玉残高・J-NET手口・理論価格）、日経VI：日本経済新聞社</span><span>投資助言ではありません</span></div>
 </body></html>""" % dict(
         date=e(i['date']), label=e(i['label']), sq_label=e(i['sq_label']), dsq=i['days_to_sq'] or '—',
         close=_n(i['close']), chg=chg, col=col, vi=('%.1f' % i['vi']) if i['vi'] else '—',

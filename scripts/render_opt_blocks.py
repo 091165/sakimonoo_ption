@@ -142,15 +142,13 @@ def preview(store, s03=None):
     if not d['blocks']:
         return '<span class="mm-label">本日の大口（50枚以上）なし</span>'
     b = d['blocks'][0]
-    singles = sum(1 for x in d['blocks'] if x['kind'] == 'single')
     return ('<div class="mini-metrics">'
             '<div class="mini-metric"><div class="mm-label">本日最大の大口</div>'
             '<div class="mm-value" style="font-size:14px;color:%s">%s%s %s枚</div></div>'
-            '<div class="mini-metric"><div class="mm-label">大口の件数（うち単独クロス）</div>'
-            '<div class="mm-value" style="font-size:14px">%d件（%d件）</div></div></div>'
+            '<div class="mini-metric"><div class="mm-label">大口の件数</div>'
+            '<div class="mm-value" style="font-size:14px">%d件</div></div></div>'
             % ('var(--put)' if b['side'] == 'P' else 'var(--call)', b['side'], format(b['k'], ','),
-               format(b['lots'], ','), len(d['blocks']), singles))
-
+               format(b['lots'], ','), len(d['blocks'])))
 
 OB_CARD_CSS = r"""
 .ob-sec{font-family:Outfit;font-weight:600;color:var(--sub);font-size:13px;margin:14px 2px 6px}
@@ -209,24 +207,27 @@ function obS(n){return (n===null||n===undefined)?'—':((n>0?'+':'')+Math.round(
 function obNm(b){return String(b).replace('証券','').replace('クリアリン','').replace('グループ','');}
 function obLeg(x){return '<span class="ob-b'+(x.cat==='domestic'?' dom':'')+'">'+obNm(x.broker)+' '+obN(x.vol)+'</span>';}
 function obVcls(v){return v==='新規建て'?'ob-new':v==='決済'?'ob-close':v==='付け替え'?'ob-move':'ob-mix';}
+
+// online retail brokers are not 大口 (older stored days may still list them)
+var OB_RETAIL=['ＳＢＩ','SBI','楽天','ｅスマート','マネックス','松井','カブコム'];
+function obRet(n){return OB_RETAIL.some(function(r){return String(n).indexOf(r)>=0;});}
+function obLegs(b){return (b.a||[]).concat(b.b||[]).filter(function(x){return !obRet(x.broker);}).sort(function(x,y){return y.vol-x.vol;});}
+function obChg(b){return b.chg===null||b.chg===undefined?'':'建玉 <span class="'+(b.chg>0?'ob-up':b.chg<0?'ob-dn':'')+'">'+obS(b.chg)+'</span>';}
 function obWho(b){
-  if(b.kind==='single') return obLeg(b.a[0])+'<span class="ob-x">＝</span>約'+obN(b.lots)+'枚を同じ社内で売り買い';
-  if(b.kind==='pair') return b.a.map(obLeg).join('')+'<span class="ob-x">⟷</span>'+b.b.map(obLeg).join('<span class="ob-x">・</span>');
-  return '参加：'+b.a.map(obLeg).join(' ');
+  var L=obLegs(b);if(!L.length)return '';
+  if(b.kind==='single') return obLeg(L[0])+'<span class="ob-x">（1社で売りと買いの両方）</span>';
+  return L.map(obLeg).join('<span class="ob-x">・</span>');
 }
 function obBlock(b){
   var h='<div class="ob-blk"><div class="ob-hd"><span class="ob-k '+(b.side==='P'?'ob-p':'ob-c')+'">'+b.side+obN(b.k)+'</span>'
     +'<span class="ob-chip" style="color:var(--sub)">'+(+b.exp.slice(2))+'月限</span>'
-    +'<span class="ob-lots">約'+obN(b.lots)+'枚</span>'
-    +'<span class="ob-chip ob-'+b.kind+'">'+window.OB_DATA.kind[b.kind]+'</span>'
-    +(b.verdict?'<span class="ob-chip '+obVcls(b.verdict)+'">'+b.verdict+'</span>':'')+'</div>';
+    +'<span class="ob-lots">約'+obN(b.lots)+'枚</span></div>';
   h+='<div class="ob-who">'+obWho(b)+'</div>';
-  h+='<div class="ob-oi">建玉 '+obN(b.oi)+'（<span class="'+((b.chg||0)>0?'ob-up':(b.chg||0)<0?'ob-dn':'')+'">'+obS(b.chg)+'</span>）'
+  h+='<div class="ob-oi">建玉 '+obN(b.oi)+'（前日比 <span class="'+((b.chg||0)>0?'ob-up':(b.chg||0)<0?'ob-dn':'')+'">'+obS(b.chg)+'</span>）'
     +(b.vol?' ／ この日の取引高 '+obN(b.vol)+'枚のうち大口 '+obN(b.lots)+'枚':'')
     +' ／ '+b.sessions.map(function(s){return s==='day'?'日中':'夜間';}).join('・')+'</div></div>';
   return h;
 }
-
 // price ticks at round levels (節目) for the Nikkei line
 function obTicks(lo,hi){var st=[250,500,1000,2000,2500,5000,10000],s=st[st.length-1];
   for(var i=0;i<st.length;i++){if((hi-lo)/st[i]<=4){s=st[i];break;}}
@@ -252,9 +253,9 @@ function obKeyPoints(){
   var bl=(D.blocks||[]).slice().sort(function(a,b){return b.lots-a.lots;}).slice(0,3);
   h+='<div class="ob-kr"><div class="ob-kh">今日の大口（J-NET）<a class="ob-more" onclick="obJump(event,\'opt_blocks\')">大口を見る ›</a></div>';
   if(!bl.length)h+='<div class="ob-kl">該当なし</div>';
-  bl.forEach(function(b){var who=(b.a||[]).slice(0,2).map(function(x){return obNm(x.broker).replace('・ホンコン','')+' '+obN(x.vol);}).join('・');
+  bl.forEach(function(b){var who=obLegs(b).slice(0,2).map(function(x){return obNm(x.broker).replace('・ホンコン','')+' '+obN(x.vol);}).join('・');
     h+='<div class="ob-kl"><span class="'+(b.side==='P'?'ob-p':'ob-c')+'">'+b.side+obN(b.k)+'</span> <b>'+obN(b.lots)+'</b>枚'
-      +(b.verdict?'<span class="ob-kc">（'+b.verdict+'）</span>':'')+'<br><span class="ob-who2">'+who+'</span></div>';});
+      +'<span class="ob-kc">　'+obChg(b)+'</span><br><span class="ob-who2">'+who+'</span></div>';});
   return h+'</div></div>';
 }
 function obFlowChart(){
@@ -330,18 +331,18 @@ function obBuild(){
   h+='<div class="ob-sec">直近'+D.log_days+'営業日の大口</div><div class="ob-sum" style="color:var(--sub);margin-bottom:4px">最新日（'+(+D.date.slice(4,6))+'/'+(+D.date.slice(6))+'）は50枚以上すべて、それより前は300枚以上</div>';
   if(!D.log.length) h+='<div class="ob-sum">該当なし</div>';
   else{
-  h+='<table class="ob-log"><thead><tr><th>日付</th><th>銘柄</th><th style="text-align:right">枚数</th><th>種類</th><th>建玉</th></tr></thead><tbody>';
+  h+='<table class="ob-log"><thead><tr><th>日付</th><th>銘柄</th><th style="text-align:right">枚数</th><th>主な参加者</th><th>建玉の増減</th></tr></thead><tbody>';
   for(var i=0;i<D.log.length;i++){var x=D.log[i];
     h+='<tr><td class="n" style="text-align:left">'+(+x.date.slice(4,6))+'/'+(+x.date.slice(6))+'</td>'
       +'<td class="n" style="text-align:left">'+(x.repeat?'<span class="ob-rep">★</span>':'')+'<span class="'+(x.side==='P'?'ob-p':'ob-c')+'">'+x.side+obN(x.k)+'</span><br><span style="color:var(--sub)">'+(+x.exp.slice(2))+'月限</span></td>'
       +'<td class="n">'+obN(x.lots)+'</td>'
-      +'<td>'+D.kind[x.kind]+'<br><span style="color:var(--sub)">'+(x.kind==='single'?obNm(x.a[0].broker):x.kind==='pair'?obNm(x.a[0].broker)+'⟷'+x.b.map(function(y){return obNm(y.broker);}).join('・'):x.a.slice(0,2).map(function(y){return obNm(y.broker);}).join('・')+'…')+'</span></td>'
-      +'<td class="n" style="text-align:left">'+obS(x.chg)+'<br><span style="color:var(--sub)">'+(x.verdict||'')+'</span></td></tr>';}
+      +'<td><span style="color:var(--sub)">'+obLegs(x).slice(0,3).map(function(y){return obNm(y.broker).replace('・ホンコン','');}).join('・')+'</span></td>'
+      +'<td class="n" style="text-align:left">'+obS(x.chg)+'</td></tr>';}
   h+='</tbody></table>';
   }
-  h+='<div class="ob-note"><b>相対</b>＝一番多い社が片側、残りの社がもう片側（枚数がほぼ一致）。<b>単独クロス</b>＝1社しか出てこない取引で、その社の中で顧客同士または自社と顧客の売りと買いを付け合わせたもの（出来高は枚数の2倍で載る）。'
-    +'<b>新規建て</b>＝建玉が大口の枚数の7割以上増えた、<b>決済</b>＝7割以上減った、<b>付け替え</b>＝増減が3割以内（玉が持ち主を移っただけ）。'
-    +'★＝期間中に同じ銘柄で2回以上の大口。手口には売り買いの区別がないため、どちらが買ったかは分かりません。</div>';
+  h+='<div class="ob-note">大口＝J-NET（立会外の取引）で、1つの銘柄に50枚以上の売買があったもの。手口には売りと買いの区別がないため、どの社が買ったかは分かりません。'
+    +'<b>建玉の増減</b>を見ると、大口の売買で新しい建玉ができた（増えた）のか、建玉が閉じられた（減った）のか、持ち主が入れ替わっただけ（ほぼ変わらない）のかの目安になります。'
+    +'★＝期間中に同じ銘柄で2回以上の大口。SBI・楽天などのネット証券は個人の注文をまとめたものなので除いています。</div>';
   return h;
 }
 """

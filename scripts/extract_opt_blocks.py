@@ -34,6 +34,8 @@ TINY_LEG = 0.05      # legs under 5% of the largest, or under 10 lots, are
 MIN_LEG = 10         # noise next to a block (retail SBI 2-6 lots, ...)
 PAIR_TOL = 0.15      # rest within ±15% of the top leg -> the two sides pair up
 KEEP = 30
+# Online retail brokers: their prints are many small customer orders pooled, not a block.
+RETAIL = ('ＳＢＩ', 'SBI', '楽天', 'ｅスマート', 'マネックス', '松井', 'カブコム')
 _CONTRACT = re.compile(r'([PC])(\d{4})-(\d+)$')
 JNET_FILES = ('_volume_by_participant_whole_day_J-NET.xlsx', '_volume_by_participant_night_J-NET.xlsx')
 MARKET_FILE = '_derivatives_market_data_whole_day.xlsx'
@@ -140,7 +142,10 @@ def build_day(oi, jnet):
     blocks = []
     for (side, exp, k), brokers in jnet.items():
         legs = sorted(({'broker': b, 'vol': int(v), 'cat': _classify(b), 'sessions': sorted(ss)}
-                       for b, (v, ss) in brokers.items()), key=lambda x: -x['vol'])
+                       for b, (v, ss) in brokers.items() if not any(r in b for r in RETAIL)),
+                      key=lambda x: -x['vol'])
+        if not legs:
+            continue
         kind, lots, a, b = classify(legs)
         if lots < MIN_LOTS:
             continue
