@@ -1,7 +1,7 @@
 {
   "nikkei_close": 59354.99,
   "nikkei_spot": 59354.99,
-  "futures_close": 59345.0,
+  "futures_close": 59365.0,
   "futures_source": "yahoo:NIY=F",
   "basis": -105,
   "basis_signal": "バックワーデーション（先物ディスカウント）",
@@ -11,7 +11,7 @@
   "vi_source": "nikkei",
   "vi_date": "2026-12-09",
   "source": "ohlc_history",
-  "timestamp": "2026-12-09T11:01:01.823266",
+  "timestamp": "2026-12-09T11:16:12.373728",
   "ohlc_history": [
     {
       "date": "2026-11-04",
