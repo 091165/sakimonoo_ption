@@ -110,10 +110,18 @@ def build(data_dir):
     if date in (ob.get('days') or {}):
         RET = ('ＳＢＩ', 'SBI', '楽天', 'ｅスマート', 'マネックス', '松井', 'カブコム')
         for b in sorted(ob['days'][date].get('blocks') or [], key=lambda b: -b['lots'])[:3]:
-            legs = sorted((x for x in (b.get('a') or []) + (b.get('b') or []) if not any(r in x['broker'] for r in RET)),
-                          key=lambda x: -(x.get('vol') or 0))
-            who = '・'.join('%s %s' % (x['broker'].replace('証券', '').replace('クリアリン', '').replace('グループ', '').replace('・ホンコン', ''),
-                                       format(int(x.get('vol') or 0), ',')) for x in legs[:2])
+            def _leg(side):
+                return sorted((x for x in (b.get(side) or []) if not any(r in x['broker'] for r in RET)),
+                              key=lambda x: -(x.get('vol') or 0))
+            def _names(ls, n=2):
+                t = '・'.join('%s %s' % (x['broker'].replace('証券', '').replace('クリアリン', '').replace('グループ', '').replace('・ホンコン', ''),
+                                         format(int(x.get('vol') or 0), ',')) for x in ls[:n])
+                return t + (' 他%d社' % (len(ls) - n) if len(ls) > n else '')
+            la, lb = _leg('a'), _leg('b')
+            if b.get('kind') == 'pair' and la and lb:
+                who = '%s ⇔ %s' % (_names(la, 1), _names(lb, 2))
+            else:
+                who = _names(la + lb, 2)
             oi_chg = b.get('chg')
             blocks.append((b['side'], b['k'], b['lots'], who, ('建玉 %+d' % oi_chg) if oi_chg is not None else ''))
     shown = {r[0] for r in rows}
@@ -164,9 +172,9 @@ def _html(i):
                     ('%+d' % cc) if abs(cc) >= 200 else ''))
     concl = ''.join('<li>%s</li>' % e(s) for s in i['concl']) or '<li>Claudeの分析はまだありません</li>'
     lv = ''.join('<tr><td class="n">%s</td><td class="p">%s</td></tr>' % (e(r[0]), e(r[1])) for r in i['levels'])
-    bk = ''.join('<tr><td class="n"><span style="color:%s;font-weight:700">%s%s</span> %s枚<br><small>%s%s</small></td></tr>'
-                 % ('#b91c1c' if sd == 'P' else '#1d4ed8', sd, format(k, ','), format(lots, ','), e(who),
-                    ('　%s' % e(vd)) if vd else '') for sd, k, lots, who, vd in i['blocks'])
+    bk = ''.join('<tr><td class="n"><span style="color:%s;font-weight:700">%s%s</span> %s枚%s<br><small>%s</small></td></tr>'
+                 % ('#b91c1c' if sd == 'P' else '#1d4ed8', sd, format(k, ','), format(lots, ','),
+                    ('<small>　%s</small>' % e(vd)) if vd else '', e(who)) for sd, k, lots, who, vd in i['blocks'])
     oh = ''.join('<div class="ox"><b style="color:%s">%s%s</b> <span>%s月限</span> <b>%s</b><span> 建玉 %s</span></div>'
                  % ('#b91c1c' if t == 'P' else '#1d4ed8', t, format(k, ','), int(ex[2:]), format(c, '+,'), format(int(oi or 0), ','))
                  for t, ex, k, c, oi in i['outside'])
@@ -228,7 +236,7 @@ table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-
         r1lo=_n(r1.get('low')), r1hi=_n(r1.get('high')), sqlo=_n(i['sq_lo']), sqhi=_n(i['sq_hi']),
         concl=concl, lv=lv, bars=bars, ck=cks,
         ohh=('<div class="oxh">グラフの外の大きな動き（±300枚以上）</div>%s' % oh) if oh else '',
-        bkh=('<h3 style="margin-top:22px">今日の大口（J-NET）</h3><table class="bk">%s</table>' % bk) if bk else '')
+        bkh=('<h3 style="margin-top:22px">今日の大口（J-NET）<span style="font-size:14px;font-weight:400;color:#6b6b6b;margin-left:10px">⇔＝売りと買いの相手どうし</span></h3><table class="bk">%s</table>' % bk) if bk else '')
 
 
 def main():
