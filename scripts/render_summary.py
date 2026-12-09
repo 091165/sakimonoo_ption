@@ -109,7 +109,8 @@ def build(data_dir):
     ob = _load(os.path.join(data_dir, 'opt_blocks.json')) or {}
     if date in (ob.get('days') or {}):
         RET = ('ＳＢＩ', 'SBI', '楽天', 'ｅスマート', 'マネックス', '松井', 'カブコム')
-        for b in sorted(ob['days'][date].get('blocks') or [], key=lambda b: -b['lots'])[:3]:
+        _tot = lambda b: sum(int(x.get('vol') or 0) for x in (b.get('a') or []) + (b.get('b') or []) if not any(r in x['broker'] for r in RET))
+        for b in sorted(ob['days'][date].get('blocks') or [], key=lambda b: -_tot(b))[:3]:
             def _leg(side):
                 return sorted((x for x in (b.get(side) or []) if not any(r in x['broker'] for r in RET)),
                               key=lambda x: -(x.get('vol') or 0))
@@ -123,7 +124,7 @@ def build(data_dir):
             else:
                 who = _names(la + lb, 2)
             oi_chg = b.get('chg')
-            blocks.append((b['side'], b['k'], b['lots'], who, ('建玉 %+d' % oi_chg) if oi_chg is not None else ''))
+            blocks.append((b['side'], b['k'], _tot(b), who, ('建玉 %+d' % oi_chg) if oi_chg is not None else ''))
     shown = {r[0] for r in rows}
     outside = []
     for m in d.get('s05') or []:
@@ -172,7 +173,7 @@ def _html(i):
                     ('%+d' % cc) if abs(cc) >= 200 else ''))
     concl = ''.join('<li>%s</li>' % e(s) for s in i['concl']) or '<li>Claudeの分析はまだありません</li>'
     lv = ''.join('<tr><td class="n">%s</td><td class="p">%s</td></tr>' % (e(r[0]), e(r[1])) for r in i['levels'])
-    bk = ''.join('<tr><td class="n"><span style="color:%s;font-weight:700">%s%s</span> %s枚%s<br><small>%s</small></td></tr>'
+    bk = ''.join('<tr><td class="n"><span style="color:%s;font-weight:700">%s%s</span> 大口計%s枚%s<br><small>%s</small></td></tr>'
                  % ('#b91c1c' if sd == 'P' else '#1d4ed8', sd, format(k, ','), format(lots, ','),
                     ('<small>　%s</small>' % e(vd)) if vd else '', e(who)) for sd, k, lots, who, vd in i['blocks'])
     oh = ''.join('<div class="ox"><b style="color:%s">%s%s</b> <span>%s月限</span> <b>%s</b><span> 建玉 %s</span></div>'
