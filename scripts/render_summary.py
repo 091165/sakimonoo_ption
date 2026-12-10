@@ -174,9 +174,9 @@ def build(data_dir, expiry=None):
             lab = fe.get('label', '')
             concl.append('%sの建玉は計%s枚%s。' % (lab, format(tot, ','),
                          ('（%sの約%d%%）' % (front.get('label', ''), round(tot / ftot * 100))) if ftot else ''))
-            if tp:
+            if False and tp:
                 concl.append('プットの壁は%s。' % '・'.join('P%s（%s）' % (format(k, ','), format(v, ',')) for v, k in tp))
-            if tc:
+            if False and tc:
                 concl.append('コールの壁は%s。' % '・'.join('C%s（%s）' % (format(k, ','), format(v, ',')) for v, k in tc))
             fiv = (ivts.get('atm_iv') or {}).get(front.get('expiry') or '', [None])[-1]
             if iv and fiv:
@@ -222,12 +222,19 @@ def build(data_dir, expiry=None):
         if not isinstance(m, dict) or not m.get('change'):
             continue
         same = ('20' + str(m.get('expiry'))) == fe.get('expiry')
-        if alt and not same:
-            continue
         if not (same and m.get('strike') in shown):
             outside.append((m['type'], str(m['expiry']), m['strike'], m['change'], m.get('oi')))
-    outside.sort(key=lambda x: -abs(x[3]))
-    info = dict(outside=outside[:3], blocks=blocks, date=date, label=meta.get('date_formatted', date), close=close, chg=chg,
+    # grouped by month: the image's month first, then the others in order; two per month, six in all
+    me = fe.get('expiry', '')[2:]
+    grp = []
+    for ex in sorted({o[1] for o in outside}, key=lambda x: (x != me, x)):
+        grp += sorted((o for o in outside if o[1] == ex), key=lambda x: -abs(x[3]))[:2]
+    outside = grp[:6]
+    top3 = None
+    if alt and oi_all:
+        top3 = (sorted(((v['put_oi'], k) for k, v in oi_all.items()), reverse=True)[:3],
+                sorted(((v['call_oi'], k) for k, v in oi_all.items()), reverse=True)[:3])
+    info = dict(top3=top3, outside=outside, blocks=blocks, date=date, label=meta.get('date_formatted', date), close=close, chg=chg,
                 pct=(chg / prev * 100) if chg is not None else None, vi=vi, iv=iv, skew=skew,
                 days_to_sq=days_to_sq, sq_label=sq_label, alt=alt,
                 exp_label=fe.get('label', ''), max_pain=max_pain,
@@ -271,9 +278,19 @@ def _html(i):
     bk = ''.join('<tr><td class="n"><span style="color:%s;font-weight:700">%s%s</span> 大口計%s枚%s<br><small>%s</small></td></tr>'
                  % ('#b91c1c' if sd == 'P' else '#1d4ed8', sd, format(k, ','), format(lots, ','),
                     ('<small>　%s</small>' % e(vd)) if vd else '', e(who)) for sd, k, lots, who, vd in i['blocks'])
-    oh = ''.join('<div class="ox"><b style="color:%s">%s%s</b> <span>%s月限</span> <b>%s</b><span> 建玉 %s</span></div>'
-                 % ('#b91c1c' if t == 'P' else '#1d4ed8', t, format(k, ','), int(ex[2:]), format(c, '+,'), format(int(oi or 0), ','))
-                 for t, ex, k, c, oi in i['outside'])
+    oh, last = '', None
+    for t, ex, k, c, oi in i['outside']:
+        oh += ('<div class="ox"><span class="om">%s</span><b style="color:%s">%s%s</b> <b>%s</b><span> 建玉 %s</span></div>'
+               % (('%d月限' % int(ex[2:])) if ex != last else '', '#b91c1c' if t == 'P' else '#1d4ed8', t, format(k, ','),
+                  format(c, '+,'), format(int(oi or 0), ',')))
+        last = ex
+    t3 = ''
+    if i.get('top3'):
+        P, C = i['top3']
+        t3 = ('<h3 style="margin-top:20px">建玉の多い行使価格 top3（%s）</h3><table class="t3"><tr><th>プット</th><th>コール</th></tr>%s</table>'
+              % (e(i['exp_label']), ''.join('<tr><td><b class="p">P%s</b> %s枚</td><td><b class="c">C%s</b> %s枚</td></tr>'
+                                             % (format(P[j][1], ','), format(P[j][0], ','), format(C[j][1], ','), format(C[j][0], ','))
+                                             for j in range(min(len(P), len(C))))))
     ck = i['ck']
     cks = ('答え合わせ（これまで）　<b class="h">○%d</b> <b class="pt">△%d</b> <b class="m">×%d</b>　的中率 <b>%s%%</b>'
            % (ck['count']['hit'], ck['count']['part'], ck['count']['miss'], ck['score'])) if ck else ''
@@ -304,7 +321,8 @@ td.n{color:#57534e;white-space:nowrap}td.p{font-weight:700;text-align:right;whit
 .pl i b,.cl i b{font-size:16px;color:#fff;padding:0 5px;white-space:nowrap}
 .sp{position:relative;height:22px;display:flex;align-items:center;justify-content:center}.sp:before{content:'';position:absolute;left:0;right:0;top:50%%;border-top:2px dashed #d97706}.sp span{position:relative;background:#f6f3ee;color:#b45309;font-size:17px;font-weight:700;padding:0 8px}
 
-.oxh{font-size:17px;color:#57534e;margin:10px 0 2px;border-top:1px solid #d6d3d1;padding-top:6px}.ox{font-size:19px;padding:1px 0}.ox span{font-size:16px;color:#57534e}
+.oxh{font-size:17px;color:#57534e;margin:10px 0 2px;border-top:1px solid #d6d3d1;padding-top:6px}.ox{font-size:19px;padding:1px 0;display:flex;align-items:baseline;gap:6px}.ox span{font-size:16px;color:#57534e}.ox .om{width:62px;flex:none;font-weight:700;color:#1c1917}
+table.t3{margin-top:4px}table.t3 th{font-size:18px;color:#57534e;font-weight:400;text-align:left;padding:2px 4px;border-bottom:1px solid #d6d3d1}table.t3 td{font-size:22px;padding:5px 4px}table.t3 b.p{color:#b91c1c}table.t3 b.c{color:#1d4ed8}
 table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-height:1.35}table.bk small{font-size:17px;color:#57534e}
 .dv{font-size:16px;color:#44403c;padding:0 5px;white-space:nowrap}
 .lg{display:flex;justify-content:space-between;font-size:15px;color:#78716c;margin:4px 0;white-space:nowrap;gap:6px}
@@ -319,7 +337,7 @@ table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-
 <div><span>スキュー</span><b>%(skew)s</b></div><div><span>MaxPain</span><b>%(mp)s</b></div>
 <div><span>建玉の壁</span><b style="font-size:22px;line-height:1.25;display:block">P %(pw)s<br>C %(cw)s</b></div></div>
 <div class="rg"><div>明日の想定値幅（日経VIから）<b>%(r1lo)s 〜 %(r1hi)s</b></div><div>SQまでの想定レンジ（1σ）<b>%(sqlo)s 〜 %(sqhi)s</b></div></div>
-<div class="cols"><div><h3>%(h3l)s</h3><ul>%(concl)s</ul><table>%(lv)s</table>%(bkh)s</div>
+<div class="cols"><div><h3>%(h3l)s</h3><ul>%(concl)s</ul>%(t3)s<table>%(lv)s</table>%(bkh)s</div>
 <div><h3>建玉の分布（%(exp)s）</h3><div class="lg"><span>◀ プット</span><span>白字＝建玉 上位3（k＝千枚）／外＝前日比</span><span>コール ▶</span></div>%(bars)s%(ohh)s</div></div>
 <div class="ft"><span>データ：日本取引所グループ（建玉残高・J-NET手口・理論価格）、日経VI：日本経済新聞社</span><span>投資助言ではありません</span></div>
 </body></html>""" % dict(
@@ -330,8 +348,8 @@ table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-
         pw=_n(max(i['rows'], key=lambda r: r[1])[0]) if i['rows'] else '—',
         cw=_n(max(i['rows'], key=lambda r: r[3])[0]) if i['rows'] else '—',
         r1lo=_n(r1.get('low')), r1hi=_n(r1.get('high')), sqlo=_n(i['sq_lo']), sqhi=_n(i['sq_hi']),
-        concl=concl, lv=lv, bars=bars, ck=cks,
-        ohh=('<div class="oxh">グラフの外の大きな動き（±300枚以上）</div>%s' % oh) if oh else '',
+        concl=concl, lv=lv, bars=bars, ck=cks, t3=t3,
+        ohh=('<div class="oxh">グラフの外の大きな動き（前日比±300枚以上・限月別）</div>%s' % oh) if oh else '',
         bkh=('<h3 style="margin-top:22px">今日の大口（J-NET）<span style="font-size:14px;font-weight:400;color:#6b6b6b;margin-left:10px">⇔＝売りと買いの相手どうし</span></h3><table class="bk">%s</table>' % bk) if bk else '')
 
 
