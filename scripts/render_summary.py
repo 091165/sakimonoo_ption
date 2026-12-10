@@ -6,7 +6,12 @@ Reads data/data.json, data/greeks.json, data/iv_timeseries.json,
 data/study_base.json and data/manual_assessment_<date>.md (結論 and the
 押し目買い・戻り売りの水準 table), plus the 答え合わせ tally (render_checks).
 
-Usage: python scripts/render_summary.py [--data-dir data] [--out-dir summary]
+Usage: python scripts/render_summary.py [--data-dir data] [--out-dir summary] [--expiry 202701]
+
+With --expiry (a month other than the front one) the image is for that month
+(summary/summary_<date>_<YYMM>.html): its OI, IV, MaxPain, SQ and 大口, and the
+left column is generated from the data instead of Claude's analysis, which is
+written for the front month.
 """
 import argparse
 import html
@@ -63,7 +68,28 @@ def _md_parts(path):
     return concl[:4], levels[:5]
 
 
-def build(data_dir):
+def _bdays(d1, d2):
+    """Business days after d1 up to d2: weekdays, less the JPX year-end closure (12/31-1/3)."""
+    from datetime import timedelta
+    n, cur = 0, d1 + timedelta(days=1)
+    while cur <= d2:
+        if cur.weekday() < 5 and not ((cur.month == 12 and cur.day == 31) or (cur.month == 1 and cur.day <= 3)):
+            n += 1
+        cur += timedelta(days=1)
+    return n
+
+
+def _max_pain(oi):
+    ks = sorted(oi)
+    best = None
+    for s in ks:
+        pain = sum(v['call_oi'] * max(0, s - k) + v['put_oi'] * max(0, k - s) for k, v in oi.items())
+        if best is None or pain < best[0]:
+            best = (pain, s)
+    return best[1] if best else None
+
+
+def build(data_dir, expiry=None):
     d = _load(os.path.join(data_dir, 'data.json')) or {}
     meta = d.get('metadata') or {}
     date = meta.get('date')
@@ -77,12 +103,21 @@ def build(data_dir):
     chg = (close - prev) if (close and prev) else None
 
     g = _load(os.path.join(data_dir, 'greeks.json')) or {}
-    fe = (g.get('expiries') or [{}])[0]
+    exps = g.get('expiries') or [{}]
+    front = exps[0]
+    fe = front
+    if expiry:
+        fe = next((x for x in exps if x.get('expiry') == expiry), None)
+        if not fe:
+            return None, None
     ivts = _load(os.path.join(data_dir, 'iv_timeseries.json')) or {}
     exp6 = fe.get('expiry') or ''
     iv = (ivts.get('atm_iv') or {}).get(exp6, [None])[-1]
     skew = (ivts.get('skew') or {}).get(exp6, [None])[-1]
+    if skew is None:
+        skew = ((((ivts.get('_snapshots') or {}).get(date) or {}).get('expiries') or {}).get(exp6) or {}).get('skew_10pct')
     ind = d.get('indicators') or {}
+    alt = bool(expiry) and fe is not front
     s01 = d.get('s01') or {}
     r1 = s01.get('range_1d') or {}
     # 1σ to SQ from the front month's ATM IV
@@ -101,16 +136,72 @@ def build(data_dir):
         if close and abs(k - close) <= 4700 and k % 500 == 0:
             rows.append((k, p.get('put_oi') or 0, p.get('put_oi_chg') or 0,
                          p.get('call_oi') or 0, p.get('call_oi_chg') or 0))
+    if alt:
+        # the full strike list and day-on-day change from the OI history
+        gh = _load(os.path.join(data_dir, 'greeks_history.json')) or {}
+        hd = sorted(k for k in gh if k <= date)
+        cur = ((gh.get(date) or {}).get('oi') or {}).get(exp6[2:]) or {}
+        prv = ((gh.get(hd[-2]) or {}).get('oi') or {}).get(exp6[2:]) or {} if len(hd) > 1 else {}
+        oi_all = {int(k): v for k, v in cur.items()}
+        if oi_all:
+            rows = []
+            for k, v in oi_all.items():
+                if close and abs(k - close) <= 4700 and k % 500 == 0:
+                    pv = prv.get(str(k)) or {}
+                    rows.append((k, v['put_oi'], v['put_oi'] - (pv.get('put_oi') or 0) if pv else 0,
+                                 v['call_oi'], v['call_oi'] - (pv.get('call_oi') or 0) if pv else 0))
     rows.sort(reverse=True)
 
     concl, levels = _md_parts(os.path.join(data_dir, 'manual_assessment_%s.md' % date))
+    max_pain = ind.get('max_pain')
+    sq_label, days_to_sq = meta.get('sq_label', ''), meta.get('days_to_sq')
+    if alt:
+        from datetime import datetime
+        y, m = int(exp6[:4]), int(exp6[4:])
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from extract import sq_date
+        sq = sq_date(y, m)
+        sq_label = '%d月SQ（%d/%d）' % (m, sq.month, sq.day)
+        days_to_sq = _bdays(datetime.strptime(date, '%Y%m%d'), sq)
+        concl, levels = [], []
+        if oi_all:
+            max_pain = _max_pain(oi_all)
+            tot = sum(v['call_oi'] + v['put_oi'] for v in oi_all.values())
+            fo = ((gh.get(date) or {}).get('oi') or {}).get((front.get('expiry') or '')[2:]) or {}
+            ftot = sum(v['call_oi'] + v['put_oi'] for v in fo.values())
+            tp = sorted(((v['put_oi'], k) for k, v in oi_all.items() if k <= close), reverse=True)[:2]
+            tc = sorted(((v['call_oi'], k) for k, v in oi_all.items() if k >= close), reverse=True)[:3]
+            lab = fe.get('label', '')
+            concl.append('%sの建玉は計%s枚%s。' % (lab, format(tot, ','),
+                         ('（%sの約%d%%）' % (front.get('label', ''), round(tot / ftot * 100))) if ftot else ''))
+            if tp:
+                concl.append('プットの壁は%s。' % '・'.join('P%s（%s）' % (format(k, ','), format(v, ',')) for v, k in tp))
+            if tc:
+                concl.append('コールの壁は%s。' % '・'.join('C%s（%s）' % (format(k, ','), format(v, ',')) for v, k in tc))
+            fiv = (ivts.get('atm_iv') or {}).get(front.get('expiry') or '', [None])[-1]
+            if iv and fiv:
+                concl.append('ATM IVは%.1f%%で、%s（%.1f%%）より%.1fpt%s。' % (iv, front.get('label', ''), fiv, abs(iv - fiv), '低い' if iv < fiv else '高い'))
+            nc = max((r for r in rows if r[0] >= close), key=lambda r: r[3], default=None)
+            npt = max((r for r in rows if r[0] <= close), key=lambda r: r[1], default=None)
+            if nc:
+                levels.append(['上の壁（近く）', 'C%s（%s）' % (format(nc[0], ','), format(nc[3], ','))])
+            if npt:
+                levels.append(['下の壁（近く）', 'P%s（%s）' % (format(npt[0], ','), format(npt[1], ','))])
+            levels.append(['MaxPain', format(max_pain, ',')])
+            ups = sorted(((max(v['put_oi'] - ((prv.get(str(k)) or {}).get('put_oi') or 0), v['call_oi'] - ((prv.get(str(k)) or {}).get('call_oi') or 0)), k)
+                          for k, v in oi_all.items() if prv.get(str(k))), reverse=True)[:1]
+            if ups and ups[0][0] > 0:
+                k = ups[0][1]; v = oi_all[k]; pv = prv[str(k)]
+                pc, cc = v['put_oi'] - pv['put_oi'], v['call_oi'] - pv['call_oi']
+                levels.append(['前日比で最も増えた', ('C%s %+d' % (format(k, ','), cc)) if cc >= pc else ('P%s %+d' % (format(k, ','), pc))])
     ck = render_checks.build(data_dir) if render_checks else None
     blocks = []
     ob = _load(os.path.join(data_dir, 'opt_blocks.json')) or {}
     if date in (ob.get('days') or {}):
         RET = ('ＳＢＩ', 'SBI', '楽天', 'ｅスマート', 'マネックス', '松井', 'カブコム')
         _tot = lambda b: sum(int(x.get('vol') or 0) for x in (b.get('a') or []) + (b.get('b') or []) if not any(r in x['broker'] for r in RET))
-        for b in sorted(ob['days'][date].get('blocks') or [], key=lambda b: -_tot(b))[:3]:
+        bl = [b for b in ob['days'][date].get('blocks') or [] if b.get('exp') == exp6[2:]]
+        for b in sorted(bl, key=lambda b: -_tot(b))[:3]:
             def _leg(side):
                 return sorted((x for x in (b.get(side) or []) if not any(r in x['broker'] for r in RET)),
                               key=lambda x: -(x.get('vol') or 0))
@@ -130,14 +221,16 @@ def build(data_dir):
     for m in d.get('s05') or []:
         if not isinstance(m, dict) or not m.get('change'):
             continue
-        in_chart = (('20' + str(m.get('expiry'))) == fe.get('expiry') and m.get('strike') in shown)
-        if not in_chart:
+        same = ('20' + str(m.get('expiry'))) == fe.get('expiry')
+        if alt and not same:
+            continue
+        if not (same and m.get('strike') in shown):
             outside.append((m['type'], str(m['expiry']), m['strike'], m['change'], m.get('oi')))
     outside.sort(key=lambda x: -abs(x[3]))
     info = dict(outside=outside[:3], blocks=blocks, date=date, label=meta.get('date_formatted', date), close=close, chg=chg,
                 pct=(chg / prev * 100) if chg is not None else None, vi=vi, iv=iv, skew=skew,
-                days_to_sq=meta.get('days_to_sq'), sq_label=meta.get('sq_label', ''),
-                exp_label=fe.get('label', ''), max_pain=ind.get('max_pain'),
+                days_to_sq=days_to_sq, sq_label=sq_label, alt=alt,
+                exp_label=fe.get('label', ''), max_pain=max_pain,
                 r1=r1, sq_lo=sq_lo, sq_hi=sq_hi, rows=rows, concl=concl, levels=levels, ck=ck)
     return date, _html(info)
 
@@ -172,6 +265,8 @@ def _html(i):
                     format(k, ','), min(100, c / mx * 100), ('<b>%s</b>' % k_of(c)) if big_c else '',
                     ('%+d' % cc) if abs(cc) >= 200 else ''))
     concl = ''.join('<li>%s</li>' % e(s) for s in i['concl']) or '<li>Claudeの分析はまだありません</li>'
+    ttl = ('日経225オプション 日次サマリー（%s）' % i['exp_label']) if i['alt'] else '日経225オプション 日次サマリー'
+    h3l = ('%sの要点（データから自動作成）' % i['exp_label']) if i['alt'] else 'Claudeの分析（結論）'
     lv = ''.join('<tr><td class="n">%s</td><td class="p">%s</td></tr>' % (e(r[0]), e(r[1])) for r in i['levels'])
     bk = ''.join('<tr><td class="n"><span style="color:%s;font-weight:700">%s%s</span> 大口計%s枚%s<br><small>%s</small></td></tr>'
                  % ('#b91c1c' if sd == 'P' else '#1d4ed8', sd, format(k, ','), format(lots, ','),
@@ -216,7 +311,7 @@ table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-
 .ft{position:absolute;left:52px;right:52px;bottom:36px;display:flex;justify-content:space-between;font-size:20px;color:#57534e;border-top:2px solid #1c1917;padding-top:12px}
 .ft b.h{color:#16a34a}.ft b.pt{color:#d97706}.ft b.m{color:#dc2626}
 </style></head><body>
-<div class="hd"><div><div class="t">日経225オプション 日次サマリー</div><div class="d">%(label)s</div></div>
+<div class="hd"><div><div class="t">%(ttl)s</div><div class="d">%(label)s</div></div>
 <div class="t">%(sq_label)s まで%(dsq)s営業日</div></div>
 <div class="px"><div class="v">%(close)s</div><div class="c">%(chg)s</div></div>
 <div class="sub">日経平均 終値</div>
@@ -224,11 +319,11 @@ table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-
 <div><span>スキュー</span><b>%(skew)s</b></div><div><span>MaxPain</span><b>%(mp)s</b></div>
 <div><span>建玉の壁</span><b style="font-size:22px;line-height:1.25;display:block">P %(pw)s<br>C %(cw)s</b></div></div>
 <div class="rg"><div>明日の想定値幅（日経VIから）<b>%(r1lo)s 〜 %(r1hi)s</b></div><div>SQまでの想定レンジ（1σ）<b>%(sqlo)s 〜 %(sqhi)s</b></div></div>
-<div class="cols"><div><h3>Claudeの分析（結論）</h3><ul>%(concl)s</ul><table>%(lv)s</table>%(bkh)s</div>
+<div class="cols"><div><h3>%(h3l)s</h3><ul>%(concl)s</ul><table>%(lv)s</table>%(bkh)s</div>
 <div><h3>建玉の分布（%(exp)s）</h3><div class="lg"><span>◀ プット</span><span>白字＝建玉 上位3（k＝千枚）／外＝前日比</span><span>コール ▶</span></div>%(bars)s%(ohh)s</div></div>
 <div class="ft"><span>データ：日本取引所グループ（建玉残高・J-NET手口・理論価格）、日経VI：日本経済新聞社</span><span>投資助言ではありません</span></div>
 </body></html>""" % dict(
-        date=e(i['date']), label=e(i['label']), sq_label=e(i['sq_label']), dsq=i['days_to_sq'] or '—',
+        ttl=e(ttl), h3l=e(h3l), date=e(i['date']), label=e(i['label']), sq_label=e(i['sq_label']), dsq=i['days_to_sq'] or '—',
         close=_n(i['close']), chg=chg, col=col, vi=('%.1f' % i['vi']) if i['vi'] else '—',
         iv=('%.1f%%' % i['iv']) if i['iv'] else '—', skew=('%.1fpt' % i['skew']) if i['skew'] is not None else '—',
         exp=e(i['exp_label']), mp=_n(i['max_pain']),
@@ -244,13 +339,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--data-dir', default='data')
     ap.add_argument('--out-dir', default='summary')
+    ap.add_argument('--expiry', help='YYYYMM of a non-front month, e.g. 202701')
     a = ap.parse_args()
-    date, h = build(a.data_dir)
+    date, h = build(a.data_dir, a.expiry)
     if not h:
         print('[summary] no data')
         return 1
     os.makedirs(a.out_dir, exist_ok=True)
-    out = os.path.join(a.out_dir, 'summary_%s.html' % date)
+    out = os.path.join(a.out_dir, ('summary_%s_%s.html' % (date, a.expiry[2:])) if a.expiry else ('summary_%s.html' % date))
     with open(out, 'w', encoding='utf-8') as f:
         f.write(h)
     print(out)
