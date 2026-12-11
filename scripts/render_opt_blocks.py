@@ -107,7 +107,11 @@ def data_script(store, s03=None, s05=None, oi_ts=None, s06=None):
     spot = (d['flow'] or {}).get('close', [None])[-1] if d.get('flow') else None
     spot = spot or (s06 or {}).get('atm')
     rows = []
-    if dist and spot:
+    wa = (s06 or {}).get('walls_all') or []
+    if wa:
+        # every strike of the front month: the 3 biggest puts and 3 biggest calls
+        rows = [{'k': r['strike'], 'p': r['put_oi'], 'pc': r['put_change'], 'c': r['call_oi'], 'cc': r['call_change']} for r in wa]
+    elif dist and spot:
         calls = sorted((r for r in dist if r['strike'] >= spot - 250 and r.get('call_oi')), key=lambda r: -r['call_oi'])[:3]
         puts = sorted((r for r in dist if r['strike'] <= spot + 250 and r.get('put_oi')), key=lambda r: -r['put_oi'])[:3]
         ks = sorted({r['strike'] for r in calls + puts}, reverse=True)
@@ -251,16 +255,18 @@ function obKeyPoints(){
   var D=window.OB_DATA,W=D.walls||{},h='<div class="ob-kp">';
   if((W.rows||[]).length){
     var mx=1;W.rows.forEach(function(r){mx=Math.max(mx,r.p,r.c);});
-    var cell=function(v,c,side){var big=v>=mx*0.5;return '<span class="'+(big?'ob-big ':'')+(side==='P'?'ob-p':'ob-c')+'">'+obN(v)+'</span><span class="ob-kc"> '+(c?obS(c):'')+'</span>';};
+    var tp=W.rows.slice().sort(function(a,b){return b.p-a.p;}).slice(0,3).map(function(r){return r.k;}),
+        tc=W.rows.slice().sort(function(a,b){return b.c-a.c;}).slice(0,3).map(function(r){return r.k;});
+    var cell=function(v,c,side,k){var big=v>0&&(side==='P'?tp:tc).indexOf(k)>=0;return '<span class="'+(big?'ob-big ':'')+(side==='P'?'ob-p':'ob-c')+'">'+(v?obN(v):'—')+'</span><span class="ob-kc"> '+(c?obS(c):'')+'</span>';};
     h+='<div class="ob-kr"><div class="ob-kh">建玉の壁'+(W.label?'（'+W.label.replace(/^20\d\d年/,'')+'）':'')
       +'<a class="ob-more" onclick="obJump(event,\'dist\')">分布を見る ›</a></div>'
       +'<table class="ob-lad"><thead><tr><th>プット建玉</th><th>行使価格</th><th>コール建玉</th></tr></thead><tbody>';
     var put=false;
     W.rows.forEach(function(r){
       if(!put&&W.spot&&r.k<W.spot){h+='<tr class="ob-spot"><td colspan="3">― 日経平均 '+obN(W.spot)+' ―</td></tr>';put=true;}
-      h+='<tr><td>'+cell(r.p,r.pc,'P')+'</td><td class="ob-k">'+obN(r.k)+'</td><td>'+cell(r.c,r.cc,'C')+'</td></tr>';});
+      h+='<tr><td>'+cell(r.p,r.pc,'P',r.k)+'</td><td class="ob-k">'+obN(r.k)+'</td><td>'+cell(r.c,r.cc,'C',r.k)+'</td></tr>';});
     if(!put&&W.spot)h+='<tr class="ob-spot"><td colspan="3">― 日経平均 '+obN(W.spot)+' ―</td></tr>';
-    h+='</tbody></table><div class="ob-kc" style="margin-top:2px">現在値より上のコール・下のプットで建玉が多い行使価格（各3つ）。太字＝最大の半分以上、小さい数字＝前日比</div></div>';}
+    h+='</tbody></table><div class="ob-kc" style="margin-top:2px">全行使価格のうち、プット・コールそれぞれ建玉が多い3つ（太字）。小さい数字＝前日比</div></div>';}
   var bl=(D.blocks||[]).slice().sort(function(a,b){return obTot(b)-obTot(a);}).slice(0,3);
   h+='<div class="ob-kr"><div class="ob-kh">今日の大口（J-NET）<a class="ob-more" onclick="obJump(event,\'opt_blocks\')">大口を見る ›</a></div><div class="ob-kc" style="margin:-2px 0 4px">⇔＝売りと買いの相手どうし。大口計＝大口各社の手口の合計</div>';
   if(!bl.length)h+='<div class="ob-kl">該当なし</div>';

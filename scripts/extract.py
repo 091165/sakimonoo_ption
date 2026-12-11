@@ -954,7 +954,7 @@ def extract_s06(wb_oi, atm):
     # Also collect ALL strikes (no range limit) for global top ranking
     global_oi = defaultdict(lambda: {'put_oi': 0, 'call_oi': 0})
     # Per-expiry, ALL strikes (no range limit) for per-expiry top ranking
-    global_by_expiry = defaultdict(lambda: defaultdict(lambda: {'put_oi': 0, 'call_oi': 0}))
+    global_by_expiry = defaultdict(lambda: defaultdict(lambda: {'put_oi': 0, 'call_oi': 0, 'put_change': 0, 'call_change': 0}))
     # Per-expiry, EVERY listed strike (incl. 125/250-yen steps) — used for Max Pain,
     # which must be computed on a single expiry over its full strike range.
     full_by_expiry = defaultdict(lambda: defaultdict(lambda: {'put_oi': 0, 'call_oi': 0}))
@@ -974,6 +974,7 @@ def extract_s06(wb_oi, atm):
             if strike % 500 == 0:
                 global_oi[strike]['put_oi'] += oi
                 global_by_expiry[expiry][strike]['put_oi'] += oi
+                global_by_expiry[expiry][strike]['put_change'] += chg
             if low <= strike <= high and strike % 500 == 0:
                 by_expiry[expiry][strike]['put_oi'] += oi
                 by_expiry[expiry][strike]['put_change'] += chg
@@ -989,6 +990,7 @@ def extract_s06(wb_oi, atm):
             if strike % 500 == 0:
                 global_oi[strike]['call_oi'] += oi
                 global_by_expiry[expiry][strike]['call_oi'] += oi
+                global_by_expiry[expiry][strike]['call_change'] += chg
             if low <= strike <= high and strike % 500 == 0:
                 by_expiry[expiry][strike]['call_oi'] += oi
                 by_expiry[expiry][strike]['call_change'] += chg
@@ -1029,6 +1031,10 @@ def extract_s06(wb_oi, atm):
             'distribution': dist,
             'top_puts': [{'strike': s, 'oi': oi} for s, oi in e_puts[:5]],
             'top_calls': [{'strike': s, 'oi': oi} for s, oi in e_calls[:5]],
+            # the 3 biggest put and call strikes over every strike, both sides of each
+            'walls_all': [{'strike': k, 'put_oi': ge[k]['put_oi'], 'put_change': ge[k]['put_change'],
+                           'call_oi': ge[k]['call_oi'], 'call_change': ge[k]['call_change']}
+                          for k in sorted({x[0] for x in e_puts[:3]} | {x[0] for x in e_calls[:3]}, reverse=True)],
         })
 
     # Also build combined (all expiries) for backward compatibility
@@ -1098,6 +1104,7 @@ def extract_s06(wb_oi, atm):
         'by_expiry': expiry_distributions,
         'top_puts': front['top_puts'] if front else top_puts,
         'top_calls': front['top_calls'] if front else top_calls,
+        'walls_all': front.get('walls_all', []) if front else [],
         'top_puts_all': top_puts,
         'top_calls_all': top_calls,
     }
