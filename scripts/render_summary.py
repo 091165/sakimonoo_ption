@@ -89,6 +89,29 @@ def _max_pain(oi):
     return best[1] if best else None
 
 
+def _raw_oi(data_dir, date, exp4):
+    """{'P': {strike: (oi, chg)}, 'C': {...}} for one month from the JPX OI file, every strike
+    (greeks_history only keeps a window around the index)."""
+    path = os.path.join(data_dir, '%sopen_interest.xlsx' % date)
+    out = {'P': {}, 'C': {}}
+    try:
+        import openpyxl
+        wb = openpyxl.load_workbook(path, read_only=True)
+    except Exception:
+        return out
+    pat = re.compile(r'([PC])%s-(\d+)' % exp4)
+    for ws in wb:
+        for r in ws.iter_rows(values_only=True):
+            for i, c in enumerate(r):
+                if isinstance(c, str):
+                    m = pat.search(c.replace(' ', ''))
+                    if m:
+                        n = [x for x in r[i + 1:i + 6] if isinstance(x, (int, float))]
+                        if len(n) >= 3:
+                            out[m.group(1)][int(m.group(2))] = (int(n[1]), int(n[2]))
+    return out
+
+
 def build(data_dir, expiry=None):
     d = _load(os.path.join(data_dir, 'data.json')) or {}
     meta = d.get('metadata') or {}
@@ -229,11 +252,12 @@ def build(data_dir, expiry=None):
     grp = []
     for ex in sorted({o[1] for o in outside}, key=lambda x: (x != me, x)):
         grp += sorted((o for o in outside if o[1] == ex), key=lambda x: -abs(x[3]))[:2]
-    outside = grp[:6]
+    outside = grp[:6] if alt else grp[:4]
     top3 = None
-    if alt and oi_all:
-        top3 = (sorted(((v['put_oi'], k) for k, v in oi_all.items()), reverse=True)[:3],
-                sorted(((v['call_oi'], k) for k, v in oi_all.items()), reverse=True)[:3])
+    raw = _raw_oi(data_dir, date, exp6[2:])
+    if raw['P'] and raw['C']:
+        top3 = (sorted(((v[0], k, v[1]) for k, v in raw['P'].items()), reverse=True)[:3],
+                sorted(((v[0], k, v[1]) for k, v in raw['C'].items()), reverse=True)[:3])
     info = dict(top3=top3, outside=outside, blocks=blocks, date=date, label=meta.get('date_formatted', date), close=close, chg=chg,
                 pct=(chg / prev * 100) if chg is not None else None, vi=vi, iv=iv, skew=skew,
                 days_to_sq=days_to_sq, sq_label=sq_label, alt=alt,
@@ -284,13 +308,20 @@ def _html(i):
                % (('%d月限' % int(ex[2:])) if ex != last else '', '#b91c1c' if t == 'P' else '#1d4ed8', t, format(k, ','),
                   format(c, '+,'), format(int(oi or 0), ',')))
         last = ex
-    t3 = ''
-    if i.get('top3'):
+    t3, t3r = '', ''
+    if i.get('top3') and not i['alt']:
+        P, C = i['top3']
+        f = lambda xs, sd: '・'.join('<b class="%s">%s</b><span>（%s）</span>' % (sd.lower(), format(k, ','), format(v, ',')) for v, k, _ in xs)
+        t3r = ('<div class="oxh">建玉の多い行使価格 top3（%s・全行使価格）</div><div class="t3r"><i class="p">P</i> %s</div><div class="t3r"><i class="c">C</i> %s</div>'
+               % (e(i['exp_label']), f(P, 'P'), f(C, 'C')))
+    if i.get('top3') and i['alt']:
         P, C = i['top3']
         t3 = ('<h3 style="margin-top:20px">建玉の多い行使価格 top3（%s）</h3><table class="t3"><tr><th>プット</th><th>コール</th></tr>%s</table>'
               % (e(i['exp_label']), ''.join('<tr><td><b class="p">P%s</b> %s枚</td><td><b class="c">C%s</b> %s枚</td></tr>'
                                              % (format(P[j][1], ','), format(P[j][0], ','), format(C[j][1], ','), format(C[j][0], ','))
                                              for j in range(min(len(P), len(C))))))
+    if i['alt']:
+        pass
     ck = i['ck']
     cks = ('答え合わせ（これまで）　<b class="h">○%d</b> <b class="pt">△%d</b> <b class="m">×%d</b>　的中率 <b>%s%%</b>'
            % (ck['count']['hit'], ck['count']['part'], ck['count']['miss'], ck['score'])) if ck else ''
@@ -310,9 +341,9 @@ body{width:1080px;height:1350px;background:#f6f3ee;color:#1c1917;font-family:'IP
 .rg b{font-size:32px;display:block;margin-top:2px}
 .cols{display:grid;grid-template-columns:1.25fr 1fr;gap:26px}
 h3{font-size:24px;margin-bottom:10px;border-left:8px solid #1c1917;padding-left:10px}
-ul{list-style:none}li{font-size:25px;line-height:1.45;padding:8px 0 8px 26px;position:relative;border-bottom:1px dashed #d6d3d1}
+ul{list-style:none}li{font-size:25px;line-height:1.45;padding:6px 0 6px 26px;position:relative;border-bottom:1px dashed #d6d3d1}
 li:before{content:'●';position:absolute;left:0;top:10px;font-size:16px;color:%(col)s}
-table{width:100%%;border-collapse:collapse;margin-top:14px}td{font-size:23px;padding:7px 4px;border-bottom:1px solid #e7e5e4}
+table{width:100%%;border-collapse:collapse;margin-top:14px}td{font-size:23px;padding:6px 4px;border-bottom:1px solid #e7e5e4}
 td.n{color:#57534e;white-space:nowrap}td.p{font-weight:700;text-align:right;white-space:nowrap}
 .br{display:grid;grid-template-columns:1fr 96px 1fr;align-items:center;height:27px}
 .br .k{text-align:center;font-size:20px;color:#57534e}.br.at .k{background:#fbbf24;color:#1c1917;font-weight:700;border-radius:6px}
@@ -322,6 +353,7 @@ td.n{color:#57534e;white-space:nowrap}td.p{font-weight:700;text-align:right;whit
 .sp{position:relative;height:22px;display:flex;align-items:center;justify-content:center}.sp:before{content:'';position:absolute;left:0;right:0;top:50%%;border-top:2px dashed #d97706}.sp span{position:relative;background:#f6f3ee;color:#b45309;font-size:17px;font-weight:700;padding:0 8px}
 
 .oxh{font-size:17px;color:#57534e;margin:10px 0 2px;border-top:1px solid #d6d3d1;padding-top:6px}.ox{font-size:19px;padding:1px 0;display:flex;align-items:baseline;gap:6px}.ox span{font-size:16px;color:#57534e}.ox .om{width:62px;flex:none;font-weight:700;color:#1c1917}
+.t3r{font-size:19px;padding:1px 0;white-space:nowrap}.t3r span{font-size:15px;color:#57534e}.t3r b.p,.t3r i.p{color:#b91c1c}.t3r b.c,.t3r i.c{color:#1d4ed8}.t3r i{font-style:normal;font-weight:700;margin-right:4px}
 table.t3{margin-top:4px}table.t3 th{font-size:18px;color:#57534e;font-weight:400;text-align:left;padding:2px 4px;border-bottom:1px solid #d6d3d1}table.t3 td{font-size:22px;padding:5px 4px}table.t3 b.p{color:#b91c1c}table.t3 b.c{color:#1d4ed8}
 table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-height:1.35}table.bk small{font-size:17px;color:#57534e}
 .dv{font-size:16px;color:#44403c;padding:0 5px;white-space:nowrap}
@@ -337,7 +369,7 @@ table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-
 <div><span>スキュー</span><b>%(skew)s</b></div><div><span>MaxPain</span><b>%(mp)s</b></div>
 <div><span>建玉の壁</span><b style="font-size:22px;line-height:1.25;display:block">P %(pw)s<br>C %(cw)s</b></div></div>
 <div class="rg"><div>明日の想定値幅（日経VIから）<b>%(r1lo)s 〜 %(r1hi)s</b></div><div>SQまでの想定レンジ（1σ）<b>%(sqlo)s 〜 %(sqhi)s</b></div></div>
-<div class="cols"><div><h3>%(h3l)s</h3><ul>%(concl)s</ul>%(t3)s<table>%(lv)s</table>%(bkh)s</div>
+<div class="cols"><div><h3>%(h3l)s</h3><ul>%(concl)s</ul>%(t3)s<table>%(lv)s</table>%(bkh)s%(t3r)s</div>
 <div><h3>建玉の分布（%(exp)s）</h3><div class="lg"><span>◀ プット</span><span>白字＝建玉 上位3（k＝千枚）／外＝前日比</span><span>コール ▶</span></div>%(bars)s%(ohh)s</div></div>
 <div class="ft"><span>データ：日本取引所グループ（建玉残高・J-NET手口・理論価格）、日経VI：日本経済新聞社</span><span>投資助言ではありません</span></div>
 </body></html>""" % dict(
@@ -348,7 +380,7 @@ table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-
         pw=_n(max(i['rows'], key=lambda r: r[1])[0]) if i['rows'] else '—',
         cw=_n(max(i['rows'], key=lambda r: r[3])[0]) if i['rows'] else '—',
         r1lo=_n(r1.get('low')), r1hi=_n(r1.get('high')), sqlo=_n(i['sq_lo']), sqhi=_n(i['sq_hi']),
-        concl=concl, lv=lv, bars=bars, ck=cks, t3=t3,
+        concl=concl, lv=lv, bars=bars, ck=cks, t3=t3, t3r=t3r,
         ohh=('<div class="oxh">グラフの外の大きな動き（前日比±300枚以上・限月別）</div>%s' % oh) if oh else '',
         bkh=('<h3 style="margin-top:22px">今日の大口（J-NET）<span style="font-size:14px;font-weight:400;color:#6b6b6b;margin-left:10px">⇔＝売りと買いの相手どうし</span></h3><table class="bk">%s</table>' % bk) if bk else '')
 
