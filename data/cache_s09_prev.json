@@ -1538,16 +1538,14 @@
     }
   ],
   "source": "live",
-  "data_date": "20261210",
+  "data_date": "20261211",
   "strike_matrix": {
-    "atm": 60000,
-    "atm_round": 60000,
+    "atm": 57500,
+    "atm_round": 57500,
     "strikes": [
       59750,
       59875,
-      60000,
-      60125,
-      60250
+      60000
     ],
     "participants": [
       {
@@ -1575,14 +1573,6 @@
           "60000": {
             "put": 4488.0,
             "call": -4300.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": 0,
-            "call": 0
           }
         },
         "put_total": 4448.0,
@@ -1618,23 +1608,15 @@
           "60000": {
             "put": -4962.0,
             "call": 3342.0
-          },
-          "60125": {
-            "put": 22.0,
-            "call": 44.0
-          },
-          "60250": {
-            "put": 73.0,
-            "call": 38.0
           }
         },
-        "put_total": -4887.0,
-        "call_total": 3462.0,
-        "significance": 8349.0,
+        "put_total": -4982.0,
+        "call_total": 3380.0,
+        "significance": 8362.0,
         "is_new": false,
         "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
+        "put_total_delta": -95.0,
+        "call_total_delta": -82.0
       },
       {
         "name": "モルガンＭＵＦＧ証券",
@@ -1661,22 +1643,14 @@
           "60000": {
             "put": 2179.0,
             "call": -1947.0
-          },
-          "60125": {
-            "put": -12.0,
-            "call": 0
-          },
-          "60250": {
-            "put": -55.0,
-            "call": 0
           }
         },
-        "put_total": 2049.0,
+        "put_total": 2116.0,
         "call_total": -1947.0,
-        "significance": 3996.0,
+        "significance": 4063.0,
         "is_new": false,
         "deltas": {},
-        "put_total_delta": 0.0,
+        "put_total_delta": 67.0,
         "call_total_delta": 0.0
       },
       {
@@ -1704,65 +1678,14 @@
           "60000": {
             "put": -1442.0,
             "call": 1492.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": 8.0,
-            "call": 0
           }
         },
-        "put_total": -1433.0,
+        "put_total": -1441.0,
         "call_total": 1557.0,
-        "significance": 2990.0,
+        "significance": 2998.0,
         "is_new": false,
         "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
-      },
-      {
-        "name": "サスケハナ・ホンコン",
-        "category": "hf",
-        "category_label": "HF代理",
-        "customer_type": "ー",
-        "futures": {
-          "nk225_large": 146.0,
-          "nk225_mini": -3232.0,
-          "topix": -786.0,
-          "direction": "ショート",
-          "summary": "N225 +146 / mini -3232 / TOPIX -786",
-          "nk225_large_delta": 0.0
-        },
-        "positions": {
-          "59750": {
-            "put": 0,
-            "call": 200.0
-          },
-          "59875": {
-            "put": 0,
-            "call": 0
-          },
-          "60000": {
-            "put": -1074.0,
-            "call": 1450.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": 0,
-            "call": 0
-          }
-        },
-        "put_total": -1074.0,
-        "call_total": 1650.0,
-        "significance": 2724.0,
-        "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
+        "put_total_delta": -8.0,
         "call_total_delta": 0.0
       },
       {
@@ -1790,19 +1713,46 @@
           "60000": {
             "put": 1346.0,
             "call": -1390.0
-          },
-          "60125": {
-            "put": -10.0,
-            "call": -43.0
-          },
-          "60250": {
-            "put": -73.0,
-            "call": -2.0
           }
         },
-        "put_total": 1252.0,
-        "call_total": -1450.0,
-        "significance": 2702.0,
+        "put_total": 1335.0,
+        "call_total": -1405.0,
+        "significance": 2740.0,
+        "is_new": false,
+        "deltas": {},
+        "put_total_delta": 83.0,
+        "call_total_delta": 45.0
+      },
+      {
+        "name": "サスケハナ・ホンコン",
+        "category": "hf",
+        "category_label": "HF代理",
+        "customer_type": "ー",
+        "futures": {
+          "nk225_large": 146.0,
+          "nk225_mini": -3232.0,
+          "topix": -786.0,
+          "direction": "ショート",
+          "summary": "N225 +146 / mini -3232 / TOPIX -786",
+          "nk225_large_delta": 0.0
+        },
+        "positions": {
+          "59750": {
+            "put": 0,
+            "call": 200.0
+          },
+          "59875": {
+            "put": 0,
+            "call": 0
+          },
+          "60000": {
+            "put": -1074.0,
+            "call": 1450.0
+          }
+        },
+        "put_total": -1074.0,
+        "call_total": 1650.0,
+        "significance": 2724.0,
         "is_new": false,
         "deltas": {},
         "put_total_delta": 0.0,
@@ -1833,14 +1783,6 @@
           "60000": {
             "put": -935.0,
             "call": 1215.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": 0,
-            "call": 0
           }
         },
         "put_total": -943.0,
@@ -1876,22 +1818,14 @@
           "60000": {
             "put": 927.0,
             "call": -659.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": 22.0,
-            "call": 0
           }
         },
-        "put_total": 1091.0,
+        "put_total": 1069.0,
         "call_total": -909.0,
-        "significance": 2000.0,
+        "significance": 1978.0,
         "is_new": false,
         "deltas": {},
-        "put_total_delta": 0.0,
+        "put_total_delta": -22.0,
         "call_total_delta": 0.0
       },
       {
@@ -1919,23 +1853,15 @@
           "60000": {
             "put": 876.0,
             "call": 126.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": 34.0,
-            "call": -46.0
           }
         },
-        "put_total": 912.0,
-        "call_total": 93.0,
-        "significance": 1005.0,
+        "put_total": 878.0,
+        "call_total": 139.0,
+        "significance": 1017.0,
         "is_new": false,
         "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
+        "put_total_delta": -34.0,
+        "call_total_delta": 46.0
       },
       {
         "name": "野村証券",
@@ -1962,22 +1888,49 @@
           "60000": {
             "put": -729.0,
             "call": -160.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": 0,
-            "call": 10.0
           }
         },
         "put_total": -729.0,
-        "call_total": -200.0,
-        "significance": 929.0,
+        "call_total": -210.0,
+        "significance": 939.0,
         "is_new": false,
         "deltas": {},
         "put_total_delta": 0.0,
+        "call_total_delta": -10.0
+      },
+      {
+        "name": "シティグループ証券",
+        "category": "us",
+        "category_label": "米系",
+        "customer_type": "グローバルマクロ",
+        "futures": {
+          "nk225_large": 1762.0,
+          "nk225_mini": 6491.0,
+          "topix": 8699.0,
+          "direction": "ロング",
+          "summary": "N225 +1762 / mini +6491 / TOPIX +8699",
+          "nk225_large_delta": 0.0
+        },
+        "positions": {
+          "59750": {
+            "put": 0,
+            "call": 0
+          },
+          "59875": {
+            "put": 0,
+            "call": 0
+          },
+          "60000": {
+            "put": 332.0,
+            "call": -250.0
+          }
+        },
+        "put_total": 332.0,
+        "call_total": -250.0,
+        "significance": 582.0,
+        "is_new": false,
+        "deltas": {},
+        "put_total_delta": 10.0,
         "call_total_delta": 0.0
       },
       {
@@ -2005,65 +1958,14 @@
           "60000": {
             "put": -179.0,
             "call": 400.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": 3.0,
-            "call": 0
           }
         },
-        "put_total": -176.0,
+        "put_total": -179.0,
         "call_total": 399.0,
-        "significance": 575.0,
+        "significance": 578.0,
         "is_new": false,
         "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
-      },
-      {
-        "name": "シティグループ証券",
-        "category": "us",
-        "category_label": "米系",
-        "customer_type": "グローバルマクロ",
-        "futures": {
-          "nk225_large": 1762.0,
-          "nk225_mini": 6491.0,
-          "topix": 8699.0,
-          "direction": "ロング",
-          "summary": "N225 +1762 / mini +6491 / TOPIX +8699",
-          "nk225_large_delta": 0.0
-        },
-        "positions": {
-          "59750": {
-            "put": 0,
-            "call": 0
-          },
-          "59875": {
-            "put": 0,
-            "call": 0
-          },
-          "60000": {
-            "put": 332.0,
-            "call": -250.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": -10.0,
-            "call": 0
-          }
-        },
-        "put_total": 322.0,
-        "call_total": -250.0,
-        "significance": 572.0,
-        "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
+        "put_total_delta": -3.0,
         "call_total_delta": 0.0
       },
       {
@@ -2091,14 +1993,6 @@
           "60000": {
             "put": -227.0,
             "call": 292.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": 0,
-            "call": 0
           }
         },
         "put_total": -227.0,
@@ -2134,14 +2028,6 @@
           "60000": {
             "put": -225.0,
             "call": 275.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": 0,
-            "call": 0
           }
         },
         "put_total": -225.0,
@@ -2177,14 +2063,6 @@
           "60000": {
             "put": -150.0,
             "call": 100.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": 0,
-            "call": 0
           }
         },
         "put_total": -150.0,
@@ -2220,14 +2098,6 @@
           "60000": {
             "put": -92.0,
             "call": 20.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": 0,
-            "call": 0
           }
         },
         "put_total": -92.0,
@@ -2263,23 +2133,15 @@
           "60000": {
             "put": 50.0,
             "call": -36.0
-          },
-          "60125": {
-            "put": 0,
-            "call": -1.0
-          },
-          "60250": {
-            "put": 1.0,
-            "call": -1.0
           }
         },
-        "put_total": 49.0,
-        "call_total": -38.0,
-        "significance": 87.0,
+        "put_total": 48.0,
+        "call_total": -36.0,
+        "significance": 84.0,
         "is_new": false,
         "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
+        "put_total_delta": -1.0,
+        "call_total_delta": 2.0
       },
       {
         "name": "東海東京証券",
@@ -2306,14 +2168,6 @@
           "60000": {
             "put": -70.0,
             "call": -1.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": 0,
-            "call": 0
           }
         },
         "put_total": -70.0,
@@ -2349,14 +2203,6 @@
           "60000": {
             "put": -31.0,
             "call": 31.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": 0,
-            "call": 0
           }
         },
         "put_total": -31.0,
@@ -2392,14 +2238,6 @@
           "60000": {
             "put": -25.0,
             "call": -13.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": 0,
-            "call": 0
           }
         },
         "put_total": -25.0,
@@ -2435,14 +2273,6 @@
           "60000": {
             "put": -24.0,
             "call": -12.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": 0,
-            "call": 0
           }
         },
         "put_total": -24.0,
@@ -2478,14 +2308,6 @@
           "60000": {
             "put": -18.0,
             "call": 9.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": 0,
-            "call": 0
           }
         },
         "put_total": -18.0,
@@ -2521,14 +2343,6 @@
           "60000": {
             "put": 0,
             "call": 20.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": 0,
-            "call": 0
           }
         },
         "put_total": 0,
@@ -2564,14 +2378,6 @@
           "60000": {
             "put": 0,
             "call": 20.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": 0,
-            "call": 0
           }
         },
         "put_total": 0,
@@ -2583,21 +2389,20 @@
         "call_total_delta": 0.0
       },
       {
-        "name": "安藤証券",
+        "name": "楽天証券",
         "category": "domestic",
         "category_label": "国内",
-        "customer_type": "ー",
+        "customer_type": "国内個人投資家（ネットトレーダー）",
         "futures": {
-          "nk225_large": 0,
-          "nk225_mini": -525.0,
+          "nk225_large": 32.0,
+          "nk225_mini": 1037.0,
           "topix": 0,
-          "direction": "フラット",
-          "summary": "mini -525",
-          "nk225_large_delta": 0
+          "direction": "ロング",
+          "summary": "N225 +32 / mini +1037"
         },
         "positions": {
           "59750": {
-            "put": 0,
+            "put": -1.0,
             "call": 0
           },
           "59875": {
@@ -2605,25 +2410,14 @@
             "call": 0
           },
           "60000": {
-            "put": 5.0,
-            "call": -4.0
-          },
-          "60125": {
-            "put": 0,
-            "call": 0
-          },
-          "60250": {
-            "put": 0,
-            "call": 0
+            "put": 4.0,
+            "call": -8.0
           }
         },
-        "put_total": 5.0,
-        "call_total": -4.0,
-        "significance": 9.0,
-        "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
-        "call_total_delta": 0.0
+        "put_total": 3.0,
+        "call_total": -8.0,
+        "significance": 11.0,
+        "is_new": true
       }
     ],
     "prev_date": "20261210"
