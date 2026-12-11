@@ -1615,8 +1615,8 @@
         "significance": 8362.0,
         "is_new": false,
         "deltas": {},
-        "put_total_delta": -95.0,
-        "call_total_delta": -82.0
+        "put_total_delta": 0.0,
+        "call_total_delta": 0.0
       },
       {
         "name": "モルガンＭＵＦＧ証券",
@@ -1650,7 +1650,7 @@
         "significance": 4063.0,
         "is_new": false,
         "deltas": {},
-        "put_total_delta": 67.0,
+        "put_total_delta": 0.0,
         "call_total_delta": 0.0
       },
       {
@@ -1685,7 +1685,7 @@
         "significance": 2998.0,
         "is_new": false,
         "deltas": {},
-        "put_total_delta": -8.0,
+        "put_total_delta": 0.0,
         "call_total_delta": 0.0
       },
       {
@@ -1720,8 +1720,8 @@
         "significance": 2740.0,
         "is_new": false,
         "deltas": {},
-        "put_total_delta": 83.0,
-        "call_total_delta": 45.0
+        "put_total_delta": 0.0,
+        "call_total_delta": 0.0
       },
       {
         "name": "サスケハナ・ホンコン",
@@ -1825,7 +1825,7 @@
         "significance": 1978.0,
         "is_new": false,
         "deltas": {},
-        "put_total_delta": -22.0,
+        "put_total_delta": 0.0,
         "call_total_delta": 0.0
       },
       {
@@ -1860,8 +1860,8 @@
         "significance": 1017.0,
         "is_new": false,
         "deltas": {},
-        "put_total_delta": -34.0,
-        "call_total_delta": 46.0
+        "put_total_delta": 0.0,
+        "call_total_delta": 0.0
       },
       {
         "name": "野村証券",
@@ -1896,7 +1896,7 @@
         "is_new": false,
         "deltas": {},
         "put_total_delta": 0.0,
-        "call_total_delta": -10.0
+        "call_total_delta": 0.0
       },
       {
         "name": "シティグループ証券",
@@ -1930,7 +1930,7 @@
         "significance": 582.0,
         "is_new": false,
         "deltas": {},
-        "put_total_delta": 10.0,
+        "put_total_delta": 0.0,
         "call_total_delta": 0.0
       },
       {
@@ -1965,7 +1965,7 @@
         "significance": 578.0,
         "is_new": false,
         "deltas": {},
-        "put_total_delta": -3.0,
+        "put_total_delta": 0.0,
         "call_total_delta": 0.0
       },
       {
@@ -2140,8 +2140,8 @@
         "significance": 84.0,
         "is_new": false,
         "deltas": {},
-        "put_total_delta": -1.0,
-        "call_total_delta": 2.0
+        "put_total_delta": 0.0,
+        "call_total_delta": 0.0
       },
       {
         "name": "東海東京証券",
@@ -2398,7 +2398,8 @@
           "nk225_mini": 1037.0,
           "topix": 0,
           "direction": "ロング",
-          "summary": "N225 +32 / mini +1037"
+          "summary": "N225 +32 / mini +1037",
+          "nk225_large_delta": 0.0
         },
         "positions": {
           "59750": {
@@ -2417,9 +2418,12 @@
         "put_total": 3.0,
         "call_total": -8.0,
         "significance": 11.0,
-        "is_new": true
+        "is_new": false,
+        "deltas": {},
+        "put_total_delta": 0.0,
+        "call_total_delta": 0.0
       }
     ],
-    "prev_date": "20261210"
+    "prev_date": "20261211"
   }
 }
