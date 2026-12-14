@@ -369,9 +369,18 @@ table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-
 <div><span>スキュー</span><b>%(skew)s</b></div><div><span>MaxPain</span><b>%(mp)s</b></div>
 <div><span>建玉の壁</span><b style="font-size:22px;line-height:1.25;display:block">P %(pw)s<br>C %(cw)s</b></div></div>
 <div class="rg"><div>明日の想定値幅（日経VIから）<b>%(r1lo)s 〜 %(r1hi)s</b></div><div>SQまでの想定レンジ（1σ）<b>%(sqlo)s 〜 %(sqhi)s</b></div></div>
-<div class="cols"><div><h3>%(h3l)s</h3><ul>%(concl)s</ul>%(t3)s<table>%(lv)s</table>%(bkh)s%(t3r)s</div>
+<div class="cols"><div id="lc"><h3>%(h3l)s</h3><ul>%(concl)s</ul>%(t3)s<table>%(lv)s</table>%(bkh)s%(t3r)s</div>
 <div><h3>建玉の分布（%(exp)s）</h3><div class="lg"><span>◀ プット</span><span>白字＝建玉 上位3（k＝千枚）／外＝前日比</span><span>コール ▶</span></div>%(bars)s%(ohh)s</div></div>
 <div class="ft"><span>データ：日本取引所グループ（建玉残高・J-NET手口・理論価格）、日経VI：日本経済新聞社</span><span>投資助言ではありません</span></div>
+<script>
+// shrink the left column's text until it clears the footer (long conclusions)
+(function(){var lc=document.getElementById('lc'),ft=document.querySelector('.ft');if(!lc||!ft)return;
+ var li=lc.querySelectorAll('li'),fs=25,n=0;
+ while(lc.getBoundingClientRect().bottom>ft.getBoundingClientRect().top-6&&n<12){
+  if(fs>19){fs-=1;li.forEach(function(x){x.style.fontSize=fs+'px';x.style.paddingTop=x.style.paddingBottom='4px';});}
+  else{var l=lc.querySelectorAll('li');if(l.length>2)l[l.length-1].remove();else break;}
+  n++;}})();
+</script>
 </body></html>""" % dict(
         ttl=e(ttl), h3l=e(h3l), date=e(i['date']), label=e(i['label']), sq_label=e(i['sq_label']), dsq=i['days_to_sq'] or '—',
         close=_n(i['close']), chg=chg, col=col, vi=('%.1f' % i['vi']) if i['vi'] else '—',
