@@ -1016,10 +1016,10 @@
     }
   ],
   "source": "live",
-  "data_date": "20261214",
+  "data_date": "20261215",
   "strike_matrix": {
-    "atm": 58500,
-    "atm_round": 58500,
+    "atm": 58000,
+    "atm_round": 58000,
     "strikes": [
       57375,
       57500,
