@@ -1016,11 +1016,12 @@
     }
   ],
   "source": "live",
-  "data_date": "20261217",
+  "data_date": "20261218",
   "strike_matrix": {
-    "atm": 60000,
-    "atm_round": 60000,
+    "atm": 60500,
+    "atm_round": 57500,
     "strikes": [
+      57375,
       57500,
       57750,
       57875
@@ -1040,6 +1041,10 @@
           "nk225_large_delta": 0.0
         },
         "positions": {
+          "57375": {
+            "put": 0,
+            "call": 0
+          },
           "57500": {
             "put": 1050.0,
             "call": 0
@@ -1075,6 +1080,10 @@
           "nk225_large_delta": 0.0
         },
         "positions": {
+          "57375": {
+            "put": -4.0,
+            "call": 0
+          },
           "57500": {
             "put": -1010.0,
             "call": -1.0
@@ -1088,12 +1097,17 @@
             "call": 0
           }
         },
-        "put_total": -974.0,
+        "put_total": -978.0,
         "call_total": -1.0,
-        "significance": 975.0,
+        "significance": 979.0,
         "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
+        "deltas": {
+          "57375": {
+            "put": -4.0,
+            "call": 0
+          }
+        },
+        "put_total_delta": -4.0,
         "call_total_delta": 0.0
       },
       {
@@ -1110,6 +1124,10 @@
           "nk225_large_delta": 0.0
         },
         "positions": {
+          "57375": {
+            "put": 0,
+            "call": 0
+          },
           "57500": {
             "put": -500.0,
             "call": 0
@@ -1145,6 +1163,10 @@
           "nk225_large_delta": 0.0
         },
         "positions": {
+          "57375": {
+            "put": 0,
+            "call": 0
+          },
           "57500": {
             "put": 363.0,
             "call": 0
@@ -1180,6 +1202,10 @@
           "nk225_large_delta": 0.0
         },
         "positions": {
+          "57375": {
+            "put": 4.0,
+            "call": 0
+          },
           "57500": {
             "put": -309.0,
             "call": 0
@@ -1193,12 +1219,17 @@
             "call": 0
           }
         },
-        "put_total": -331.0,
+        "put_total": -327.0,
         "call_total": 0,
-        "significance": 331.0,
+        "significance": 327.0,
         "is_new": false,
-        "deltas": {},
-        "put_total_delta": 0.0,
+        "deltas": {
+          "57375": {
+            "put": 4.0,
+            "call": 0
+          }
+        },
+        "put_total_delta": 4.0,
         "call_total_delta": 0
       },
       {
@@ -1215,6 +1246,10 @@
           "nk225_large_delta": 0.0
         },
         "positions": {
+          "57375": {
+            "put": 0,
+            "call": 0
+          },
           "57500": {
             "put": -275.0,
             "call": 0
@@ -1250,6 +1285,10 @@
           "nk225_large_delta": 0.0
         },
         "positions": {
+          "57375": {
+            "put": 0,
+            "call": 0
+          },
           "57500": {
             "put": 260.0,
             "call": 0
@@ -1285,6 +1324,10 @@
           "nk225_large_delta": 0.0
         },
         "positions": {
+          "57375": {
+            "put": 0,
+            "call": 0
+          },
           "57500": {
             "put": 250.0,
             "call": 0
@@ -1320,6 +1363,10 @@
           "nk225_large_delta": 0.0
         },
         "positions": {
+          "57375": {
+            "put": 0,
+            "call": 0
+          },
           "57500": {
             "put": -224.0,
             "call": 0
@@ -1355,6 +1402,10 @@
           "nk225_large_delta": 0.0
         },
         "positions": {
+          "57375": {
+            "put": 0,
+            "call": 0
+          },
           "57500": {
             "put": 150.0,
             "call": 0
@@ -1390,6 +1441,10 @@
           "nk225_large_delta": 0.0
         },
         "positions": {
+          "57375": {
+            "put": 0,
+            "call": 0
+          },
           "57500": {
             "put": 149.0,
             "call": 0
@@ -1425,6 +1480,10 @@
           "nk225_large_delta": 0.0
         },
         "positions": {
+          "57375": {
+            "put": 0,
+            "call": 0
+          },
           "57500": {
             "put": 87.0,
             "call": 0
@@ -1460,6 +1519,10 @@
           "nk225_large_delta": 0.0
         },
         "positions": {
+          "57375": {
+            "put": 0,
+            "call": 0
+          },
           "57500": {
             "put": 8.0,
             "call": 0
@@ -1495,6 +1558,10 @@
           "nk225_large_delta": 0.0
         },
         "positions": {
+          "57375": {
+            "put": 0,
+            "call": 0
+          },
           "57500": {
             "put": 0,
             "call": 1.0
@@ -1530,6 +1597,10 @@
           "nk225_large_delta": 0.0
         },
         "positions": {
+          "57375": {
+            "put": 0,
+            "call": 0
+          },
           "57500": {
             "put": -1.0,
             "call": 0
@@ -1565,6 +1636,10 @@
           "nk225_large_delta": 0
         },
         "positions": {
+          "57375": {
+            "put": 0,
+            "call": 0
+          },
           "57500": {
             "put": 1.0,
             "call": 0
@@ -1600,6 +1675,10 @@
           "nk225_large_delta": 0
         },
         "positions": {
+          "57375": {
+            "put": 0,
+            "call": 0
+          },
           "57500": {
             "put": 1.0,
             "call": 0
