@@ -1,214 +1,194 @@
 {
-  "date": "20261217",
-  "spot": 59765.96,
+  "date": "20261218",
+  "spot": 60482.35,
   "brokers": [
     {
       "broker": "ＳＢＩ証券",
-      "large": 2251.0,
-      "mini": 32426.0,
-      "topix": 148.0,
-      "option": 38.0,
-      "fut": 34677.0,
-      "opt_p": 20,
+      "large": 1334.0,
+      "mini": 35836.0,
+      "topix": 142.0,
+      "option": 36.0,
+      "fut": 37170.0,
+      "opt_p": 18,
       "opt_c": 18
     },
     {
       "broker": "楽天証券",
-      "large": 256.0,
-      "mini": 21722.0,
+      "large": 372.0,
+      "mini": 20962.0,
       "topix": 0.0,
-      "option": 10.0,
-      "fut": 21978.0,
+      "option": 16.0,
+      "fut": 21334.0,
       "opt_p": 0,
-      "opt_c": 10
+      "opt_c": 16
     },
     {
       "broker": "三菱ＵＦＪｅスマート",
-      "large": 98.0,
-      "mini": 5826.0,
-      "topix": 4.0,
+      "large": 40.0,
+      "mini": 6936.0,
+      "topix": 2.0,
       "option": 0.0,
-      "fut": 5924.0,
-      "opt_p": 0,
-      "opt_c": 0
-    },
-    {
-      "broker": "野村証券",
-      "large": 4565.0,
-      "mini": 26.0,
-      "topix": 941.0,
-      "option": 0.0,
-      "fut": 4591.0,
-      "opt_p": 0,
-      "opt_c": 0
-    },
-    {
-      "broker": "みずほ証券",
-      "large": 2106.0,
-      "mini": 0.0,
-      "topix": 420.0,
-      "option": 0.0,
-      "fut": 2106.0,
-      "opt_p": 0,
-      "opt_c": 0
-    },
-    {
-      "broker": "ＡＢＮクリアリン証券",
-      "large": 1087.0,
-      "mini": 0.0,
-      "topix": 448.0,
-      "option": 600.0,
-      "fut": 1087.0,
-      "opt_p": 0,
-      "opt_c": 600
-    },
-    {
-      "broker": "ＪＰモルガン証券",
-      "large": 727.0,
-      "mini": 0.0,
-      "topix": 3391.0,
-      "option": 200.0,
-      "fut": 727.0,
-      "opt_p": 200,
-      "opt_c": 0
-    },
-    {
-      "broker": "ゴールドマン証券",
-      "large": 409.0,
-      "mini": 80.0,
-      "topix": 1087.0,
-      "option": 100.0,
-      "fut": 489.0,
-      "opt_p": 0,
-      "opt_c": 100
-    },
-    {
-      "broker": "ビーオブエー証券",
-      "large": 442.0,
-      "mini": 0.0,
-      "topix": 60.0,
-      "option": 100.0,
-      "fut": 442.0,
-      "opt_p": 0,
-      "opt_c": 100
-    },
-    {
-      "broker": "ソシエテＧ証券",
-      "large": 438.0,
-      "mini": 0.0,
-      "topix": 710.0,
-      "option": 100.0,
-      "fut": 438.0,
-      "opt_p": 100,
-      "opt_c": 0
-    },
-    {
-      "broker": "ＢＮＰパリバ証券",
-      "large": 378.0,
-      "mini": 0.0,
-      "topix": 1350.0,
-      "option": 1300.0,
-      "fut": 378.0,
-      "opt_p": 300,
-      "opt_c": 1000
-    },
-    {
-      "broker": "モルガンＭＵＦＧ証券",
-      "large": 331.0,
-      "mini": 0.0,
-      "topix": 300.0,
-      "option": 0.0,
-      "fut": 331.0,
-      "opt_p": 0,
-      "opt_c": 0
-    },
-    {
-      "broker": "ＵＢＳ証券",
-      "large": 283.0,
-      "mini": 0.0,
-      "topix": 280.0,
-      "option": 0.0,
-      "fut": 283.0,
+      "fut": 6976.0,
       "opt_p": 0,
       "opt_c": 0
     },
     {
       "broker": "シティグループ証券",
-      "large": 210.0,
+      "large": 4570.0,
       "mini": 0.0,
-      "topix": 1959.0,
+      "topix": 2110.0,
+      "option": 550.0,
+      "fut": 4570.0,
+      "opt_p": 300,
+      "opt_c": 250
+    },
+    {
+      "broker": "ＢＮＰパリバ証券",
+      "large": 550.0,
+      "mini": 2500.0,
+      "topix": 400.0,
+      "option": 400.0,
+      "fut": 3050.0,
+      "opt_p": 400,
+      "opt_c": 0
+    },
+    {
+      "broker": "ＡＢＮクリアリン証券",
+      "large": 1489.0,
+      "mini": 1500.0,
+      "topix": 764.0,
+      "option": 380.0,
+      "fut": 2989.0,
+      "opt_p": 280,
+      "opt_c": 100
+    },
+    {
+      "broker": "ＵＢＳ証券",
+      "large": 1168.0,
+      "mini": 1000.0,
+      "topix": 1496.0,
+      "option": 100.0,
+      "fut": 2168.0,
+      "opt_p": 100,
+      "opt_c": 0
+    },
+    {
+      "broker": "ＪＰモルガン証券",
+      "large": 1237.0,
+      "mini": 500.0,
+      "topix": 1538.0,
+      "option": 100.0,
+      "fut": 1737.0,
+      "opt_p": 0,
+      "opt_c": 100
+    },
+    {
+      "broker": "野村証券",
+      "large": 1583.0,
+      "mini": 6.0,
+      "topix": 599.0,
       "option": 0.0,
-      "fut": 210.0,
+      "fut": 1589.0,
       "opt_p": 0,
       "opt_c": 0
     },
     {
-      "broker": "バークレイズ証券",
-      "large": 156.0,
-      "mini": 0.0,
-      "topix": 120.0,
-      "option": 0.0,
-      "fut": 156.0,
-      "opt_p": 0,
+      "broker": "ゴールドマン証券",
+      "large": 1194.0,
+      "mini": 48.0,
+      "topix": 4310.0,
+      "option": 80.0,
+      "fut": 1242.0,
+      "opt_p": 80,
       "opt_c": 0
     },
     {
-      "broker": "大和証券",
-      "large": 141.0,
-      "mini": 0.0,
-      "topix": 431.0,
-      "option": 0.0,
-      "fut": 141.0,
-      "opt_p": 0,
-      "opt_c": 0
-    },
-    {
-      "broker": "日産証券",
-      "large": 126.0,
-      "mini": 0.0,
+      "broker": "みずほ証券",
+      "large": 302.0,
+      "mini": 526.0,
       "topix": 0.0,
+      "option": 200.0,
+      "fut": 828.0,
+      "opt_p": 200,
+      "opt_c": 0
+    },
+    {
+      "broker": "ソシエテＧ証券",
+      "large": 736.0,
+      "mini": 0.0,
+      "topix": 1528.0,
       "option": 0.0,
-      "fut": 126.0,
+      "fut": 736.0,
       "opt_p": 0,
       "opt_c": 0
     },
     {
-      "broker": "ＨＳＢＣ証券",
-      "large": 80.0,
+      "broker": "ビーオブエー証券",
+      "large": 411.0,
       "mini": 0.0,
-      "topix": 0.0,
+      "topix": 70.0,
       "option": 0.0,
-      "fut": 80.0,
-      "opt_p": 0,
-      "opt_c": 0
-    },
-    {
-      "broker": "岡三証券",
-      "large": 59.0,
-      "mini": 0.0,
-      "topix": 593.0,
-      "option": 0.0,
-      "fut": 59.0,
-      "opt_p": 0,
-      "opt_c": 0
-    },
-    {
-      "broker": "東海東京証券",
-      "large": 20.0,
-      "mini": 0.0,
-      "topix": 0.0,
-      "option": 0.0,
-      "fut": 20.0,
+      "fut": 411.0,
       "opt_p": 0,
       "opt_c": 0
     },
     {
       "broker": "三菱ＵＦＪ証券",
-      "large": 0.0,
+      "large": 371.0,
       "mini": 0.0,
-      "topix": 269.0,
+      "topix": 418.0,
       "option": 0.0,
-      "fut": 0.0,
+      "fut": 371.0,
+      "opt_p": 0,
+      "opt_c": 0
+    },
+    {
+      "broker": "バークレイズ証券",
+      "large": 300.0,
+      "mini": 0.0,
+      "topix": 238.0,
+      "option": 50.0,
+      "fut": 300.0,
+      "opt_p": 0,
+      "opt_c": 50
+    },
+    {
+      "broker": "モルガンＭＵＦＧ証券",
+      "large": 248.0,
+      "mini": 26.0,
+      "topix": 370.0,
+      "option": 0.0,
+      "fut": 274.0,
+      "opt_p": 0,
+      "opt_c": 0
+    },
+    {
+      "broker": "立花証券",
+      "large": 160.0,
+      "mini": 0.0,
+      "topix": 0.0,
+      "option": 0.0,
+      "fut": 160.0,
+      "opt_p": 0,
+      "opt_c": 0
+    },
+    {
+      "broker": "大和証券",
+      "large": 30.0,
+      "mini": 0.0,
+      "topix": 145.0,
+      "option": 0.0,
+      "fut": 30.0,
+      "opt_p": 0,
+      "opt_c": 0
+    },
+    {
+      "broker": "ドイツ証券",
+      "large": 5.0,
+      "mini": 0.0,
+      "topix": 0.0,
+      "option": 0.0,
+      "fut": 5.0,
       "opt_p": 0,
       "opt_c": 0
     },
@@ -216,7 +196,7 @@
       "broker": "ＳＭＢＣ日興証券",
       "large": 0.0,
       "mini": 0.0,
-      "topix": 13.0,
+      "topix": 1886.0,
       "option": 0.0,
       "fut": 0.0,
       "opt_p": 0,
@@ -225,63 +205,76 @@
   ],
   "option_crosses": [
     {
-      "side": "C",
-      "strike": 60750,
-      "expiry": "2701",
-      "size": 200,
-      "total": 400,
-      "is_cross": true,
-      "domestic_vs_overseas": false,
-      "sessions": [
-        "日中"
-      ],
-      "legs": [
-        {
-          "broker": "ＢＮＰパリバ証券",
-          "vol": 200.0,
-          "cat": "hf",
-          "cat_label": "HF代理"
-        },
-        {
-          "broker": "ＡＢＮクリアリン証券",
-          "vol": 200.0,
-          "cat": "hf",
-          "cat_label": "HF代理"
-        }
-      ]
-    },
-    {
-      "side": "C",
-      "strike": 59500,
-      "expiry": "2701",
-      "size": 200,
-      "total": 400,
-      "is_cross": true,
-      "domestic_vs_overseas": false,
-      "sessions": [
-        "日中"
-      ],
-      "legs": [
-        {
-          "broker": "ＢＮＰパリバ証券",
-          "vol": 200.0,
-          "cat": "hf",
-          "cat_label": "HF代理"
-        },
-        {
-          "broker": "ＡＢＮクリアリン証券",
-          "vol": 200.0,
-          "cat": "hf",
-          "cat_label": "HF代理"
-        }
-      ]
-    },
-    {
-      "side": "C",
+      "side": "P",
       "strike": 60000,
       "expiry": "2701",
-      "size": 400,
-      "total": 652,
+      "size": 300,
+      "total": 654,
+      "is_cross": false,
+      "domestic_vs_overseas": true,
+      "sessions": [
+        "夜間",
+        "日中"
+      ],
+      "legs": [
+        {
+          "broker": "シティグループ証券",
+          "vol": 300.0,
+          "cat": "us",
+          "cat_label": "米系"
+        },
+        {
+          "broker": "みずほ証券",
+          "vol": 200.0,
+          "cat": "domestic",
+          "cat_label": "国内"
+        },
+        {
+          "broker": "ＢＮＰパリバ証券",
+          "vol": 100.0,
+          "cat": "hf",
+          "cat_label": "HF代理"
+        },
+        {
+          "broker": "ＳＢＩ証券",
+          "vol": 52.0,
+          "cat": "domestic",
+          "cat_label": "国内"
+        }
+      ]
+    },
+    {
+      "side": "P",
+      "strike": 60500,
+      "expiry": "2701",
+      "size": 100,
+      "total": 202,
+      "is_cross": true,
+      "domestic_vs_overseas": false,
+      "sessions": [
+        "日中"
+      ],
+      "legs": [
+        {
+          "broker": "ＢＮＰパリバ証券",
+          "vol": 100.0,
+          "cat": "hf",
+          "cat_label": "HF代理"
+        },
+        {
+          "broker": "ＡＢＮクリアリン証券",
+          "vol": 100.0,
+          "cat": "hf",
+          "cat_label": "HF代理"
+        }
+      ]
+    },
+    {
+      "side": "C",
+      "strike": 61000,
+      "expiry": "2701",
+      "size": 250,
+      "total": 528,
       "is_cross": false,
       "domestic_vs_overseas": false,
       "sessions": [
@@ -290,13 +283,13 @@
       ],
       "legs": [
         {
-          "broker": "ＢＮＰパリバ証券",
-          "vol": 400.0,
-          "cat": "hf",
-          "cat_label": "HF代理"
+          "broker": "シティグループ証券",
+          "vol": 250.0,
+          "cat": "us",
+          "cat_label": "米系"
         },
         {
-          "broker": "ゴールドマン証券",
+          "broker": "ＪＰモルガン証券",
           "vol": 100.0,
           "cat": "us",
           "cat_label": "米系"
@@ -306,44 +299,18 @@
           "vol": 100.0,
           "cat": "hf",
           "cat_label": "HF代理"
-        }
-      ]
-    },
-    {
-      "side": "P",
-      "strike": 59000,
-      "expiry": "2701",
-      "size": 300,
-      "total": 604,
-      "is_cross": false,
-      "domestic_vs_overseas": false,
-      "sessions": [
-        "日中"
-      ],
-      "legs": [
-        {
-          "broker": "ＢＮＰパリバ証券",
-          "vol": 300.0,
-          "cat": "hf",
-          "cat_label": "HF代理"
         },
         {
-          "broker": "ＪＰモルガン証券",
-          "vol": 200.0,
-          "cat": "us",
-          "cat_label": "米系"
-        },
-        {
-          "broker": "ソシエテＧ証券",
-          "vol": 100.0,
+          "broker": "バークレイズ証券",
+          "vol": 50.0,
           "cat": "eu",
           "cat_label": "欧系"
         }
       ]
     },
     {
-      "side": "C",
-      "strike": 59875,
+      "side": "P",
+      "strike": 60250,
       "expiry": "2701",
       "size": 200,
       "total": 400,
@@ -360,22 +327,21 @@
           "cat_label": "HF代理"
         },
         {
+          "broker": "ＵＢＳ証券",
+          "vol": 100.0,
+          "cat": "eu",
+          "cat_label": "欧系"
+        },
+        {
           "broker": "ＡＢＮクリアリン証券",
           "vol": 100.0,
           "cat": "hf",
           "cat_label": "HF代理"
-        },
-        {
-          "broker": "ビーオブエー証券",
-          "vol": 100.0,
-          "cat": "us",
-          "cat_label": "米系"
         }
       ]
     }
   ],
   "history_dates": [
-    "20261016",
     "20261020",
     "20261021",
     "20261023",
@@ -414,6 +380,7 @@
     "20261214",
     "20261215",
     "20261216",
-    "20261217"
+    "20261217",
+    "20261218"
   ]
 }
