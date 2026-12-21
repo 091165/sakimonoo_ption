@@ -1101,13 +1101,8 @@
         "call_total": -1.0,
         "significance": 979.0,
         "is_new": false,
-        "deltas": {
-          "57375": {
-            "put": -4.0,
-            "call": 0
-          }
-        },
-        "put_total_delta": -4.0,
+        "deltas": {},
+        "put_total_delta": 0.0,
         "call_total_delta": 0.0
       },
       {
@@ -1223,13 +1218,8 @@
         "call_total": 0,
         "significance": 327.0,
         "is_new": false,
-        "deltas": {
-          "57375": {
-            "put": 4.0,
-            "call": 0
-          }
-        },
-        "put_total_delta": 4.0,
+        "deltas": {},
+        "put_total_delta": 0.0,
         "call_total_delta": 0
       },
       {
@@ -1701,6 +1691,6 @@
         "call_total_delta": 0
       }
     ],
-    "prev_date": "20261217"
+    "prev_date": "20261218"
   }
 }
