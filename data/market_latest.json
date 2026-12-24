@@ -1,32 +1,18 @@
 {
-  "nikkei_close": 60196.63,
-  "nikkei_spot": 60196.63,
-  "futures_close": 60575.0,
+  "nikkei_close": 60615.39,
+  "nikkei_spot": 60615.39,
+  "futures_close": 60870.0,
   "futures_source": "yahoo:NIY=F",
-  "basis": 33,
+  "basis": 175,
   "basis_signal": "コンタンゴ（先物プレミアム）",
   "basis_source": "jpx_settlement:202703",
-  "futures_settlement": 60230.0,
-  "vi": 23.77,
+  "futures_settlement": 60790.0,
+  "vi": 23.51,
   "vi_source": "nikkei",
-  "vi_date": "2026-12-23",
+  "vi_date": "2026-12-24",
   "source": "ohlc_history",
-  "timestamp": "2026-12-23T11:03:31.956173",
+  "timestamp": "2026-12-24T10:58:45.467122",
   "ohlc_history": [
-    {
-      "date": "2026-11-17",
-      "open": 59295.8,
-      "high": 59369.14,
-      "low": 58691.11,
-      "close": 58860.43
-    },
-    {
-      "date": "2026-11-18",
-      "open": 59007.4,
-      "high": 59630.95,
-      "low": 58279.26,
-      "close": 59024.28
-    },
     {
       "date": "2026-11-19",
       "open": 59025.19,
@@ -182,11 +168,25 @@
       "close": 61438.76
     },
     {
+      "date": "2026-12-22",
+      "open": 61397.15,
+      "high": 61653.91,
+      "low": 60973.58,
+      "close": 61013.6
+    },
+    {
       "date": "2026-12-23",
       "open": 60842.49,
       "high": 60903.52,
       "low": 60182.46,
       "close": 60196.63
+    },
+    {
+      "date": "2026-12-24",
+      "open": 60687.25,
+      "high": 61036.02,
+      "low": 60390.58,
+      "close": 60615.39
     }
   ]
 }

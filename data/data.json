@@ -1,41 +1,41 @@
 {
   "metadata": {
-    "date": "20261223",
-    "date_formatted": "2026/12/23（水）",
+    "date": "20261224",
+    "date_formatted": "2026/12/24（木）",
     "sq_date": "2027-01-08",
     "sq_label": "1月ミニSQ（01/08）",
     "sq_badge": "1月ミニSQ",
-    "days_to_sq": 12,
+    "days_to_sq": 11,
     "major_month": "202701",
     "files_found": {
-      "open_interest": "20261223open_interest.xlsx",
-      "jnet": "20261223_volume_by_participant_whole_day_J-NET.xlsx",
-      "market_data": "20261223_derivatives_market_data_whole_day.xlsx",
+      "open_interest": "20261224open_interest.xlsx",
+      "jnet": "20261224_volume_by_participant_whole_day_J-NET.xlsx",
+      "market_data": "20261224_derivatives_market_data_whole_day.xlsx",
       "op_participants": "20261218_nk225op_oi_by_tp.xlsx",
       "fut_participants": "20261218_indexfut_oi_by_tp.xlsx",
       "stock_vol": "stock_val_1_260402.xls"
     },
-    "atm": 60000,
+    "atm": 60500,
     "ohlc": {},
     "atm_source": "nikkei_close",
     "atm_weekly_proxy": 60500,
     "atm_oi_center": 55000,
     "atm_warning": null,
-    "nikkei_close": 60196.63,
-    "vi": 23.77
+    "nikkei_close": 60615.39,
+    "vi": 23.51
   },
   "s01": {
-    "nikkei_close": 60196.63,
-    "vi": 23.77,
+    "nikkei_close": 60615.39,
+    "vi": 23.51,
     "range_1d": {
-      "width": 905,
-      "low": 59292,
-      "high": 61102
+      "width": 901,
+      "low": 59714,
+      "high": 61517
     },
     "range_1w": {
-      "width": 1984,
-      "low": 58212,
-      "high": 62181
+      "width": 1976,
+      "low": 58639,
+      "high": 62592
     }
   },
   "s02": {
@@ -43,13 +43,13 @@
       "months": [
         {
           "label": "2027年03月限",
-          "oi": 134033,
-          "change": -312
+          "oi": 135277,
+          "change": 1244
         },
         {
           "label": "2027年06月限",
-          "oi": 5394,
-          "change": -3
+          "oi": 5390,
+          "change": -4
         },
         {
           "label": "2027年09月限",
@@ -59,7 +59,7 @@
         {
           "label": "2027年12月限",
           "oi": 11160,
-          "change": 1
+          "change": 0
         },
         {
           "label": "2028年03月限",
@@ -68,8 +68,8 @@
         },
         {
           "label": "2028年06月限",
-          "oi": 916,
-          "change": 0
+          "oi": 972,
+          "change": 56
         },
         {
           "label": "2028年12月限",
@@ -137,60 +137,60 @@
           "change": 0
         }
       ],
-      "total_oi": 161546,
-      "total_change": -314
+      "total_oi": 162842,
+      "total_change": 1296
     },
     "nk225_mini": {
       "months": [
         {
           "label": "2027年01月限",
-          "oi": 33547,
-          "change": 2908
+          "oi": 36275,
+          "change": 2728
         },
         {
           "label": "2027年02月限",
-          "oi": 1272,
-          "change": 30
+          "oi": 1270,
+          "change": -2
         },
         {
           "label": "2027年03月限",
-          "oi": 149403,
-          "change": 4967
+          "oi": 150170,
+          "change": 767
         },
         {
           "label": "2027年04月限",
-          "oi": 174,
-          "change": 12
+          "oi": 184,
+          "change": 10
         },
         {
           "label": "2027年06月限",
-          "oi": 3405,
-          "change": 163
+          "oi": 3444,
+          "change": 39
         },
         {
           "label": "2027年09月限",
-          "oi": 346,
-          "change": -26
+          "oi": 351,
+          "change": 5
         },
         {
           "label": "2027年12月限",
-          "oi": 1404,
-          "change": -27
+          "oi": 1402,
+          "change": -2
         },
         {
           "label": "2028年03月限",
-          "oi": 146,
-          "change": 7
+          "oi": 145,
+          "change": -1
         },
         {
           "label": "2028年06月限",
           "oi": 154,
-          "change": 4
+          "change": 0
         },
         {
           "label": "2028年12月限",
           "oi": 842,
-          "change": 4
+          "change": 0
         },
         {
           "label": "2029年06月限",
@@ -223,30 +223,30 @@
           "change": 0
         }
       ],
-      "total_oi": 191522,
-      "total_change": 8042
+      "total_oi": 195066,
+      "total_change": 3544
     },
     "topix": {
       "months": [
         {
           "label": "2027年03月限",
-          "oi": 342166,
-          "change": -1539
+          "oi": 341048,
+          "change": -1118
         },
         {
           "label": "2027年06月限",
-          "oi": 2103,
-          "change": 0
+          "oi": 2203,
+          "change": 100
         },
         {
           "label": "2027年09月限",
-          "oi": 500,
-          "change": 0
+          "oi": 700,
+          "change": 200
         },
         {
           "label": "2027年12月限",
           "oi": 5700,
-          "change": 200
+          "change": 0
         },
         {
           "label": "2028年03月限",
@@ -291,35 +291,35 @@
         {
           "label": "2031年12月限",
           "oi": 75,
-          "change": 75
+          "change": 0
         }
       ],
-      "total_oi": 357406,
-      "total_change": -1264
+      "total_oi": 356588,
+      "total_change": -818
     }
   },
   "s03": {
     "large": {
-      "put_volume": 16383.0,
-      "call_volume": 5137.0,
-      "total_volume": 21520.0,
-      "put_value": 10409198390.0,
-      "call_value": 2444146570.0,
-      "total_value": 12853344960.0,
-      "jnet_volume": 11478.0,
-      "jnet_value": 9870614960.0,
-      "jnet_ratio": 76.8
+      "put_volume": 12453.0,
+      "call_volume": 6209.0,
+      "total_volume": 18662.0,
+      "put_value": 7837525510.0,
+      "call_value": 22961827290.0,
+      "total_value": 30799352800.0,
+      "jnet_volume": 11404.0,
+      "jnet_value": 29324005800.0,
+      "jnet_ratio": 95.2
     },
     "mini": {
-      "put_volume": 14506.0,
-      "call_volume": 13552.0,
-      "total_volume": 28058.0,
-      "put_value": 300558890.0,
-      "call_value": 233780820.0,
-      "total_value": 534339710.0,
-      "jnet_volume": 2790.0,
-      "jnet_value": 18178010.0,
-      "jnet_ratio": 3.4
+      "put_volume": 16035.0,
+      "call_volume": 11569.0,
+      "total_volume": 27604.0,
+      "put_value": 213409370.0,
+      "call_value": 183899030.0,
+      "total_value": 397308400.0,
+      "jnet_volume": 2900.0,
+      "jnet_value": 9923700.0,
+      "jnet_ratio": 2.5
     }
   },
   "s04": {
@@ -327,58 +327,58 @@
       "call_month_totals": [
         {
           "label": "限月合計",
-          "oi": 47050,
-          "change": 558
+          "oi": 47096,
+          "change": 46
         },
         {
           "label": "限月合計",
-          "oi": 8488,
-          "change": 184
+          "oi": 8816,
+          "change": 328
         },
         {
           "label": "限月合計",
-          "oi": 47307,
-          "change": -11
+          "oi": 47754,
+          "change": 447
         }
       ],
       "put_month_totals": [
         {
           "label": "限月合計",
-          "oi": 79907,
-          "change": 3284
+          "oi": 80142,
+          "change": 235
         },
         {
           "label": "限月合計",
-          "oi": 25009,
-          "change": 2017
+          "oi": 25984,
+          "change": 975
         },
         {
           "label": "限月合計",
-          "oi": 71136,
-          "change": 351
+          "oi": 73658,
+          "change": 2522
         }
       ],
-      "call_total_change": 677,
-      "call_total_oi": 187748,
-      "put_total_change": 6849,
-      "put_total_oi": 377378
+      "call_total_change": 1329,
+      "call_total_oi": 189077,
+      "put_total_change": 4466,
+      "put_total_oi": 381844
     },
     "mini": {
       "call_month_totals": [
         {
           "label": "限月合計",
-          "oi": 5402,
-          "change": 1783
+          "oi": 6431,
+          "change": 1029
         },
         {
           "label": "限月合計",
-          "oi": 611,
-          "change": 422
+          "oi": 947,
+          "change": 336
         },
         {
           "label": "限月合計",
-          "oi": 9378,
-          "change": 909
+          "oi": 9903,
+          "change": 525
         },
         {
           "label": "限月合計",
@@ -389,18 +389,18 @@
       "put_month_totals": [
         {
           "label": "限月合計",
-          "oi": 11900,
-          "change": 1105
+          "oi": 13451,
+          "change": 1551
         },
         {
           "label": "限月合計",
-          "oi": 1037,
-          "change": 578
+          "oi": 2561,
+          "change": 1524
         },
         {
           "label": "限月合計",
-          "oi": 8396,
-          "change": 97
+          "oi": 8487,
+          "change": 91
         },
         {
           "label": "限月合計",
@@ -410,221 +410,253 @@
         {
           "label": "限月合計",
           "oi": 49,
-          "change": 5
+          "change": 0
         }
       ],
-      "call_total_change": 3134,
-      "call_total_oi": 19164,
-      "put_total_change": 1845,
-      "put_total_oi": 26151
+      "call_total_change": 1885,
+      "call_total_oi": 21049,
+      "put_total_change": 3208,
+      "put_total_oi": 29359
     }
   },
   "s05": [
     {
       "type": "P",
       "expiry": "2701",
-      "strike": 30000,
-      "change": 1074,
-      "oi": 4108,
-      "name": "NIKKEI 225 P2701-30000"
-    },
-    {
-      "type": "P",
-      "expiry": "2701",
       "strike": 58000,
-      "change": 358,
-      "oi": 2686,
+      "change": 385,
+      "oi": 3071,
       "name": "NIKKEI 225 P2701-58000"
-    },
-    {
-      "type": "C",
-      "expiry": "2701",
-      "strike": 65000,
-      "change": 565,
-      "oi": 3201,
-      "name": "NIKKEI 225 C2701-65000"
     },
     {
       "type": "P",
       "expiry": "2702",
-      "strike": 30000,
-      "change": 999,
-      "oi": 2951,
-      "name": "NIKKEI 225 P2702-30000"
+      "strike": 40000,
+      "change": 332,
+      "oi": 847,
+      "name": "NIKKEI 225 P2702-40000"
+    },
+    {
+      "type": "P",
+      "expiry": "2702",
+      "strike": 51000,
+      "change": 301,
+      "oi": 747,
+      "name": "NIKKEI 225 P2702-51000"
+    },
+    {
+      "type": "P",
+      "expiry": "2703",
+      "strike": 47500,
+      "change": 600,
+      "oi": 2460,
+      "name": "NIKKEI 225 P2703-47500"
+    },
+    {
+      "type": "P",
+      "expiry": "2703",
+      "strike": 50000,
+      "change": 636,
+      "oi": 7922,
+      "name": "NIKKEI 225 P2703-50000"
+    },
+    {
+      "type": "P",
+      "expiry": "2703",
+      "strike": 51250,
+      "change": 390,
+      "oi": 514,
+      "name": "NIKKEI 225 P2703-51250"
+    },
+    {
+      "type": "P",
+      "expiry": "2703",
+      "strike": 52000,
+      "change": 401,
+      "oi": 3004,
+      "name": "NIKKEI 225 P2703-52000"
+    },
+    {
+      "type": "P",
+      "expiry": "2703",
+      "strike": 52750,
+      "change": 400,
+      "oi": 407,
+      "name": "NIKKEI 225 P2703-52750"
     }
   ],
   "s06": {
-    "atm": 60000,
-    "atm_round": 60000,
+    "atm": 60500,
+    "atm_round": 60500,
     "max_pain_front": 60000,
     "max_pain_expiry": "2701",
     "distribution": [
       {
-        "strike": 55000,
-        "put_oi": 2647,
-        "put_change": 120,
-        "call_oi": 1,
-        "call_change": 0,
-        "is_atm": false
-      },
-      {
         "strike": 55500,
-        "put_oi": 395,
-        "put_change": 4,
+        "put_oi": 396,
+        "put_change": 1,
         "call_oi": 3,
         "call_change": 0,
         "is_atm": false
       },
       {
         "strike": 56000,
-        "put_oi": 1176,
-        "put_change": -53,
+        "put_oi": 1169,
+        "put_change": -7,
         "call_oi": 1,
         "call_change": 0,
         "is_atm": false
       },
       {
         "strike": 56500,
-        "put_oi": 604,
-        "put_change": 2,
+        "put_oi": 611,
+        "put_change": 7,
         "call_oi": 1,
         "call_change": 0,
         "is_atm": false
       },
       {
         "strike": 57000,
-        "put_oi": 1994,
-        "put_change": 80,
-        "call_oi": 8,
-        "call_change": 2,
-        "is_atm": false
-      },
-      {
-        "strike": 57500,
-        "put_oi": 2269,
-        "put_change": 14,
-        "call_oi": 72,
-        "call_change": 0,
-        "is_atm": false
-      },
-      {
-        "strike": 58000,
-        "put_oi": 2686,
-        "put_change": 358,
-        "call_oi": 978,
+        "put_oi": 1996,
+        "put_change": 2,
+        "call_oi": 7,
         "call_change": -1,
         "is_atm": false
       },
       {
+        "strike": 57500,
+        "put_oi": 2355,
+        "put_change": 86,
+        "call_oi": 62,
+        "call_change": -10,
+        "is_atm": false
+      },
+      {
+        "strike": 58000,
+        "put_oi": 3071,
+        "put_change": 385,
+        "call_oi": 968,
+        "call_change": -10,
+        "is_atm": false
+      },
+      {
         "strike": 58500,
-        "put_oi": 257,
-        "put_change": 99,
-        "call_oi": 44,
-        "call_change": 0,
+        "put_oi": 282,
+        "put_change": 25,
+        "call_oi": 34,
+        "call_change": -10,
         "is_atm": false
       },
       {
         "strike": 59000,
-        "put_oi": 1770,
-        "put_change": 5,
+        "put_oi": 1768,
+        "put_change": -2,
         "call_oi": 1460,
-        "call_change": -3,
+        "call_change": 0,
         "is_atm": false
       },
       {
         "strike": 59500,
-        "put_oi": 915,
-        "put_change": 61,
+        "put_oi": 912,
+        "put_change": -3,
         "call_oi": 417,
         "call_change": 0,
         "is_atm": false
       },
       {
         "strike": 60000,
-        "put_oi": 2768,
-        "put_change": 251,
-        "call_oi": 1879,
-        "call_change": 0,
-        "is_atm": true
-      },
-      {
-        "strike": 60500,
-        "put_oi": 371,
-        "put_change": 11,
-        "call_oi": 419,
-        "call_change": 2,
+        "put_oi": 2754,
+        "put_change": -14,
+        "call_oi": 1870,
+        "call_change": -9,
         "is_atm": false
       },
       {
+        "strike": 60500,
+        "put_oi": 370,
+        "put_change": -1,
+        "call_oi": 429,
+        "call_change": 10,
+        "is_atm": true
+      },
+      {
         "strike": 61000,
-        "put_oi": 852,
-        "put_change": 40,
-        "call_oi": 2026,
-        "call_change": 27,
+        "put_oi": 854,
+        "put_change": 2,
+        "call_oi": 2036,
+        "call_change": 10,
         "is_atm": false
       },
       {
         "strike": 61500,
         "put_oi": 305,
-        "put_change": -2,
-        "call_oi": 1077,
-        "call_change": 14,
+        "put_change": 0,
+        "call_oi": 1038,
+        "call_change": -39,
         "is_atm": false
       },
       {
         "strike": 62000,
         "put_oi": 473,
         "put_change": 0,
-        "call_oi": 1548,
-        "call_change": 22,
+        "call_oi": 1694,
+        "call_change": 146,
         "is_atm": false
       },
       {
         "strike": 62500,
         "put_oi": 120,
         "put_change": 0,
-        "call_oi": 304,
-        "call_change": 17,
+        "call_oi": 312,
+        "call_change": 8,
         "is_atm": false
       },
       {
         "strike": 63000,
-        "put_oi": 100,
-        "put_change": 0,
-        "call_oi": 2530,
-        "call_change": 44,
+        "put_oi": 101,
+        "put_change": 1,
+        "call_oi": 2560,
+        "call_change": 30,
         "is_atm": false
       },
       {
         "strike": 63500,
         "put_oi": 0,
         "put_change": 0,
-        "call_oi": 234,
-        "call_change": 5,
+        "call_oi": 240,
+        "call_change": 6,
         "is_atm": false
       },
       {
         "strike": 64000,
         "put_oi": 176,
         "put_change": 0,
-        "call_oi": 1646,
-        "call_change": -123,
+        "call_oi": 1618,
+        "call_change": -28,
         "is_atm": false
       },
       {
         "strike": 64500,
         "put_oi": 24,
         "put_change": 0,
-        "call_oi": 345,
-        "call_change": 17,
+        "call_oi": 338,
+        "call_change": -7,
         "is_atm": false
       },
       {
         "strike": 65000,
         "put_oi": 448,
         "put_change": 0,
-        "call_oi": 3201,
-        "call_change": 565,
+        "call_oi": 2961,
+        "call_change": -240,
+        "is_atm": false
+      },
+      {
+        "strike": 65500,
+        "put_oi": 1,
+        "put_change": 0,
+        "call_oi": 441,
+        "call_change": 29,
         "is_atm": false
       }
     ],
@@ -632,171 +664,171 @@
     "distribution_label": "2027年01月限",
     "distribution_all": [
       {
-        "strike": 55000,
-        "put_oi": 7206,
-        "put_change": 255,
-        "call_oi": 551,
-        "call_change": 0,
-        "is_atm": false
-      },
-      {
         "strike": 55500,
-        "put_oi": 922,
-        "put_change": 4,
+        "put_oi": 930,
+        "put_change": 8,
         "call_oi": 3,
         "call_change": 0,
         "is_atm": false
       },
       {
         "strike": 56000,
-        "put_oi": 4077,
-        "put_change": -53,
+        "put_oi": 4071,
+        "put_change": -6,
         "call_oi": 209,
         "call_change": 0,
         "is_atm": false
       },
       {
         "strike": 56500,
-        "put_oi": 706,
-        "put_change": 2,
+        "put_oi": 713,
+        "put_change": 7,
         "call_oi": 2,
         "call_change": 0,
         "is_atm": false
       },
       {
         "strike": 57000,
-        "put_oi": 5749,
-        "put_change": 114,
-        "call_oi": 1459,
-        "call_change": 2,
-        "is_atm": false
-      },
-      {
-        "strike": 57500,
-        "put_oi": 2750,
-        "put_change": 14,
-        "call_oi": 196,
-        "call_change": 0,
-        "is_atm": false
-      },
-      {
-        "strike": 58000,
-        "put_oi": 8355,
-        "put_change": 361,
-        "call_oi": 2568,
+        "put_oi": 5852,
+        "put_change": 103,
+        "call_oi": 1458,
         "call_change": -1,
         "is_atm": false
       },
       {
+        "strike": 57500,
+        "put_oi": 2838,
+        "put_change": 88,
+        "call_oi": 186,
+        "call_change": -10,
+        "is_atm": false
+      },
+      {
+        "strike": 58000,
+        "put_oi": 8756,
+        "put_change": 401,
+        "call_oi": 2558,
+        "call_change": -10,
+        "is_atm": false
+      },
+      {
         "strike": 58500,
-        "put_oi": 1613,
-        "put_change": 199,
-        "call_oi": 710,
-        "call_change": 0,
+        "put_oi": 1638,
+        "put_change": 25,
+        "call_oi": 695,
+        "call_change": -15,
         "is_atm": false
       },
       {
         "strike": 59000,
-        "put_oi": 3867,
-        "put_change": 6,
+        "put_oi": 3866,
+        "put_change": -1,
         "call_oi": 2375,
-        "call_change": -3,
+        "call_change": 0,
         "is_atm": false
       },
       {
         "strike": 59500,
-        "put_oi": 2338,
-        "put_change": 61,
+        "put_oi": 2335,
+        "put_change": -3,
         "call_oi": 1437,
         "call_change": 0,
         "is_atm": false
       },
       {
         "strike": 60000,
-        "put_oi": 7063,
-        "put_change": 407,
-        "call_oi": 5802,
-        "call_change": 0,
-        "is_atm": true
-      },
-      {
-        "strike": 60500,
-        "put_oi": 1216,
-        "put_change": 11,
-        "call_oi": 1065,
-        "call_change": 2,
+        "put_oi": 7049,
+        "put_change": -14,
+        "call_oi": 5793,
+        "call_change": -9,
         "is_atm": false
       },
       {
+        "strike": 60500,
+        "put_oi": 1215,
+        "put_change": -1,
+        "call_oi": 1075,
+        "call_change": 10,
+        "is_atm": true
+      },
+      {
         "strike": 61000,
-        "put_oi": 2377,
-        "put_change": 46,
-        "call_oi": 3411,
-        "call_change": 26,
+        "put_oi": 2380,
+        "put_change": 3,
+        "call_oi": 3566,
+        "call_change": 155,
         "is_atm": false
       },
       {
         "strike": 61500,
         "put_oi": 314,
-        "put_change": -2,
-        "call_oi": 1163,
-        "call_change": 14,
+        "put_change": 0,
+        "call_oi": 1123,
+        "call_change": -40,
         "is_atm": false
       },
       {
         "strike": 62000,
         "put_oi": 2551,
         "put_change": 0,
-        "call_oi": 3001,
-        "call_change": 32,
+        "call_oi": 3147,
+        "call_change": 146,
         "is_atm": false
       },
       {
         "strike": 62500,
         "put_oi": 621,
         "put_change": 0,
-        "call_oi": 929,
-        "call_change": -2,
+        "call_oi": 938,
+        "call_change": 9,
         "is_atm": false
       },
       {
         "strike": 63000,
-        "put_oi": 2225,
-        "put_change": 0,
-        "call_oi": 5761,
-        "call_change": 172,
+        "put_oi": 2226,
+        "put_change": 1,
+        "call_oi": 5791,
+        "call_change": 30,
         "is_atm": false
       },
       {
         "strike": 63500,
         "put_oi": 100,
         "put_change": 0,
-        "call_oi": 938,
-        "call_change": 5,
+        "call_oi": 944,
+        "call_change": 6,
         "is_atm": false
       },
       {
         "strike": 64000,
         "put_oi": 1428,
-        "put_change": 1,
-        "call_oi": 3313,
-        "call_change": -94,
+        "put_change": 0,
+        "call_oi": 3288,
+        "call_change": -25,
         "is_atm": false
       },
       {
         "strike": 64500,
         "put_oi": 24,
         "put_change": 0,
-        "call_oi": 788,
-        "call_change": 17,
+        "call_oi": 781,
+        "call_change": -7,
         "is_atm": false
       },
       {
         "strike": 65000,
         "put_oi": 1696,
         "put_change": 0,
-        "call_oi": 6279,
-        "call_change": 587,
+        "call_oi": 6039,
+        "call_change": -240,
+        "is_atm": false
+      },
+      {
+        "strike": 65500,
+        "put_oi": 1,
+        "put_change": 0,
+        "call_oi": 536,
+        "call_change": 103,
         "is_atm": false
       }
     ],
@@ -804,211 +836,211 @@
       {
         "expiry": "2701",
         "label": "2027年01月限",
-        "total_oi": 38544,
+        "total_oi": 36676,
         "distribution": [
           {
-            "strike": 55000,
-            "put_oi": 2647,
-            "put_change": 120,
-            "call_oi": 1,
-            "call_change": 0,
-            "is_atm": false
-          },
-          {
             "strike": 55500,
-            "put_oi": 395,
-            "put_change": 4,
+            "put_oi": 396,
+            "put_change": 1,
             "call_oi": 3,
             "call_change": 0,
             "is_atm": false
           },
           {
             "strike": 56000,
-            "put_oi": 1176,
-            "put_change": -53,
+            "put_oi": 1169,
+            "put_change": -7,
             "call_oi": 1,
             "call_change": 0,
             "is_atm": false
           },
           {
             "strike": 56500,
-            "put_oi": 604,
-            "put_change": 2,
+            "put_oi": 611,
+            "put_change": 7,
             "call_oi": 1,
             "call_change": 0,
             "is_atm": false
           },
           {
             "strike": 57000,
-            "put_oi": 1994,
-            "put_change": 80,
-            "call_oi": 8,
-            "call_change": 2,
-            "is_atm": false
-          },
-          {
-            "strike": 57500,
-            "put_oi": 2269,
-            "put_change": 14,
-            "call_oi": 72,
-            "call_change": 0,
-            "is_atm": false
-          },
-          {
-            "strike": 58000,
-            "put_oi": 2686,
-            "put_change": 358,
-            "call_oi": 978,
+            "put_oi": 1996,
+            "put_change": 2,
+            "call_oi": 7,
             "call_change": -1,
             "is_atm": false
           },
           {
+            "strike": 57500,
+            "put_oi": 2355,
+            "put_change": 86,
+            "call_oi": 62,
+            "call_change": -10,
+            "is_atm": false
+          },
+          {
+            "strike": 58000,
+            "put_oi": 3071,
+            "put_change": 385,
+            "call_oi": 968,
+            "call_change": -10,
+            "is_atm": false
+          },
+          {
             "strike": 58500,
-            "put_oi": 257,
-            "put_change": 99,
-            "call_oi": 44,
-            "call_change": 0,
+            "put_oi": 282,
+            "put_change": 25,
+            "call_oi": 34,
+            "call_change": -10,
             "is_atm": false
           },
           {
             "strike": 59000,
-            "put_oi": 1770,
-            "put_change": 5,
+            "put_oi": 1768,
+            "put_change": -2,
             "call_oi": 1460,
-            "call_change": -3,
+            "call_change": 0,
             "is_atm": false
           },
           {
             "strike": 59500,
-            "put_oi": 915,
-            "put_change": 61,
+            "put_oi": 912,
+            "put_change": -3,
             "call_oi": 417,
             "call_change": 0,
             "is_atm": false
           },
           {
             "strike": 60000,
-            "put_oi": 2768,
-            "put_change": 251,
-            "call_oi": 1879,
-            "call_change": 0,
-            "is_atm": true
-          },
-          {
-            "strike": 60500,
-            "put_oi": 371,
-            "put_change": 11,
-            "call_oi": 419,
-            "call_change": 2,
+            "put_oi": 2754,
+            "put_change": -14,
+            "call_oi": 1870,
+            "call_change": -9,
             "is_atm": false
           },
           {
+            "strike": 60500,
+            "put_oi": 370,
+            "put_change": -1,
+            "call_oi": 429,
+            "call_change": 10,
+            "is_atm": true
+          },
+          {
             "strike": 61000,
-            "put_oi": 852,
-            "put_change": 40,
-            "call_oi": 2026,
-            "call_change": 27,
+            "put_oi": 854,
+            "put_change": 2,
+            "call_oi": 2036,
+            "call_change": 10,
             "is_atm": false
           },
           {
             "strike": 61500,
             "put_oi": 305,
-            "put_change": -2,
-            "call_oi": 1077,
-            "call_change": 14,
+            "put_change": 0,
+            "call_oi": 1038,
+            "call_change": -39,
             "is_atm": false
           },
           {
             "strike": 62000,
             "put_oi": 473,
             "put_change": 0,
-            "call_oi": 1548,
-            "call_change": 22,
+            "call_oi": 1694,
+            "call_change": 146,
             "is_atm": false
           },
           {
             "strike": 62500,
             "put_oi": 120,
             "put_change": 0,
-            "call_oi": 304,
-            "call_change": 17,
+            "call_oi": 312,
+            "call_change": 8,
             "is_atm": false
           },
           {
             "strike": 63000,
-            "put_oi": 100,
-            "put_change": 0,
-            "call_oi": 2530,
-            "call_change": 44,
+            "put_oi": 101,
+            "put_change": 1,
+            "call_oi": 2560,
+            "call_change": 30,
             "is_atm": false
           },
           {
             "strike": 63500,
             "put_oi": 0,
             "put_change": 0,
-            "call_oi": 234,
-            "call_change": 5,
+            "call_oi": 240,
+            "call_change": 6,
             "is_atm": false
           },
           {
             "strike": 64000,
             "put_oi": 176,
             "put_change": 0,
-            "call_oi": 1646,
-            "call_change": -123,
+            "call_oi": 1618,
+            "call_change": -28,
             "is_atm": false
           },
           {
             "strike": 64500,
             "put_oi": 24,
             "put_change": 0,
-            "call_oi": 345,
-            "call_change": 17,
+            "call_oi": 338,
+            "call_change": -7,
             "is_atm": false
           },
           {
             "strike": 65000,
             "put_oi": 448,
             "put_change": 0,
-            "call_oi": 3201,
-            "call_change": 565,
+            "call_oi": 2961,
+            "call_change": -240,
+            "is_atm": false
+          },
+          {
+            "strike": 65500,
+            "put_oi": 1,
+            "put_change": 0,
+            "call_oi": 441,
+            "call_change": 29,
             "is_atm": false
           }
         ],
         "top_puts": [
           {
             "strike": 53000,
-            "oi": 6996
-          },
-          {
-            "strike": 50000,
-            "oi": 4663
+            "oi": 6998
           },
           {
             "strike": 45000,
-            "oi": 4634
+            "oi": 4651
+          },
+          {
+            "strike": 50000,
+            "oi": 4418
           },
           {
             "strike": 30000,
-            "oi": 4108
+            "oi": 4117
           },
           {
-            "strike": 35000,
-            "oi": 3023
+            "strike": 58000,
+            "oi": 3071
           }
         ],
         "top_calls": [
           {
             "strike": 70000,
-            "oi": 3278
+            "oi": 3282
           },
           {
             "strike": 65000,
-            "oi": 3201
+            "oi": 2961
           },
           {
             "strike": 69000,
-            "oi": 2792
+            "oi": 2794
           },
           {
             "strike": 68000,
@@ -1024,41 +1056,41 @@
             "strike": 70000,
             "put_oi": 1,
             "put_change": 0,
-            "call_oi": 3278,
-            "call_change": -13
+            "call_oi": 3282,
+            "call_change": 4
           },
           {
             "strike": 69000,
             "put_oi": 0,
             "put_change": 0,
-            "call_oi": 2792,
-            "call_change": -45
+            "call_oi": 2794,
+            "call_change": 2
           },
           {
             "strike": 65000,
             "put_oi": 448,
             "put_change": 0,
-            "call_oi": 3201,
-            "call_change": 565
+            "call_oi": 2961,
+            "call_change": -240
           },
           {
             "strike": 53000,
-            "put_oi": 6996,
-            "put_change": -1,
+            "put_oi": 6998,
+            "put_change": 2,
             "call_oi": 0,
             "call_change": 0
           },
           {
             "strike": 50000,
-            "put_oi": 4663,
-            "put_change": 287,
+            "put_oi": 4418,
+            "put_change": -245,
             "call_oi": 0,
             "call_change": 0
           },
           {
             "strike": 45000,
-            "put_oi": 4634,
-            "put_change": 11,
+            "put_oi": 4651,
+            "put_change": 17,
             "call_oi": 1,
             "call_change": 0
           }
@@ -1067,16 +1099,8 @@
       {
         "expiry": "2702",
         "label": "2027年02月限",
-        "total_oi": 10341,
+        "total_oi": 9965,
         "distribution": [
-          {
-            "strike": 55000,
-            "put_oi": 723,
-            "put_change": 135,
-            "call_oi": 0,
-            "call_change": 0,
-            "is_atm": false
-          },
           {
             "strike": 55500,
             "put_oi": 210,
@@ -1087,8 +1111,8 @@
           },
           {
             "strike": 56000,
-            "put_oi": 630,
-            "put_change": 0,
+            "put_oi": 631,
+            "put_change": 1,
             "call_oi": 8,
             "call_change": 0,
             "is_atm": false
@@ -1103,24 +1127,24 @@
           },
           {
             "strike": 57000,
-            "put_oi": 226,
-            "put_change": 33,
+            "put_oi": 327,
+            "put_change": 101,
             "call_oi": 1,
             "call_change": 0,
             "is_atm": false
           },
           {
             "strike": 57500,
-            "put_oi": 227,
-            "put_change": 0,
+            "put_oi": 229,
+            "put_change": 2,
             "call_oi": 24,
             "call_change": 0,
             "is_atm": false
           },
           {
             "strike": 58000,
-            "put_oi": 878,
-            "put_change": 3,
+            "put_oi": 894,
+            "put_change": 16,
             "call_oi": 240,
             "call_change": 0,
             "is_atm": false
@@ -1128,14 +1152,14 @@
           {
             "strike": 58500,
             "put_oi": 250,
-            "put_change": 100,
+            "put_change": 0,
             "call_oi": 10,
             "call_change": 0,
             "is_atm": false
           },
           {
             "strike": 59000,
-            "put_oi": 736,
+            "put_oi": 737,
             "put_change": 1,
             "call_oi": 81,
             "call_change": 0,
@@ -1152,10 +1176,10 @@
           {
             "strike": 60000,
             "put_oi": 1010,
-            "put_change": 156,
+            "put_change": 0,
             "call_oi": 1506,
             "call_change": 0,
-            "is_atm": true
+            "is_atm": false
           },
           {
             "strike": 60500,
@@ -1163,22 +1187,22 @@
             "put_change": 0,
             "call_oi": 0,
             "call_change": 0,
-            "is_atm": false
+            "is_atm": true
           },
           {
             "strike": 61000,
-            "put_oi": 321,
-            "put_change": 6,
-            "call_oi": 222,
-            "call_change": -1,
+            "put_oi": 322,
+            "put_change": 1,
+            "call_oi": 367,
+            "call_change": 145,
             "is_atm": false
           },
           {
             "strike": 61500,
             "put_oi": 1,
             "put_change": 0,
-            "call_oi": 1,
-            "call_change": 0,
+            "call_oi": 0,
+            "call_change": -1,
             "is_atm": false
           },
           {
@@ -1186,14 +1210,14 @@
             "put_oi": 108,
             "put_change": 0,
             "call_oi": 480,
-            "call_change": 5,
+            "call_change": 0,
             "is_atm": false
           },
           {
             "strike": 62500,
             "put_oi": 0,
             "put_change": 0,
-            "call_oi": 5,
+            "call_oi": 6,
             "call_change": 1,
             "is_atm": false
           },
@@ -1202,7 +1226,7 @@
             "put_oi": 153,
             "put_change": 0,
             "call_oi": 329,
-            "call_change": 127,
+            "call_change": 0,
             "is_atm": false
           },
           {
@@ -1216,9 +1240,9 @@
           {
             "strike": 64000,
             "put_oi": 2,
-            "put_change": 1,
-            "call_oi": 459,
-            "call_change": 29,
+            "put_change": 0,
+            "call_oi": 462,
+            "call_change": 3,
             "is_atm": false
           },
           {
@@ -1234,30 +1258,38 @@
             "put_oi": 253,
             "put_change": 0,
             "call_oi": 805,
-            "call_change": 22,
+            "call_change": 0,
+            "is_atm": false
+          },
+          {
+            "strike": 65500,
+            "put_oi": 0,
+            "put_change": 0,
+            "call_oi": 77,
+            "call_change": 74,
             "is_atm": false
           }
         ],
         "top_puts": [
           {
             "strike": 30000,
-            "oi": 2951
+            "oi": 2961
           },
           {
             "strike": 45000,
-            "oi": 1445
+            "oi": 1448
           },
           {
             "strike": 47000,
-            "oi": 1235
+            "oi": 1300
           },
           {
             "strike": 43000,
-            "oi": 1127
+            "oi": 1132
           },
           {
             "strike": 50000,
-            "oi": 1040
+            "oi": 1041
           }
         ],
         "top_calls": [
@@ -1267,7 +1299,7 @@
           },
           {
             "strike": 75000,
-            "oi": 843
+            "oi": 844
           },
           {
             "strike": 65000,
@@ -1287,41 +1319,41 @@
             "strike": 75000,
             "put_oi": 0,
             "put_change": 0,
-            "call_oi": 843,
-            "call_change": -19
+            "call_oi": 844,
+            "call_change": 1
           },
           {
             "strike": 65000,
             "put_oi": 253,
             "put_change": 0,
             "call_oi": 805,
-            "call_change": 22
+            "call_change": 0
           },
           {
             "strike": 60000,
             "put_oi": 1010,
-            "put_change": 156,
+            "put_change": 0,
             "call_oi": 1506,
             "call_change": 0
           },
           {
             "strike": 47000,
-            "put_oi": 1235,
-            "put_change": 3,
+            "put_oi": 1300,
+            "put_change": 65,
             "call_oi": 0,
             "call_change": 0
           },
           {
             "strike": 45000,
-            "put_oi": 1445,
-            "put_change": 1,
+            "put_oi": 1448,
+            "put_change": 3,
             "call_oi": 0,
             "call_change": 0
           },
           {
             "strike": 30000,
-            "put_oi": 2951,
-            "put_change": 999,
+            "put_oi": 2961,
+            "put_change": 10,
             "call_oi": 0,
             "call_change": 0
           }
@@ -1330,20 +1362,12 @@
       {
         "expiry": "2703",
         "label": "2027年03月限",
-        "total_oi": 50273,
+        "total_oi": 45907,
         "distribution": [
           {
-            "strike": 55000,
-            "put_oi": 3836,
-            "put_change": 0,
-            "call_oi": 550,
-            "call_change": 0,
-            "is_atm": false
-          },
-          {
             "strike": 55500,
-            "put_oi": 317,
-            "put_change": 0,
+            "put_oi": 324,
+            "put_change": 7,
             "call_oi": 0,
             "call_change": 0,
             "is_atm": false
@@ -1367,7 +1391,7 @@
           {
             "strike": 57000,
             "put_oi": 3529,
-            "put_change": 1,
+            "put_change": 0,
             "call_oi": 1450,
             "call_change": 0,
             "is_atm": false
@@ -1392,8 +1416,8 @@
             "strike": 58500,
             "put_oi": 1106,
             "put_change": 0,
-            "call_oi": 656,
-            "call_change": 0,
+            "call_oi": 651,
+            "call_change": -5,
             "is_atm": false
           },
           {
@@ -1418,7 +1442,7 @@
             "put_change": 0,
             "call_oi": 2417,
             "call_change": 0,
-            "is_atm": true
+            "is_atm": false
           },
           {
             "strike": 60500,
@@ -1426,7 +1450,7 @@
             "put_change": 0,
             "call_oi": 646,
             "call_change": 0,
-            "is_atm": false
+            "is_atm": true
           },
           {
             "strike": 61000,
@@ -1449,7 +1473,7 @@
             "put_oi": 1970,
             "put_change": 0,
             "call_oi": 973,
-            "call_change": 5,
+            "call_change": 0,
             "is_atm": false
           },
           {
@@ -1457,7 +1481,7 @@
             "put_oi": 501,
             "put_change": 0,
             "call_oi": 620,
-            "call_change": -20,
+            "call_change": 0,
             "is_atm": false
           },
           {
@@ -1465,7 +1489,7 @@
             "put_oi": 1972,
             "put_change": 0,
             "call_oi": 2902,
-            "call_change": 1,
+            "call_change": 0,
             "is_atm": false
           },
           {
@@ -1499,12 +1523,20 @@
             "call_oi": 2273,
             "call_change": 0,
             "is_atm": false
+          },
+          {
+            "strike": 65500,
+            "put_oi": 0,
+            "put_change": 0,
+            "call_oi": 18,
+            "call_change": 0,
+            "is_atm": false
           }
         ],
         "top_puts": [
           {
             "strike": 50000,
-            "oi": 7286
+            "oi": 7922
           },
           {
             "strike": 58000,
@@ -1512,7 +1544,7 @@
           },
           {
             "strike": 40000,
-            "oi": 4081
+            "oi": 4082
           },
           {
             "strike": 55000,
@@ -1530,7 +1562,7 @@
           },
           {
             "strike": 75000,
-            "oi": 2530
+            "oi": 2532
           },
           {
             "strike": 60000,
@@ -1550,7 +1582,7 @@
             "strike": 75000,
             "put_oi": 0,
             "put_change": 0,
-            "call_oi": 2530,
+            "call_oi": 2532,
             "call_change": 2
           },
           {
@@ -1558,7 +1590,7 @@
             "put_oi": 1972,
             "put_change": 0,
             "call_oi": 2902,
-            "call_change": 1
+            "call_change": 0
           },
           {
             "strike": 60000,
@@ -1576,14 +1608,14 @@
           },
           {
             "strike": 50000,
-            "put_oi": 7286,
-            "put_change": 51,
-            "call_oi": 1000,
-            "call_change": 0
+            "put_oi": 7922,
+            "put_change": 636,
+            "call_oi": 1200,
+            "call_change": 200
           },
           {
             "strike": 40000,
-            "put_oi": 4081,
+            "put_oi": 4082,
             "put_change": 1,
             "call_oi": 0,
             "call_change": 0
@@ -1594,37 +1626,37 @@
     "top_puts": [
       {
         "strike": 53000,
-        "oi": 6996
-      },
-      {
-        "strike": 50000,
-        "oi": 4663
+        "oi": 6998
       },
       {
         "strike": 45000,
-        "oi": 4634
+        "oi": 4651
+      },
+      {
+        "strike": 50000,
+        "oi": 4418
       },
       {
         "strike": 30000,
-        "oi": 4108
+        "oi": 4117
       },
       {
-        "strike": 35000,
-        "oi": 3023
+        "strike": 58000,
+        "oi": 3071
       }
     ],
     "top_calls": [
       {
         "strike": 70000,
-        "oi": 3278
+        "oi": 3282
       },
       {
         "strike": 65000,
-        "oi": 3201
+        "oi": 2961
       },
       {
         "strike": 69000,
-        "oi": 2792
+        "oi": 2794
       },
       {
         "strike": 68000,
@@ -1640,41 +1672,41 @@
         "strike": 70000,
         "put_oi": 1,
         "put_change": 0,
-        "call_oi": 3278,
-        "call_change": -13
+        "call_oi": 3282,
+        "call_change": 4
       },
       {
         "strike": 69000,
         "put_oi": 0,
         "put_change": 0,
-        "call_oi": 2792,
-        "call_change": -45
+        "call_oi": 2794,
+        "call_change": 2
       },
       {
         "strike": 65000,
         "put_oi": 448,
         "put_change": 0,
-        "call_oi": 3201,
-        "call_change": 565
+        "call_oi": 2961,
+        "call_change": -240
       },
       {
         "strike": 53000,
-        "put_oi": 6996,
-        "put_change": -1,
+        "put_oi": 6998,
+        "put_change": 2,
         "call_oi": 0,
         "call_change": 0
       },
       {
         "strike": 50000,
-        "put_oi": 4663,
-        "put_change": 287,
+        "put_oi": 4418,
+        "put_change": -245,
         "call_oi": 0,
         "call_change": 0
       },
       {
         "strike": 45000,
-        "put_oi": 4634,
-        "put_change": 11,
+        "put_oi": 4651,
+        "put_change": 17,
         "call_oi": 1,
         "call_change": 0
       }
@@ -1682,29 +1714,29 @@
     "top_puts_all": [
       {
         "strike": 50000,
-        "oi": 12989
+        "oi": 13381
       },
       {
         "strike": 53000,
-        "oi": 8773
+        "oi": 8774
       },
       {
         "strike": 58000,
-        "oi": 8355
+        "oi": 8756
       },
       {
         "strike": 45000,
-        "oi": 8334
+        "oi": 8354
       },
       {
         "strike": 30000,
-        "oi": 8275
+        "oi": 8334
       }
     ],
     "top_calls_all": [
       {
         "strike": 65000,
-        "oi": 6279
+        "oi": 6039
       },
       {
         "strike": 70000,
@@ -1712,65 +1744,23 @@
       },
       {
         "strike": 60000,
-        "oi": 5802
+        "oi": 5793
       },
       {
         "strike": 63000,
-        "oi": 5761
+        "oi": 5791
       },
       {
         "strike": 66000,
-        "oi": 5093
+        "oi": 5083
       }
     ]
   },
   "s07": [
     {
-      "product": "NIKKEI 225 OOP P2701-59250",
-      "participant": "ＡＢＮクリアリン証券",
-      "volume": 264.0,
-      "category": "hf",
-      "is_pair": false
-    },
-    {
-      "product": "NIKKEI 225 OOP P2701-59500",
-      "participant": "サスケハナ・ホンコン",
-      "volume": 200.0,
-      "category": "hf",
-      "is_pair": false
-    },
-    {
-      "product": "NIKKEI 225 OOP P2701-59500",
-      "participant": "ＵＢＳ証券",
-      "volume": 100.0,
-      "category": "eu",
-      "is_pair": true
-    },
-    {
-      "product": "NIKKEI 225 OOP P2701-59500",
-      "participant": "ＡＢＮクリアリン証券",
-      "volume": 100.0,
-      "category": "hf",
-      "is_pair": true
-    },
-    {
-      "product": "NIKKEI 225 OOP P2701-60000",
-      "participant": "サスケハナ・ホンコン",
-      "volume": 400.0,
-      "category": "hf",
-      "is_pair": false
-    },
-    {
-      "product": "NIKKEI 225 OOP P2701-60000",
-      "participant": "野村証券",
-      "volume": 300.0,
-      "category": "domestic",
-      "is_pair": false
-    },
-    {
       "product": "NIKKEI 225 OOP P2701-60000",
       "participant": "ＡＢＮクリアリン証券",
-      "volume": 100.0,
+      "volume": 275.0,
       "category": "hf",
       "is_pair": false
     }
@@ -2934,10 +2924,10 @@
       }
     ],
     "source": "live",
-    "data_date": "20261223",
+    "data_date": "20261224",
     "strike_matrix": {
-      "atm": 60000,
-      "atm_round": 60000,
+      "atm": 60500,
+      "atm_round": 60500,
       "strikes": [
         60250,
         60500,
@@ -3719,263 +3709,267 @@
       "oku_yen": -1491.5
     },
     "source": "live",
-    "data_date": "20261223"
+    "data_date": "20261224"
   },
   "s11": {
     "mini_oi": {
       "261224": {
         "puts": {
           "53375": {
-            "oi": 2257,
-            "change": 237
+            "oi": 2258,
+            "change": 1
           },
           "53500": {
             "oi": 1415,
-            "change": 10
+            "change": 0
           },
           "53625": {
             "oi": 1,
-            "change": -1
+            "change": 0
           },
           "53750": {
             "oi": 1,
-            "change": 1
+            "change": 0
           },
           "53875": {
             "oi": 1,
-            "change": 1
+            "change": 0
           },
           "54000": {
-            "oi": 620,
-            "change": 109
+            "oi": 616,
+            "change": -4
           },
           "54125": {
-            "oi": 1,
-            "change": 0
+            "oi": 2,
+            "change": 1
           },
           "54250": {
-            "oi": 4,
-            "change": 0
+            "oi": 5,
+            "change": 1
           },
           "54375": {
-            "oi": 1,
-            "change": 0
+            "oi": 4,
+            "change": 3
           },
           "54500": {
-            "oi": 105,
-            "change": 27
+            "oi": 213,
+            "change": 108
           },
           "54625": {
-            "oi": 9,
-            "change": 9
+            "oi": 10,
+            "change": 1
           },
           "54750": {
-            "oi": 6,
-            "change": 4
+            "oi": 7,
+            "change": 1
           },
           "54875": {
-            "oi": 6,
-            "change": 6
-          },
-          "55000": {
-            "oi": 811,
-            "change": -70
-          },
-          "55250": {
-            "oi": 11,
-            "change": 0
-          },
-          "55375": {
-            "oi": 10,
-            "change": 6
-          },
-          "55500": {
-            "oi": 123,
-            "change": 27
-          },
-          "55750": {
-            "oi": 26,
-            "change": 4
-          },
-          "55875": {
-            "oi": 3,
-            "change": 3
-          },
-          "56000": {
-            "oi": 861,
-            "change": 96
-          },
-          "56125": {
-            "oi": 13,
-            "change": 5
-          },
-          "56250": {
-            "oi": 18,
+            "oi": 8,
             "change": 2
           },
-          "56375": {
+          "55000": {
+            "oi": 1302,
+            "change": 491
+          },
+          "55125": {
+            "oi": 4,
+            "change": 4
+          },
+          "55250": {
+            "oi": 12,
+            "change": 1
+          },
+          "55375": {
             "oi": 11,
-            "change": 3
+            "change": 1
+          },
+          "55500": {
+            "oi": 121,
+            "change": -2
+          },
+          "55625": {
+            "oi": 1,
+            "change": 1
+          },
+          "55750": {
+            "oi": 27,
+            "change": 1
+          },
+          "55875": {
+            "oi": 5,
+            "change": 2
+          },
+          "56000": {
+            "oi": 942,
+            "change": 81
+          },
+          "56125": {
+            "oi": 23,
+            "change": 10
+          },
+          "56250": {
+            "oi": 16,
+            "change": -2
+          },
+          "56375": {
+            "oi": 12,
+            "change": 1
           },
           "56500": {
-            "oi": 334,
-            "change": 212
+            "oi": 458,
+            "change": 124
           },
           "56625": {
-            "oi": 7,
-            "change": 7
+            "oi": 10,
+            "change": 3
           },
           "56750": {
-            "oi": 24,
-            "change": 3
+            "oi": 88,
+            "change": 64
           },
           "56875": {
             "oi": 1,
-            "change": 1
+            "change": 0
           },
           "57000": {
-            "oi": 930,
-            "change": 26
+            "oi": 1214,
+            "change": 284
           },
           "57125": {
-            "oi": 2,
-            "change": 0
+            "oi": 3,
+            "change": 1
           },
           "57250": {
-            "oi": 18,
-            "change": 4
+            "oi": 20,
+            "change": 2
           },
           "57375": {
-            "oi": 1,
-            "change": 0
+            "oi": 2,
+            "change": 1
           },
           "57500": {
-            "oi": 209,
-            "change": 65
+            "oi": 242,
+            "change": 33
           },
           "57750": {
-            "oi": 35,
-            "change": 0
+            "oi": 26,
+            "change": -9
           },
           "57875": {
             "oi": 3,
             "change": 0
           },
           "58000": {
-            "oi": 1575,
-            "change": 319
+            "oi": 1318,
+            "change": -257
           },
           "58125": {
             "oi": 2,
-            "change": 1
+            "change": 0
           },
           "58250": {
-            "oi": 22,
-            "change": 4
+            "oi": 16,
+            "change": -6
           },
           "58375": {
-            "oi": 22,
-            "change": 22
+            "oi": 2,
+            "change": -20
           },
           "58500": {
-            "oi": 276,
-            "change": 24
+            "oi": 222,
+            "change": -54
           },
-          "58625": {
+          "58750": {
+            "oi": 36,
+            "change": -12
+          },
+          "58875": {
+            "oi": 0,
+            "change": -10
+          },
+          "59000": {
+            "oi": 805,
+            "change": 114
+          },
+          "59250": {
+            "oi": 18,
+            "change": 2
+          },
+          "59375": {
             "oi": 0,
             "change": -1
           },
-          "58750": {
-            "oi": 48,
-            "change": -136
-          },
-          "58875": {
-            "oi": 10,
-            "change": 10
-          },
-          "59000": {
-            "oi": 691,
-            "change": 9
-          },
-          "59250": {
-            "oi": 16,
-            "change": 5
-          },
-          "59375": {
-            "oi": 1,
-            "change": 0
-          },
           "59500": {
-            "oi": 192,
-            "change": 50
+            "oi": 408,
+            "change": 216
           },
           "59625": {
             "oi": 1,
-            "change": 1
-          },
-          "59750": {
-            "oi": 4,
-            "change": -13
-          },
-          "59875": {
-            "oi": 2,
             "change": 0
           },
+          "59750": {
+            "oi": 31,
+            "change": 27
+          },
+          "59875": {
+            "oi": 11,
+            "change": 9
+          },
           "60000": {
-            "oi": 464,
-            "change": 33
+            "oi": 653,
+            "change": 189
           },
           "60250": {
-            "oi": 68,
-            "change": 5
+            "oi": 77,
+            "change": 9
           },
           "60375": {
             "oi": 1,
             "change": 0
           },
           "60500": {
-            "oi": 238,
-            "change": -13
+            "oi": 357,
+            "change": 119
           },
           "60625": {
             "oi": 1,
             "change": 0
           },
           "60750": {
-            "oi": 12,
-            "change": 0
+            "oi": 22,
+            "change": 10
           },
           "60875": {
             "oi": 1,
-            "change": 1
-          },
-          "61000": {
-            "oi": 309,
-            "change": -6
-          },
-          "61250": {
-            "oi": 11,
             "change": 0
           },
+          "61000": {
+            "oi": 331,
+            "change": 22
+          },
+          "61250": {
+            "oi": 10,
+            "change": -1
+          },
           "61500": {
-            "oi": 29,
-            "change": -5
+            "oi": 34,
+            "change": 5
           },
           "61750": {
-            "oi": 6,
-            "change": -1
+            "oi": 2,
+            "change": -4
           },
           "62000": {
-            "oi": 16,
-            "change": -1
+            "oi": 5,
+            "change": -11
           },
           "62250": {
             "oi": 1,
             "change": 0
           },
           "63000": {
-            "oi": 2,
-            "change": 0
+            "oi": 1,
+            "change": -1
           },
           "64500": {
             "oi": 1,
@@ -3984,180 +3978,192 @@
         },
         "calls": {
           "57000": {
-            "oi": 5,
-            "change": 0
+            "oi": 1,
+            "change": -4
           },
           "57750": {
-            "oi": 4,
-            "change": 0
+            "oi": 0,
+            "change": -4
           },
           "58000": {
             "oi": 2,
             "change": 0
           },
           "58250": {
-            "oi": 8,
-            "change": -2
+            "oi": 5,
+            "change": -3
           },
           "58500": {
             "oi": 1,
             "change": 0
           },
           "59000": {
-            "oi": 31,
-            "change": -4
+            "oi": 19,
+            "change": -12
           },
           "59500": {
-            "oi": 33,
-            "change": 0
-          },
-          "59750": {
-            "oi": 0,
+            "oi": 31,
             "change": -2
           },
           "60000": {
-            "oi": 59,
-            "change": 6
+            "oi": 56,
+            "change": -3
           },
           "60250": {
-            "oi": 9,
-            "change": 4
+            "oi": 17,
+            "change": 8
           },
           "60500": {
-            "oi": 345,
-            "change": 286
+            "oi": 330,
+            "change": -15
           },
           "60625": {
             "oi": 4,
-            "change": 3
+            "change": 0
           },
           "60750": {
-            "oi": 10,
-            "change": 2
+            "oi": 19,
+            "change": 9
+          },
+          "60875": {
+            "oi": 12,
+            "change": 12
           },
           "61000": {
-            "oi": 441,
-            "change": 200
+            "oi": 589,
+            "change": 148
+          },
+          "61125": {
+            "oi": 10,
+            "change": 10
           },
           "61250": {
-            "oi": 157,
-            "change": 139
+            "oi": 166,
+            "change": 9
           },
           "61500": {
-            "oi": 604,
-            "change": 371
+            "oi": 816,
+            "change": 212
           },
           "61625": {
-            "oi": 1,
-            "change": 0
+            "oi": 43,
+            "change": 42
           },
           "61750": {
-            "oi": 8,
-            "change": 2
+            "oi": 26,
+            "change": 18
           },
           "61875": {
-            "oi": 1,
-            "change": 0
+            "oi": 3,
+            "change": 2
           },
           "62000": {
-            "oi": 1060,
-            "change": 489
+            "oi": 1392,
+            "change": 332
           },
           "62125": {
             "oi": 0,
-            "change": -3
-          },
-          "62250": {
-            "oi": 37,
-            "change": 6
-          },
-          "62375": {
-            "oi": 1,
             "change": 0
           },
+          "62250": {
+            "oi": 29,
+            "change": -8
+          },
+          "62375": {
+            "oi": 2,
+            "change": 1
+          },
           "62500": {
-            "oi": 349,
-            "change": -96
+            "oi": 312,
+            "change": -37
+          },
+          "62625": {
+            "oi": 46,
+            "change": 46
           },
           "62750": {
-            "oi": 28,
-            "change": -95
+            "oi": 99,
+            "change": 71
+          },
+          "62875": {
+            "oi": 3,
+            "change": 3
           },
           "63000": {
-            "oi": 677,
-            "change": 125
+            "oi": 690,
+            "change": 13
           },
           "63125": {
-            "oi": 2,
-            "change": 2
+            "oi": 3,
+            "change": 1
           },
           "63250": {
-            "oi": 20,
+            "oi": 23,
             "change": 3
           },
           "63375": {
-            "oi": 2,
-            "change": 2
+            "oi": 3,
+            "change": 1
           },
           "63500": {
-            "oi": 214,
-            "change": -98
+            "oi": 301,
+            "change": 87
           },
           "63625": {
-            "oi": 8,
-            "change": 8
+            "oi": 68,
+            "change": 60
           },
           "63750": {
-            "oi": 14,
-            "change": 0
+            "oi": 47,
+            "change": 33
           },
           "63875": {
-            "oi": 6,
-            "change": -1
+            "oi": 3,
+            "change": -3
           },
           "64000": {
-            "oi": 576,
-            "change": 162
+            "oi": 575,
+            "change": -1
           },
           "64125": {
             "oi": 3,
-            "change": 3
+            "change": 0
           },
           "64250": {
             "oi": 8,
-            "change": -3
+            "change": 0
           },
           "64375": {
             "oi": 3,
-            "change": 3
+            "change": 0
           },
           "64500": {
             "oi": 414,
-            "change": 127
+            "change": 0
           },
           "64625": {
             "oi": 257,
-            "change": 144
+            "change": 0
           }
         }
       },
       "261229": {
         "puts": {
           "54500": {
-            "oi": 238,
-            "change": 95
+            "oi": 490,
+            "change": 252
           },
           "55000": {
-            "oi": 47,
-            "change": 28
+            "oi": 37,
+            "change": -10
           },
           "55500": {
-            "oi": 13,
-            "change": 4
+            "oi": 39,
+            "change": 26
           },
           "56000": {
-            "oi": 12,
-            "change": 5
+            "oi": 126,
+            "change": 114
           },
           "56125": {
             "oi": 2,
@@ -4168,94 +4174,98 @@
             "change": 0
           },
           "56500": {
-            "oi": 14,
-            "change": 10
+            "oi": 15,
+            "change": 1
+          },
+          "56625": {
+            "oi": 1,
+            "change": 1
           },
           "56750": {
             "oi": 33,
-            "change": 3
+            "change": 0
           },
           "57000": {
-            "oi": 15,
-            "change": 13
+            "oi": 663,
+            "change": 648
           },
           "57125": {
             "oi": 2,
             "change": 0
           },
           "57250": {
-            "oi": 2,
-            "change": 0
+            "oi": 5,
+            "change": 3
           },
           "57500": {
-            "oi": 16,
-            "change": 11
+            "oi": 103,
+            "change": 87
           },
           "57625": {
             "oi": 1,
             "change": 0
           },
           "57750": {
-            "oi": 45,
-            "change": 45
+            "oi": 60,
+            "change": 15
           },
           "58000": {
-            "oi": 79,
-            "change": 62
+            "oi": 415,
+            "change": 336
           },
           "58500": {
-            "oi": 268,
-            "change": 266
+            "oi": 278,
+            "change": 10
           },
           "58750": {
-            "oi": 8,
-            "change": -2
+            "oi": 1,
+            "change": -7
           },
           "58875": {
             "oi": 2,
             "change": 0
           },
           "59000": {
-            "oi": 125,
+            "oi": 136,
             "change": 11
           },
           "59250": {
             "oi": 2,
-            "change": 2
+            "change": 0
           },
           "59500": {
-            "oi": 26,
-            "change": 7
+            "oi": 31,
+            "change": 5
           },
           "59750": {
             "oi": 9,
             "change": 0
           },
           "60000": {
-            "oi": 46,
-            "change": 8
+            "oi": 58,
+            "change": 12
           },
           "60250": {
-            "oi": 1,
-            "change": 1
+            "oi": 13,
+            "change": 12
           },
           "60500": {
-            "oi": 1,
-            "change": -4
+            "oi": 9,
+            "change": 8
           },
           "61000": {
             "oi": 29,
-            "change": 13
+            "change": 0
           }
         },
         "calls": {
           "58750": {
-            "oi": 8,
-            "change": -2
+            "oi": 0,
+            "change": -8
           },
           "59000": {
-            "oi": 3,
-            "change": 0
+            "oi": 0,
+            "change": -3
           },
           "59750": {
             "oi": 9,
@@ -4266,120 +4276,136 @@
             "change": 0
           },
           "60500": {
-            "oi": 5,
-            "change": 0
+            "oi": 15,
+            "change": 10
           },
           "61000": {
-            "oi": 8,
+            "oi": 37,
+            "change": 29
+          },
+          "61250": {
+            "oi": 1,
+            "change": 1
+          },
+          "61375": {
+            "oi": 1,
             "change": 1
           },
           "61500": {
-            "oi": 29,
-            "change": 14
+            "oi": 25,
+            "change": -4
           },
           "61875": {
             "oi": 2,
             "change": 0
           },
           "62000": {
-            "oi": 264,
-            "change": 234
+            "oi": 393,
+            "change": 129
           },
           "62250": {
-            "oi": 2,
-            "change": -13
+            "oi": 3,
+            "change": 1
           },
           "62500": {
-            "oi": 79,
-            "change": 74
+            "oi": 104,
+            "change": 25
           },
           "62625": {
             "oi": 4,
             "change": 0
           },
           "62750": {
-            "oi": 60,
-            "change": 39
+            "oi": 86,
+            "change": 26
           },
           "63000": {
-            "oi": 53,
-            "change": 44
+            "oi": 155,
+            "change": 102
           },
           "63500": {
-            "oi": 6,
-            "change": 0
+            "oi": 5,
+            "change": -1
           },
           "64000": {
-            "oi": 41,
-            "change": 18
+            "oi": 64,
+            "change": 23
           },
           "64500": {
-            "oi": 21,
-            "change": 1
+            "oi": 26,
+            "change": 5
           },
           "64625": {
             "oi": 13,
-            "change": 12
+            "change": 0
           }
         }
       },
       "270107": {
         "puts": {
           "53375": {
-            "oi": 124,
-            "change": 6
+            "oi": 134,
+            "change": 10
           },
           "53500": {
-            "oi": 548,
-            "change": 35
+            "oi": 589,
+            "change": 41
           },
           "53625": {
             "oi": 3,
             "change": 0
           },
           "53750": {
-            "oi": 41,
-            "change": 0
+            "oi": 42,
+            "change": 1
+          },
+          "53875": {
+            "oi": 6,
+            "change": 6
           },
           "54000": {
-            "oi": 480,
-            "change": 13
+            "oi": 478,
+            "change": -2
           },
           "54250": {
-            "oi": 90,
-            "change": 0
+            "oi": 92,
+            "change": 2
           },
           "54375": {
             "oi": 7,
             "change": 0
           },
           "54500": {
-            "oi": 176,
-            "change": 10
+            "oi": 183,
+            "change": 7
           },
           "54625": {
-            "oi": 3,
-            "change": 0
+            "oi": 0,
+            "change": -3
           },
           "54750": {
             "oi": 19,
-            "change": -2
+            "change": 0
           },
           "55000": {
-            "oi": 631,
-            "change": -30
+            "oi": 600,
+            "change": -31
           },
           "55250": {
             "oi": 31,
             "change": 0
           },
+          "55375": {
+            "oi": 2,
+            "change": 2
+          },
           "55500": {
-            "oi": 207,
-            "change": 14
+            "oi": 219,
+            "change": 12
           },
           "55625": {
-            "oi": 9,
-            "change": 0
+            "oi": 8,
+            "change": -1
           },
           "55750": {
             "oi": 9,
@@ -4390,8 +4416,8 @@
             "change": 0
           },
           "56000": {
-            "oi": 431,
-            "change": 16
+            "oi": 437,
+            "change": 6
           },
           "56125": {
             "oi": 3,
@@ -4406,132 +4432,136 @@
             "change": 0
           },
           "56500": {
-            "oi": 569,
-            "change": 1
+            "oi": 567,
+            "change": -2
           },
           "56750": {
-            "oi": 24,
-            "change": 0
+            "oi": 23,
+            "change": -1
           },
           "57000": {
-            "oi": 403,
-            "change": -12
+            "oi": 438,
+            "change": 35
           },
           "57125": {
             "oi": 2,
             "change": 0
           },
           "57250": {
-            "oi": 28,
-            "change": 0
+            "oi": 29,
+            "change": 1
           },
           "57375": {
             "oi": 4,
             "change": 0
           },
           "57500": {
-            "oi": 167,
-            "change": 1
+            "oi": 176,
+            "change": 9
           },
           "57750": {
             "oi": 51,
-            "change": 12
+            "change": 0
           },
           "57875": {
             "oi": 3,
             "change": 0
           },
           "58000": {
-            "oi": 598,
-            "change": 20
+            "oi": 615,
+            "change": 17
           },
           "58125": {
             "oi": 4,
             "change": 0
           },
           "58250": {
-            "oi": 52,
-            "change": 0
+            "oi": 53,
+            "change": 1
           },
           "58375": {
             "oi": 2,
             "change": 0
           },
           "58500": {
-            "oi": 86,
-            "change": 2
+            "oi": 95,
+            "change": 9
           },
           "58625": {
-            "oi": 1,
-            "change": 1
+            "oi": 0,
+            "change": -1
           },
           "58750": {
-            "oi": 35,
-            "change": 0
+            "oi": 36,
+            "change": 1
           },
           "58875": {
             "oi": 2,
             "change": 0
           },
           "59000": {
-            "oi": 250,
-            "change": -8
+            "oi": 259,
+            "change": 9
           },
           "59250": {
             "oi": 28,
-            "change": 2
+            "change": 0
+          },
+          "59375": {
+            "oi": 0,
+            "change": 0
           },
           "59500": {
-            "oi": 79,
-            "change": -5
+            "oi": 75,
+            "change": -4
           },
           "59750": {
-            "oi": 209,
-            "change": 2
+            "oi": 210,
+            "change": 1
           },
           "59875": {
             "oi": 5,
             "change": 0
           },
           "60000": {
-            "oi": 689,
-            "change": 8
+            "oi": 702,
+            "change": 13
           },
           "60250": {
             "oi": 196,
-            "change": 6
+            "change": 0
           },
           "60375": {
             "oi": 1,
-            "change": 1
+            "change": 0
           },
           "60500": {
-            "oi": 80,
-            "change": -1
+            "oi": 36,
+            "change": -44
           },
           "60750": {
             "oi": 16,
-            "change": 1
+            "change": 0
           },
           "60875": {
             "oi": 1,
             "change": 0
           },
           "61000": {
-            "oi": 157,
-            "change": 8
+            "oi": 162,
+            "change": 5
           },
           "61250": {
-            "oi": 53,
-            "change": 0
+            "oi": 54,
+            "change": 1
           },
           "61375": {
             "oi": 1,
             "change": 0
           },
           "61500": {
-            "oi": 48,
-            "change": -6
+            "oi": 46,
+            "change": -2
           },
           "61750": {
             "oi": 160,
@@ -4539,7 +4569,7 @@
           },
           "62000": {
             "oi": 80,
-            "change": 1
+            "change": 0
           },
           "62125": {
             "oi": 1,
@@ -4554,12 +4584,12 @@
             "change": 0
           },
           "62500": {
-            "oi": 40,
-            "change": 0
+            "oi": 39,
+            "change": -1
           },
           "62750": {
             "oi": 47,
-            "change": 3
+            "change": 0
           },
           "62875": {
             "oi": 1,
@@ -4571,7 +4601,7 @@
           },
           "63250": {
             "oi": 9,
-            "change": 3
+            "change": 0
           },
           "63500": {
             "oi": 177,
@@ -4602,8 +4632,8 @@
             "change": 0
           },
           "65000": {
-            "oi": 24,
-            "change": -5
+            "oi": 18,
+            "change": -6
           },
           "65250": {
             "oi": 6,
@@ -4700,8 +4730,8 @@
             "change": 0
           },
           "56000": {
-            "oi": 197,
-            "change": 0
+            "oi": 191,
+            "change": -6
           },
           "56250": {
             "oi": 456,
@@ -4717,7 +4747,7 @@
           },
           "57000": {
             "oi": 22,
-            "change": -5
+            "change": 0
           },
           "57250": {
             "oi": 13,
@@ -4729,7 +4759,7 @@
           },
           "57750": {
             "oi": 31,
-            "change": 6
+            "change": 0
           },
           "58000": {
             "oi": 196,
@@ -4745,7 +4775,7 @@
           },
           "58500": {
             "oi": 36,
-            "change": -2
+            "change": 0
           },
           "58750": {
             "oi": 22,
@@ -4756,16 +4786,16 @@
             "change": 0
           },
           "59000": {
-            "oi": 83,
-            "change": 1
+            "oi": 80,
+            "change": -3
           },
           "59250": {
             "oi": 37,
             "change": 0
           },
           "59500": {
-            "oi": 41,
-            "change": 0
+            "oi": 40,
+            "change": -1
           },
           "59750": {
             "oi": 122,
@@ -4776,120 +4806,120 @@
             "change": 0
           },
           "60000": {
-            "oi": 440,
-            "change": 3
+            "oi": 444,
+            "change": 4
           },
           "60125": {
-            "oi": 1,
-            "change": 0
+            "oi": 0,
+            "change": -1
           },
           "60250": {
             "oi": 126,
-            "change": 4
+            "change": 0
           },
           "60375": {
             "oi": 1,
-            "change": 1
+            "change": 0
           },
           "60500": {
-            "oi": 60,
-            "change": 3
+            "oi": 71,
+            "change": 11
           },
           "60625": {
             "oi": 1,
             "change": 0
           },
           "60750": {
-            "oi": 7,
-            "change": 1
+            "oi": 9,
+            "change": 2
           },
           "61000": {
-            "oi": 293,
-            "change": 24
+            "oi": 289,
+            "change": -4
           },
           "61125": {
             "oi": 1,
             "change": 0
           },
           "61250": {
-            "oi": 44,
-            "change": 0
+            "oi": 45,
+            "change": 1
           },
           "61500": {
-            "oi": 135,
-            "change": 8
+            "oi": 142,
+            "change": 7
           },
           "61750": {
-            "oi": 95,
-            "change": -2
+            "oi": 86,
+            "change": -9
           },
           "62000": {
-            "oi": 395,
-            "change": -10
+            "oi": 656,
+            "change": 261
           },
           "62125": {
             "oi": 1,
             "change": 0
           },
           "62250": {
-            "oi": 29,
-            "change": 0
+            "oi": 30,
+            "change": 1
           },
           "62375": {
             "oi": 2,
             "change": 0
           },
           "62500": {
-            "oi": 471,
-            "change": 191
+            "oi": 485,
+            "change": 14
           },
           "62750": {
             "oi": 32,
-            "change": -1
+            "change": 0
           },
           "62875": {
             "oi": 1,
             "change": 0
           },
           "63000": {
-            "oi": 475,
-            "change": 79
+            "oi": 543,
+            "change": 68
           },
           "63125": {
             "oi": 1,
             "change": 0
           },
           "63250": {
-            "oi": 23,
-            "change": 14
+            "oi": 21,
+            "change": -2
           },
           "63500": {
-            "oi": 244,
-            "change": 11
+            "oi": 263,
+            "change": 19
           },
           "63750": {
-            "oi": 165,
-            "change": 0
+            "oi": 167,
+            "change": 2
           },
           "63875": {
             "oi": 1,
             "change": 0
           },
           "64000": {
-            "oi": 463,
-            "change": -14
+            "oi": 532,
+            "change": 69
           },
           "64125": {
-            "oi": 2,
-            "change": 0
+            "oi": 0,
+            "change": -2
           },
           "64250": {
-            "oi": 13,
-            "change": 3
+            "oi": 15,
+            "change": 2
           },
           "64500": {
-            "oi": 110,
-            "change": 5
+            "oi": 134,
+            "change": 24
           },
           "64625": {
             "oi": 30,
@@ -4900,32 +4930,32 @@
             "change": 0
           },
           "65000": {
-            "oi": 994,
-            "change": 553
+            "oi": 988,
+            "change": -6
           },
           "65250": {
-            "oi": 16,
-            "change": 0
+            "oi": 15,
+            "change": -1
           },
           "65500": {
-            "oi": 86,
-            "change": -15
+            "oi": 130,
+            "change": 44
           },
           "65625": {
             "oi": 1,
             "change": 0
           },
           "65750": {
-            "oi": 147,
-            "change": 0
+            "oi": 145,
+            "change": -2
           },
           "65875": {
             "oi": 2,
             "change": 0
           },
           "66000": {
-            "oi": 352,
-            "change": -11
+            "oi": 378,
+            "change": 26
           },
           "66125": {
             "oi": 1,
@@ -4940,16 +4970,16 @@
             "change": 0
           },
           "66500": {
-            "oi": 106,
-            "change": -4
+            "oi": 82,
+            "change": -24
           },
           "66750": {
             "oi": 4,
             "change": 0
           },
           "67000": {
-            "oi": 246,
-            "change": -2
+            "oi": 227,
+            "change": -19
           },
           "67125": {
             "oi": 3,
@@ -4957,11 +4987,11 @@
           },
           "67250": {
             "oi": 43,
-            "change": 1
+            "change": 0
           },
           "67500": {
-            "oi": 55,
-            "change": 2
+            "oi": 53,
+            "change": -2
           },
           "67625": {
             "oi": 1,
@@ -4972,8 +5002,8 @@
             "change": 0
           },
           "68000": {
-            "oi": 231,
-            "change": 22
+            "oi": 232,
+            "change": 1
           },
           "68125": {
             "oi": 1,
@@ -4992,12 +5022,12 @@
             "change": 0
           },
           "69000": {
-            "oi": 173,
-            "change": 20
+            "oi": 172,
+            "change": -1
           },
           "69250": {
             "oi": 84,
-            "change": 10
+            "change": 0
           },
           "69500": {
             "oi": 22,
@@ -5012,8 +5042,8 @@
             "change": 0
           },
           "70000": {
-            "oi": 691,
-            "change": 0
+            "oi": 743,
+            "change": 52
           },
           "70250": {
             "oi": 1,
@@ -5025,7 +5055,7 @@
           },
           "70625": {
             "oi": 1,
-            "change": 1
+            "change": 0
           },
           "70750": {
             "oi": 2,
@@ -5033,7 +5063,7 @@
           },
           "71000": {
             "oi": 109,
-            "change": 4
+            "change": 0
           },
           "71125": {
             "oi": 8,
@@ -5053,7 +5083,7 @@
           },
           "72000": {
             "oi": 118,
-            "change": 8
+            "change": 0
           }
         }
       },
@@ -5061,7 +5091,7 @@
         "puts": {
           "55000": {
             "oi": 9,
-            "change": 5
+            "change": 0
           },
           "56500": {
             "oi": 3,
@@ -5147,153 +5177,153 @@
     },
     "otm_table": [
       {
-        "strike": 55000,
+        "strike": 55500,
         "type": "put",
         "label": "Deep OTM P",
         "otm_prob": {
-          "vi_minus10": 99.8,
-          "vi_current": 95.3,
-          "vi_plus10": 88.0
+          "vi_minus10": 99.9,
+          "vi_current": 96.0,
+          "vi_plus10": 89.0
         },
-        "bs_price": 58.7
+        "bs_price": 46.3
       },
       {
-        "strike": 57000,
+        "strike": 57500,
         "type": "put",
         "label": "OTM P",
         "otm_prob": {
-          "vi_minus10": 95.5,
-          "vi_current": 83.8,
-          "vi_plus10": 75.6
+          "vi_minus10": 96.4,
+          "vi_current": 84.9,
+          "vi_plus10": 76.5
         },
-        "bs_price": 261.0
+        "bs_price": 228.2
       },
       {
-        "strike": 58000,
+        "strike": 58500,
         "type": "put",
         "label": "OTM P",
         "otm_prob": {
-          "vi_minus10": 86.9,
-          "vi_current": 74.2,
-          "vi_plus10": 67.7
+          "vi_minus10": 88.2,
+          "vi_current": 75.2,
+          "vi_plus10": 68.4
         },
-        "bs_price": 476.5
+        "bs_price": 432.3
       },
       {
-        "strike": 59000,
+        "strike": 59500,
         "type": "put",
         "label": "Near OTM P",
         "otm_prob": {
-          "vi_minus10": 71.1,
-          "vi_current": 62.7,
-          "vi_plus10": 59.0
+          "vi_minus10": 72.2,
+          "vi_current": 63.2,
+          "vi_plus10": 59.4
         },
-        "bs_price": 799.8
+        "bs_price": 747.1
       },
       {
-        "strike": 62000,
+        "strike": 62500,
         "type": "call",
         "label": "OTM C",
         "otm_prob": {
-          "vi_minus10": 86.1,
-          "vi_current": 73.6,
-          "vi_plus10": 67.1
+          "vi_minus10": 87.4,
+          "vi_current": 74.5,
+          "vi_plus10": 67.8
         },
-        "bs_price": 510.3
+        "bs_price": 463.7
       },
       {
-        "strike": 63000,
+        "strike": 63500,
         "type": "call",
         "label": "OTM C",
         "otm_prob": {
-          "vi_minus10": 94.7,
-          "vi_current": 82.6,
-          "vi_plus10": 74.5
+          "vi_minus10": 95.6,
+          "vi_current": 83.7,
+          "vi_plus10": 75.4
         },
-        "bs_price": 300.3
+        "bs_price": 263.8
       },
       {
-        "strike": 65000,
+        "strike": 65500,
         "type": "call",
         "label": "Deep OTM C",
         "otm_prob": {
-          "vi_minus10": 99.6,
-          "vi_current": 93.8,
-          "vi_plus10": 86.0
+          "vi_minus10": 99.7,
+          "vi_current": 94.6,
+          "vi_plus10": 87.1
         },
-        "bs_price": 87.5
+        "bs_price": 70.4
       }
     ],
     "edge_scores": [
       {
         "zone": "Deep OTM コール",
         "type": "sell-c",
-        "range_low": 65000,
-        "range_high": 70000,
-        "wall_max_oi": 3201,
-        "wall_strike": 65000,
-        "wall_score": 1.0,
-        "otm_score": 0.876,
-        "flow_score": 0.5,
+        "range_low": 65500,
+        "range_high": 70500,
+        "wall_max_oi": 441,
+        "wall_strike": 65500,
+        "wall_score": 0.144,
+        "otm_score": 0.892,
+        "flow_score": 0,
         "participant_score": 0,
-        "total_score": 0.594,
-        "stars": 3
+        "total_score": 0.259,
+        "stars": 2
       },
       {
         "zone": "OTM コール",
         "type": "sell-c",
-        "range_low": 62000,
-        "range_high": 65000,
-        "wall_max_oi": 3201,
+        "range_low": 62500,
+        "range_high": 65500,
+        "wall_max_oi": 2961,
         "wall_strike": 65000,
-        "wall_score": 1.0,
-        "otm_score": 0.876,
-        "flow_score": 0.5,
+        "wall_score": 0.964,
+        "otm_score": 0.892,
+        "flow_score": 0,
         "participant_score": 0,
-        "total_score": 0.594,
+        "total_score": 0.464,
         "stars": 3
       },
       {
         "zone": "ATM帯",
         "type": "atm",
-        "range_low": 58000,
-        "range_high": 62000,
-        "wall_max_oi": 2768,
+        "range_low": 58500,
+        "range_high": 62500,
+        "wall_max_oi": 2754,
         "wall_strike": 60000,
-        "wall_score": 0.865,
-        "otm_score": 0.484,
+        "wall_score": 0.897,
+        "otm_score": 0.504,
         "flow_score": 0,
         "participant_score": 0,
-        "total_score": 0.337,
+        "total_score": 0.35,
         "stars": 2
       },
       {
         "zone": "OTM プット",
         "type": "sell-p",
-        "range_low": 55000,
-        "range_high": 59000,
-        "wall_max_oi": 2686,
+        "range_low": 55500,
+        "range_high": 59500,
+        "wall_max_oi": 3071,
         "wall_strike": 58000,
-        "wall_score": 0.839,
-        "otm_score": 0.906,
+        "wall_score": 1.0,
+        "otm_score": 0.92,
         "flow_score": 0.5,
         "participant_score": 0,
-        "total_score": 0.561,
-        "stars": 3
+        "total_score": 0.605,
+        "stars": 4
       },
       {
         "zone": "Deep OTM プット",
         "type": "sell-p",
-        "range_low": 50000,
-        "range_high": 55000,
-        "wall_max_oi": 2647,
-        "wall_strike": 55000,
-        "wall_score": 0.827,
-        "otm_score": 0.906,
-        "flow_score": 0,
+        "range_low": 50500,
+        "range_high": 55500,
+        "wall_max_oi": 396,
+        "wall_strike": 55500,
+        "wall_score": 0.129,
+        "otm_score": 0.92,
+        "flow_score": 0.5,
         "participant_score": 0,
-        "total_score": 0.433,
-        "stars": 3
+        "total_score": 0.387,
+        "stars": 2
       }
     ],
     "presets": [
@@ -5303,34 +5333,34 @@
           {
             "type": "put",
             "side": "short",
-            "strike": 58000,
+            "strike": 58500,
             "qty": 1,
             "multiplier": 1000,
-            "premium": 476.5
+            "premium": 432.3
           },
           {
             "type": "put",
             "side": "long",
-            "strike": 56000,
+            "strike": 56500,
             "qty": 1,
             "multiplier": 1000,
-            "premium": 130.3
+            "premium": 108.7
           },
           {
             "type": "call",
             "side": "short",
-            "strike": 62000,
+            "strike": 62500,
             "qty": 1,
             "multiplier": 1000,
-            "premium": 510.3
+            "premium": 463.7
           },
           {
             "type": "call",
             "side": "long",
-            "strike": 64000,
+            "strike": 64500,
             "qty": 1,
             "multiplier": 1000,
-            "premium": 166.9
+            "premium": 140.8
           }
         ]
       },
@@ -5340,18 +5370,18 @@
           {
             "type": "put",
             "side": "short",
-            "strike": 58000,
+            "strike": 58500,
             "qty": 1,
             "multiplier": 1000,
-            "premium": 476.5
+            "premium": 432.3
           },
           {
             "type": "put",
             "side": "long",
-            "strike": 56000,
+            "strike": 56500,
             "qty": 1,
             "multiplier": 1000,
-            "premium": 130.3
+            "premium": 108.7
           }
         ]
       },
@@ -5361,18 +5391,18 @@
           {
             "type": "call",
             "side": "short",
-            "strike": 62000,
+            "strike": 62500,
             "qty": 1,
             "multiplier": 1000,
-            "premium": 510.3
+            "premium": 463.7
           },
           {
             "type": "call",
             "side": "long",
-            "strike": 64000,
+            "strike": 64500,
             "qty": 1,
             "multiplier": 1000,
-            "premium": 166.9
+            "premium": 140.8
           }
         ]
       },
@@ -5382,23 +5412,23 @@
           {
             "type": "put",
             "side": "short",
-            "strike": 58000,
+            "strike": 58500,
             "qty": 1,
             "multiplier": 1000,
-            "premium": 476.5
+            "premium": 432.3
           },
           {
             "type": "call",
             "side": "short",
-            "strike": 62000,
+            "strike": 62500,
             "qty": 1,
             "multiplier": 1000,
-            "premium": 510.3
+            "premium": 463.7
           },
           {
             "type": "futures",
             "side": "short",
-            "entry": 60000,
+            "entry": 60500,
             "qty": 0,
             "multiplier": 100
           }
@@ -5410,15 +5440,15 @@
           {
             "type": "put",
             "side": "short",
-            "strike": 58000,
+            "strike": 58500,
             "qty": 1,
             "multiplier": 1000,
-            "premium": 476.5
+            "premium": 432.3
           },
           {
             "type": "futures",
             "side": "short",
-            "entry": 58500,
+            "entry": 59000,
             "qty": 3,
             "multiplier": 100
           }
@@ -5430,94 +5460,94 @@
           {
             "type": "put",
             "side": "short",
-            "strike": 58500,
+            "strike": 59000,
             "qty": 10,
             "multiplier": 100,
-            "premium": 259.8
+            "premium": 258.2
           },
           {
             "type": "call",
             "side": "short",
-            "strike": 61500,
+            "strike": 62000,
             "qty": 10,
             "multiplier": 100,
-            "premium": 275.0
+            "premium": 273.3
           }
         ]
       }
     ]
   },
   "indicators": {
-    "pcr_volume": 3.19,
-    "pcr_oi": 2.01,
+    "pcr_volume": 2.01,
+    "pcr_oi": 2.02,
     "pcr_signal": "強い弱気（逆張り買いシグナル）",
     "max_pain_all_window": 60000,
     "max_pain_expiry": "2701",
     "max_pain": 60000,
-    "max_pain_total": 10013500,
-    "max_pain_diff": 0,
-    "basis": 33,
-    "basis_pct": 0.05,
+    "max_pain_total": 9955500,
+    "max_pain_diff": -500,
+    "basis": 175,
+    "basis_pct": 0.29,
     "basis_signal": "コンタンゴ（先物プレミアム）",
     "walls_reinforced": [
       {
-        "strike": 65000,
-        "type": "C",
-        "oi": 3201,
-        "change": 565
+        "strike": 58000,
+        "type": "P",
+        "oi": 3071,
+        "change": 385
       }
     ],
     "walls_weakened": []
   },
   "technicals": {
     "pivot": {
-      "date": "2026-12-21",
-      "high": 61632.06,
-      "low": 60858.94,
-      "close": 61438.76,
-      "pp": 61310,
-      "r1": 61761.06,
-      "r2": 62083.119999999995,
-      "r3": 62534.17999999999,
-      "s1": 60987.94,
-      "s2": 60536.880000000005,
-      "s3": 60214.82000000001
+      "date": "2026-12-23",
+      "high": 60903.52,
+      "low": 60182.46,
+      "close": 60196.63,
+      "pp": 60428,
+      "r1": 60673.54,
+      "r2": 61149.06,
+      "r3": 61394.6,
+      "s1": 59952.48,
+      "s2": 59706.94,
+      "s3": 59231.420000000006
     },
     "fibonacci": {
       "trend": "uptrend",
       "high": 62158,
-      "low": 56503,
+      "low": 56804,
       "period": 20,
       "levels": {
         "0%": 62158,
-        "23.6%": 60823,
-        "38.2%": 59998,
-        "50%": 59330,
-        "61.8%": 58663,
-        "78.6%": 57713,
-        "100%": 56503
+        "23.6%": 60894,
+        "38.2%": 60113,
+        "50%": 59481,
+        "61.8%": 58849,
+        "78.6%": 57949,
+        "100%": 56804
       },
       "label": "押し目水準（上昇トレンド中の戻り）"
     },
     "bollinger": {
       "period": 20,
-      "mean": 59450,
-      "std": 1259,
-      "upper3": 63227,
-      "upper2": 61968,
-      "upper1": 60709,
-      "lower1": 58191,
-      "lower2": 56932,
-      "lower3": 55674,
-      "current_sigma": 0.59,
-      "bandwidth": 8.47
+      "mean": 59806,
+      "std": 1077,
+      "upper3": 63038,
+      "upper2": 61961,
+      "upper1": 60883,
+      "lower1": 58729,
+      "lower2": 57652,
+      "lower3": 56574,
+      "current_sigma": 0.75,
+      "bandwidth": 7.21
     },
     "rsi": {
       "period": 14,
-      "value": 48.3,
+      "value": 53.1,
       "signal": "ニュートラル"
     }
   },
-  "s08_assessment": "12/23｜日経平均 60,197（−817、−1.34%）｜日経VI 23.8（−0.6）｜1月SQ（1/8）まで12営業日\n\n結論：\n・**続落して61,000を割り、60,000のすぐ上で引けた。** 始値60,842（ほぼ高値60,904）→安値60,182→終値60,197。ほぼ安値引け。\n・**下の壁は1月限P60,000（2,768、+251）で、MaxPain 60,000と重なる。** その下はP59,000（1,770）、P58,000（2,686、+358）。上はC61,000（2,026）、C63,000（2,530）、C65,000（3,201、+565）。\n・**J-NETの大口はすべて1月限のプットで、建玉が増えた。** 大口計（ネット証券を除く手口の合計）はP60,000 1,064枚（サスケハナ400・ＡＢＮ364・野村300、建玉+251）、P59,500 600枚（サスケハナ200・ＡＢＮ200・ＵＢＳ100・みずほ100、建玉+61）、P59,250 528枚（ＡＢＮが売り買いとも、建玉+275）。\n・**建玉が最も多いのは、1月限のP53,000（6,996）・P50,000（4,663、+287）・P45,000（4,634）、C70,000（3,278）・C65,000（3,201）・C69,000（2,792）。** 今日いちばん増えたのは遠いプットP30,000（1月限+1,074、2月限+999）。\n・**方向の裏付けはない。** ★の条件はどれもp<0.10を満たさない（IVが実現ボラより低い：n=54、方向が出た15回中11回が下げ、p=0.12）。前日比も±3%未満。\n・日経VIから見た明日（12/24）の想定値幅は**59,292〜61,102**。\n\n先物の動き：\n・ラージ −314（3月限 −312）、mini +8,042（3月限 +4,967、1月限 +2,908）、TOPIX −1,264（3月限 −1,539）。\n・先物ベーシス（3月限の清算値段から）：+33（+0.05%）。\n・地合いの判定（1月限）：A −0.29（転換点60,848）、B −0.49（転換点61,565）、B2 +1.72（転換点55,627）。AとBがマイナスで、値動きが大きくなりやすい側。現値はAの転換点60,848より下。\n・ボリンジャー+0.59σ（中心59,450）、バンド幅8.5%。RSI 48.3。\n\n押し目買い・戻り売りの水準：\n| 水準 | 価格 | 根拠 |\n|---|---|---|\n| 上の抵抗 | **60,850〜61,100** | 今日の始値60,842・高値60,904、ゼロガンマA 60,848、1月限C61,000（2,026）、12/24の想定上限61,102 |\n| その上の目安 | 61,550〜61,650 | ゼロガンマB 61,565、12/21・12/22の高値61,632・61,654 |\n| 引き寄せの中心 | **60,000** | 1月限P60,000（2,768、+251、J-NET大口計1,064）・C60,000（1,879）、MaxPain 60,000、フィボナッチ38.2% 59,998 |\n| 下値支持 | **59,000〜59,300** | 1月限P59,000（1,770）・P59,250（283、+275）、12/24の想定下限59,292 |\n| その下 | 58,000 | 1月限P58,000（2,686、+358） |\n\nOP売りのエッジ：\n・1月限のATM IVは24.5%（+1.1pt）、実現ボラ（HV20日）は26.8%で、差は約2pt。IVと実際の値動きの差はここ数日でほぼなくなった。スキューは15.1pt（+1.3pt）で、直近では高い方（上位20%）。プットが相対的に高い。\n| 候補（1月限） | SQ時OTM確率 | 理論価格 | 建玉 |\n|---|---|---|---|\n| P57,000 | 79% | 425円 | 1,994 |\n| P58,000 | 72% | 585円 | 2,686 |\n| C62,000 | 74% | 469円 | 1,548 |\n| C63,000 | 85% | 231円 | 2,530 |\n※OTM確率は1月限の各行使価格のIV（残存16日）から計算した理論値で、実際の確率を保証するものではない。\n\n注目点（判定用。期限つき）：\n・① 明日（12/24）の終値は、日経VIから見た想定値幅（59,292〜61,102）の内側に収まる。\n・② 12/30までに終値で61,000（1月限C61,000）を回復したら、その後1/7までに62,000（1月限C62,000）に届く。\n・③ 12/30までに終値で59,000（1月限P59,000）を割ったら、その後12/30までに58,000（1月限P58,000）まで下がる。\n・（継続中：12/22の②「12/30の終値は60,000〜62,000」。12/21の②「12/25までに終値62,000超えなら63,000」。12/18の②「12/25までに終値60,000割れなら59,000」、③「12/21〜12/25の終値はすべて59,000〜62,000」）\n\n▼詳細\n\n| 指標 | 12/23 | 12/22 |\n|---|---|---|\n| 日経VI | 23.77 | 24.36 |\n| 1月限 ATM IV | 24.45% | 23.32% |\n| 実現ボラ（HV20日） | 26.84% | 28.44% |\n| 1月限 スキュー | 15.06pt | 13.77pt |\n| PCR（出来高 / 建玉） | 3.19 / 2.01 | 2.22 / 1.98 |\n| GEX A / B / B2（1月限） | −0.29 / −0.49 / +1.72 | +0.23 / −0.15 / +0.54 |\n| ゼロガンマ A / B / B2（1月限） | 60,848 / 61,565 / 55,627 | 60,842 / 61,732 / 60,305 |\n| MaxPain（1月限） | 60,000 | 60,000 |\n| 先物ベーシス（3月限） | +33（+0.05%） | +26（+0.04%） |\n\n建玉の動き：1月限はP30,000 +1,074、C65,000 +565、P58,000 +358、P50,000 +287、P59,250 +275、P60,000 +251、P52,000 +209、P57,750 +159、C71,500 −157。2月限はP30,000 +999、P60,000 +156、P52,000 +152。3月限はP52,000 +200。\n\n大口手口（J-NET、ネット証券を除く）：1月限P60,000でサスケハナ400・ＡＢＮ364・野村300（相手は表示なし、建玉+251）。1月限P59,500でサスケハナ200・ＡＢＮ200・ＵＢＳ100・みずほ100（建玉+61）。1月限P59,250でＡＢＮが売り買いとも528（建玉+275）。\n\n値動き：始値60,842、高値60,904、安値60,182、終値60,197。\n\n自己照合（12/22の注視点）：\n・① ○ 「明日（12/23）の終値は、日経VIから見た想定値幅（60,074〜61,954）の内側に収まる」→ 終値60,197で範囲内（下限まで123円）。\n・② － 「12/30の終値は、60,000〜62,000に収まる」→ 期限（12/30）まで判定を続ける。\n\n自己照合（12/21の注視点・持ち越し）：\n・③ － 「12/25までに終値で61,000を割ったら、その後12/25までに60,000まで」→ 今日条件が成立した（終値60,197）。安値は60,182で、期限（12/25）まで判定を続ける。\n・② － 「12/25までに終値で62,000を超えたら、63,000まで」→ 条件はまだ起きていない。\n\n自己照合（12/18の注視点・継続中）：\n・② － 「12/25までに終値で60,000を割ったら、59,000まで」→ 条件はまだ起きていない（終値60,197）。\n・③ － 「12/21〜12/25の終値は、すべて59,000〜62,000に収まる」→ 12/21 61,439、12/22 61,014、12/23 60,197で、ここまでは範囲内。",
-  "s08_source": "manual"
+  "s08_assessment": "本日終値は60,615(前日比+419、+0.70%)で上昇。*本欄はデータから自動生成した定型サマリー(手動分析が無い日)。\n\nIV・スキュー：1月限ATM IVは24.7%(前日比+0.3pt)、期間構造は1月24.7＞2月25.3＞3月25.7、プットスキュー(下方10%−ATM)は+12.2pt。スキューが厚いほど下方ヘッジ需要が強い。\n\nOI・壁：前日比で建玉が増えた主な行使価格は P58,000(+385)。OI増加は新規/手仕舞い両方を含むため出来高と併せて解釈する。\n\nGEX・ガンマ：netΓは A-0.1・B+0.3・B2+0.8。本日はIV変動+0.3ptにつきB基準が妥当で、ゼロガンマ転換点は60,068(現値の下)。現値の地合いは🟩安定(ピン優勢)。高ガンマ(ピン候補)は 60,000・61,000・59,000。正ガンマ＝ピン/安定、負ガンマ＝ブレイク時に加速。\n\n構造まとめ(方向は断定しない)：現値はゼロガンマの上でピンが効きやすく、転換点(60,068)割れで負ガンマ側は荒れやすい。上下の厚い壁(58,000)が目先の攻防ライン。J-NET手口は売買区分が無いため方向は断定せず翌日の値動きで事後確認する。",
+  "s08_source": "auto"
 }
