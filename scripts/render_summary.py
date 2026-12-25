@@ -68,6 +68,49 @@ def _md_parts(path):
     return concl[:4], levels[:5]
 
 
+def _pending(path, date):
+    """Deadline predictions still open on `date`: today's new 注目点 (except the
+    next-day range ①) and those on the （継続中：…） line. [(origin, text, deadline)]"""
+    if not os.path.exists(path):
+        return []
+    y = int(date[:4])
+    lines = open(path, encoding='utf-8').read().splitlines()
+    md = '%d/%d' % (int(date[4:6]), int(date[6:]))
+    out, on = [], False
+    clean = lambda t: re.sub(r'（[^（）]*）', '', t).replace('**', '').rstrip('。').strip()
+    for ln in lines:
+        t = ln.strip()
+        if t.startswith('注目点'):
+            on = True
+            continue
+        if not on:
+            continue
+        if not t.startswith('・'):
+            break
+        m = re.match(r'・\s*([①-⑩])\s*(.+)$', t)
+        if m and '想定値幅' not in m.group(2):
+            out.append((md + m.group(1), clean(m.group(2))))
+            continue
+        c = re.match(r'・\s*（継続中：(.+)）\s*$', t)
+        if c:
+            last = None
+            for d, n, txt in re.findall(r'(?:(\d{1,2}/\d{1,2})の)?([①-⑩])「(.+?)」', c.group(1)):
+                last = d or last
+                if '想定値幅' not in txt:
+                    out.append(((last or '') + n, clean(txt)))
+
+    def deadline(txt):
+        ds = re.findall(r'(\d{1,2})/(\d{1,2})', txt)
+        if not ds:
+            return None, (9999, 0, 0)
+        mo, dy = int(ds[-1][0]), int(ds[-1][1])
+        yy = y + 1 if mo < int(date[4:6]) else y
+        return '%d/%d' % (mo, dy), (yy, mo, dy)
+    res = [(o, t) + deadline(t) for o, t in out]
+    res.sort(key=lambda r: r[3])
+    return [(o, t, d) for o, t, d, _ in res]
+
+
 def _bdays(d1, d2):
     """Business days after d1 up to d2 (JPX calendar, shared with extract.py)."""
     from extract import business_days_between
@@ -297,7 +340,7 @@ def build(data_dir, expiry=None):
     if raw['P'] and raw['C']:
         top3 = (sorted(((v[0], k, v[1]) for k, v in raw['P'].items()), reverse=True)[:3],
                 sorted(((v[0], k, v[1]) for k, v in raw['C'].items()), reverse=True)[:3])
-    info = dict(feat=_features(data_dir, date) if not alt else None, top3=top3, outside=outside, blocks=blocks, date=date, label=meta.get('date_formatted', date), close=close, chg=chg,
+    info = dict(pending=_pending(os.path.join(data_dir, 'manual_assessment_%s.md' % date), date) if not alt else [], feat=_features(data_dir, date) if not alt else None, top3=top3, outside=outside, blocks=blocks, date=date, label=meta.get('date_formatted', date), close=close, chg=chg,
                 pct=(chg / prev * 100) if chg is not None else None, vi=vi, iv=iv, skew=skew,
                 days_to_sq=days_to_sq, sq_label=sq_label, alt=alt,
                 exp_label=fe.get('label', ''), max_pain=max_pain,
@@ -373,6 +416,13 @@ def _html(i):
         ft_h = ('<div class="oxh">今日の特徴（上げ・下げ＝過去の翌日に大きく動いた回数）</div>'
                 '<div class="fv">出来高 <b class="p">P %s</b> / <b class="c">C %s</b>（PCR %.2f）%s</div>%s'
                 % (format(int(fe['put']), ','), format(int(fe['call']), ','), pcr, hl, rows))
+    pd_h = ''
+    pend = i.get('pending') or []
+    if pend:
+        pd_h = ('<div class="oxh">判定待ちの予想（期限の近い順・左は出した日）</div>'
+                + ''.join('<div class="pd"><span class="po">%s</span><span class="pt">%s</span></div>'
+                          % (e(o), e(t)) for o, t, d in pend[:3])
+                + '<div class="pd pm" data-total="%d"></div>' % len(pend))
     cks = ('答え合わせ（これまで）　<b class="h">○%d</b> <b class="pt">△%d</b> <b class="m">×%d</b>　的中率 <b>%s%%</b>'
            % (ck['count']['hit'], ck['count']['part'], ck['count']['miss'], ck['score'])) if ck else ''
     r1 = i['r1']
@@ -410,6 +460,7 @@ table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-
 .lg{display:flex;justify-content:space-between;font-size:15px;color:#78716c;margin:4px 0;white-space:nowrap;gap:6px}
 .fv{font-size:19px;padding:2px 0}.fv b.p{color:#b91c1c}.fv b.c{color:#1d4ed8}.fv b.cg{display:inline-block;margin-left:6px;background:#1d4ed8;color:#fff;border-radius:5px;padding:0 6px;font-size:16px}
 .fr{display:flex;justify-content:space-between;gap:6px;font-size:17px;padding:1px 0;color:#44403c}.fr .fs{white-space:nowrap}.fr small{font-size:13px;color:#78716c;margin-left:3px}.fr.sg{color:#1c1917;font-weight:700}
+.pd{display:flex;gap:6px;font-size:16px;padding:1px 0;align-items:baseline}.pd .po{flex:none;width:56px;color:#78716c;font-size:14px}.pd .pt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}.pd .pl2{flex:none;font-weight:700;white-space:nowrap}.pd.pm{color:#78716c;font-size:14px;padding-left:62px}
 .ft{position:absolute;left:52px;right:52px;bottom:36px;display:flex;justify-content:space-between;font-size:20px;color:#57534e;border-top:2px solid #1c1917;padding-top:12px}
 .ft b.h{color:#16a34a}.ft b.pt{color:#d97706}.ft b.m{color:#dc2626}
 </style></head><body>
@@ -422,7 +473,7 @@ table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-
 <div><span>建玉の壁</span><b style="font-size:22px;line-height:1.25;display:block">P %(pw)s<br>C %(cw)s</b></div></div>
 <div class="rg"><div>%(r1lbl)sの想定値幅（日経VIから）<b>%(r1lo)s 〜 %(r1hi)s</b></div><div>SQまでの想定レンジ（1σ）<b>%(sqlo)s 〜 %(sqhi)s</b></div></div>
 <div class="cols"><div id="lc"><h3>%(h3l)s</h3><ul>%(concl)s</ul>%(t3)s<table>%(lv)s</table>%(bkh)s%(t3r)s<div id="ftr">%(feat)s</div></div>
-<div><h3>建玉の分布（%(exp)s）</h3><div class="lg"><span>◀ プット</span><span>白字＝建玉 上位3（k＝千枚）／外＝前日比</span><span>コール ▶</span></div>%(bars)s%(ohh)s</div></div>
+<div><h3>建玉の分布（%(exp)s）</h3><div class="lg"><span>◀ プット</span><span>白字＝建玉 上位3（k＝千枚）／外＝前日比</span><span>コール ▶</span></div>%(bars)s%(ohh)s<div id="pdr">%(pend)s</div></div></div>
 <div class="ft"><span>データ：日本取引所グループ（建玉残高・J-NET手口・理論価格）、日経VI：日本経済新聞社</span><span>投資助言ではありません</span></div>
 <script>
 // shrink the left column's text until it clears the footer (long conclusions)
@@ -435,6 +486,11 @@ table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-
   if(fs>19){fs-=1;li.forEach(function(x){x.style.fontSize=fs+'px';x.style.paddingTop=x.style.paddingBottom='4px';});}
   else{var l=lc.querySelectorAll('li');if(l.length>2)l[l.length-1].remove();else break;}
   n++;}})();
+// right column: drop pending rows that run into the footer, then say how many are not shown
+(function(){var r=document.getElementById('pdr'),ft=document.querySelector('.ft');if(!r||!ft)return;
+ var pm=r.querySelector('.pm');if(!pm)return;var tot=+pm.dataset.total;
+ var fit=function(){var k=r.querySelectorAll('.pd:not(.pm)').length;pm.textContent=tot>k?('ほか'+(tot-k)+'件'):'';pm.style.display=tot>k?'':'none';};
+ fit();while(r.getBoundingClientRect().bottom>ft.getBoundingClientRect().top-6){var l=r.querySelectorAll('.pd:not(.pm)');if(l.length<=1)break;l[l.length-1].remove();fit();}})();
 </script>
 </body></html>""" % dict(
         ttl=e(ttl), h3l=e(h3l), date=e(i['date']), label=e(i['label']), sq_label=e(i['sq_label']), dsq=i['days_to_sq'] or '—',
@@ -444,7 +500,7 @@ table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-
         pw=_n(max(i['rows'], key=lambda r: r[1])[0]) if i['rows'] else '—',
         cw=_n(max(i['rows'], key=lambda r: r[3])[0]) if i['rows'] else '—',
         r1lbl=e(_range_label(i['date'])), r1lo=_n(r1.get('low')), r1hi=_n(r1.get('high')), sqlo=_n(i['sq_lo']), sqhi=_n(i['sq_hi']),
-        feat=ft_h, concl=concl, lv=lv, bars=bars, ck=cks, t3=t3, t3r=t3r,
+        pend=pd_h, feat=ft_h, concl=concl, lv=lv, bars=bars, ck=cks, t3=t3, t3r=t3r,
         ohh=('<div class="oxh">グラフの外の大きな動き（前日比±300枚以上・限月別）</div>%s' % oh) if oh else '',
         bkh=('<h3 style="margin-top:22px">今日の大口（J-NET）<span style="font-size:14px;font-weight:400;color:#6b6b6b;margin-left:10px">⇔＝売りと買いの相手どうし</span></h3><table class="bk">%s</table>' % bk) if bk else '')
 
