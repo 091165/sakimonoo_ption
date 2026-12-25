@@ -64,10 +64,27 @@ def build(data_dir='data'):
     days = [d for d in days if d['items']]
     if not days:
         return None
-    cnt = {k: sum(1 for d in days for i in d['items'] if i['v'] == k) for k in MARKS.values()}
+    for d in days:
+        for i in d['items']:
+            i['kind'] = 'range' if _is_range(i['claim']) else 'level'
+    out = {'days': days[::-1]}
+    out.update(_tally([i for d in days for i in d['items']]))
+    # Split: 「翌日の終値が想定値幅に収まる」 is built to hit ~70% of the time,
+    # so it is shown apart from the conditional / level predictions.
+    out['by_kind'] = {k: _tally([i for d in days for i in d['items'] if i['kind'] == k])
+                      for k in ('range', 'level')}
+    return out
+
+
+def _is_range(claim):
+    return '想定値幅' in claim
+
+
+def _tally(items):
+    cnt = {k: sum(1 for i in items if i['v'] == k) for k in MARKS.values()}
     judged = cnt['hit'] + cnt['part'] + cnt['miss']
     score = round((cnt['hit'] + 0.5 * cnt['part']) / judged * 100) if judged else None
-    return {'days': days[::-1], 'count': cnt, 'judged': judged, 'score': score}
+    return {'count': cnt, 'judged': judged, 'score': score}
 
 
 def data_script(data_dir='data'):
@@ -80,17 +97,24 @@ def preview(data_dir='data'):
     if not d:
         return None
     c = d['count']
+    pct = lambda t: ('%d%%' % t['score']) if t['score'] is not None else '—'
+    bk = d['by_kind']
     return ('<div class="mini-metrics">'
             '<div class="mini-metric"><div class="mm-label">判定（%d件）</div><div class="mm-value" style="font-size:14px">'
             '<span class="ck-hit">○%d</span> <span class="ck-part">△%d</span> <span class="ck-miss">×%d</span></div></div>'
-            '<div class="mini-metric"><div class="mm-label">的中率</div><div class="mm-value">%s</div></div></div>'
-            % (d['judged'], c['hit'], c['part'], c['miss'], ('%d%%' % d['score']) if d['score'] is not None else '—'))
+            '<div class="mini-metric"><div class="mm-label">条件付きの的中率</div><div class="mm-value">%s</div></div>'
+            '<div class="mini-metric"><div class="mm-label">値幅の的中率</div><div class="mm-value">%s</div></div></div>'
+            % (d['judged'], c['hit'], c['part'], c['miss'], pct(bk['level']), pct(bk['range'])))
 
 
 CK_CARD_CSS = r"""
 .ck-hit{color:#16a34a;font-weight:700}.ck-part{color:#d97706;font-weight:700}.ck-miss{color:#dc2626;font-weight:700}.ck-na{color:var(--sub);font-weight:700}
 .ck-sum{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;margin:0 2px 8px;font-size:13px}
 .ck-sum b{font-size:18px;font-family:'DM Mono',monospace}
+.ck-kind{border-collapse:collapse;font-size:13px;margin:0 2px 6px}
+.ck-kind th,.ck-kind td{padding:3px 10px 3px 0;text-align:right;white-space:nowrap}
+.ck-kind th:first-child,.ck-kind td:first-child{text-align:left}
+.ck-kind th{font-size:11px;color:var(--sub);font-weight:400}
 .ck-def{font-size:12px;color:var(--sub);line-height:1.7;margin:0 2px 10px}
 .ck-day{border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin:0 0 8px}
 .ck-dh{font-size:12px;color:var(--sub);margin-bottom:4px}
@@ -109,7 +133,15 @@ function ckBuild(){
   var sym={hit:'○',part:'△',miss:'×',na:'－'},c=D.count;
   var o='<div class="ck-sum"><span>判定 <b>'+D.judged+'</b>件</span>'
     +'<span class="ck-hit">○ '+c.hit+'</span><span class="ck-part">△ '+c.part+'</span><span class="ck-miss">× '+c.miss+'</span>'
-    +'<span class="ck-na">－ '+c.na+'</span>'+(D.score!==null?'<span>的中率 <b>'+D.score+'%</b></span>':'')+'</div>';
+    +'<span class="ck-na">－ '+c.na+'</span>'+(D.score!==null?'<span>全体の的中率 <b>'+D.score+'%</b></span>':'')+'</div>';
+  if(D.by_kind){
+    o+='<table class="ck-kind"><tr><th>予想の種類</th><th>○</th><th>△</th><th>×</th><th>的中率</th></tr>';
+    [['level','条件付き・水準'],['range','翌日の想定値幅']].forEach(function(k){
+      var t=D.by_kind[k[0]],q=t.count;
+      o+='<tr><td>'+k[1]+'</td><td class="ck-hit">'+q.hit+'</td><td class="ck-part">'+q.part+'</td><td class="ck-miss">'+q.miss+'</td><td><b>'+(t.score!==null?t.score+'%':'—')+'</b></td></tr>';
+    });
+    o+='</table><div class="ck-def">「翌日の想定値幅」は日経VIの±1σで、もともと約7割は収まる幅です。分析の実力は「条件付き・水準」の的中率で見てください。</div>';
+  }
   o+='<div class="ck-def">Claudeの分析で挙げた注目点が、次の営業日にどうなったかの記録です。'
     +'<span class="ck-hit">○</span> 当たり、<span class="ck-part">△</span> 一部当たり、<span class="ck-miss">×</span> 外れ、'
     +'<span class="ck-na">－</span> 判定対象外（条件が起きなかった・状態の説明など）。的中率は ○＝1、△＝0.5 として、○△×の件数で割っています。</div>';

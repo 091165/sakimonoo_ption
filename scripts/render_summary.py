@@ -79,6 +79,39 @@ def _bdays(d1, d2):
     return n
 
 
+# Japanese national holidays (JPX closed), on top of weekends and 12/31-1/3.
+JP_HOLIDAYS = {
+    '20260101', '20260112', '20260211', '20260223', '20260320', '20260429', '20260503', '20260504',
+    '20260505', '20260506', '20260720', '20260811', '20260921', '20260922', '20260923', '20261012',
+    '20261103', '20261123',
+    '20270101', '20270111', '20270211', '20270223', '20270322', '20270429', '20270503', '20270504',
+    '20270505', '20270719', '20270811', '20270920', '20270923', '20271011', '20271103', '20271123',
+}
+
+
+def _next_bday(d):
+    """The next JPX business day after d (a datetime)."""
+    from datetime import timedelta
+    cur = d + timedelta(days=1)
+    while (cur.weekday() >= 5 or (cur.month == 12 and cur.day == 31) or (cur.month == 1 and cur.day <= 3)
+           or cur.strftime('%Y%m%d') in JP_HOLIDAYS):
+        cur += timedelta(days=1)
+    return cur
+
+
+def _range_label(date):
+    """「明日」 when the next business day is the next calendar day, else 「12/28（月）」."""
+    from datetime import datetime
+    try:
+        d = datetime.strptime(date, '%Y%m%d')
+    except Exception:
+        return '明日'
+    n = _next_bday(d)
+    if (n - d).days == 1:
+        return '明日（%d/%d）' % (n.month, n.day)
+    return '%d/%d（%s）' % (n.month, n.day, '月火水木金土日'[n.weekday()])
+
+
 def _max_pain(oi):
     ks = sorted(oi)
     best = None
@@ -368,7 +401,7 @@ table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-
 <div class="kp"><div><span>日経VI</span><b>%(vi)s</b></div><div><span>ATM IV（%(exp)s）</span><b>%(iv)s</b></div>
 <div><span>スキュー</span><b>%(skew)s</b></div><div><span>MaxPain</span><b>%(mp)s</b></div>
 <div><span>建玉の壁</span><b style="font-size:22px;line-height:1.25;display:block">P %(pw)s<br>C %(cw)s</b></div></div>
-<div class="rg"><div>明日の想定値幅（日経VIから）<b>%(r1lo)s 〜 %(r1hi)s</b></div><div>SQまでの想定レンジ（1σ）<b>%(sqlo)s 〜 %(sqhi)s</b></div></div>
+<div class="rg"><div>%(r1lbl)sの想定値幅（日経VIから）<b>%(r1lo)s 〜 %(r1hi)s</b></div><div>SQまでの想定レンジ（1σ）<b>%(sqlo)s 〜 %(sqhi)s</b></div></div>
 <div class="cols"><div id="lc"><h3>%(h3l)s</h3><ul>%(concl)s</ul>%(t3)s<table>%(lv)s</table>%(bkh)s%(t3r)s</div>
 <div><h3>建玉の分布（%(exp)s）</h3><div class="lg"><span>◀ プット</span><span>白字＝建玉 上位3（k＝千枚）／外＝前日比</span><span>コール ▶</span></div>%(bars)s%(ohh)s</div></div>
 <div class="ft"><span>データ：日本取引所グループ（建玉残高・J-NET手口・理論価格）、日経VI：日本経済新聞社</span><span>投資助言ではありません</span></div>
@@ -388,7 +421,7 @@ table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-
         exp=e(i['exp_label']), mp=_n(i['max_pain']),
         pw=_n(max(i['rows'], key=lambda r: r[1])[0]) if i['rows'] else '—',
         cw=_n(max(i['rows'], key=lambda r: r[3])[0]) if i['rows'] else '—',
-        r1lo=_n(r1.get('low')), r1hi=_n(r1.get('high')), sqlo=_n(i['sq_lo']), sqhi=_n(i['sq_hi']),
+        r1lbl=e(_range_label(i['date'])), r1lo=_n(r1.get('low')), r1hi=_n(r1.get('high')), sqlo=_n(i['sq_lo']), sqhi=_n(i['sq_hi']),
         concl=concl, lv=lv, bars=bars, ck=cks, t3=t3, t3r=t3r,
         ohh=('<div class="oxh">グラフの外の大きな動き（前日比±300枚以上・限月別）</div>%s' % oh) if oh else '',
         bkh=('<h3 style="margin-top:22px">今日の大口（J-NET）<span style="font-size:14px;font-weight:400;color:#6b6b6b;margin-left:10px">⇔＝売りと買いの相手どうし</span></h3><table class="bk">%s</table>' % bk) if bk else '')
