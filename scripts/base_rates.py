@@ -67,8 +67,15 @@ def main():
         for cnd in st.get('conds', []):
             s1 = (cnd.get('stats') or {}).get('1') or {}
             on = '★該当' if cnd.get('last') == latest else '　'
-            print('%s %s: n=%s 上げ%s 下げ%s（偏りのp値 %.2f）'
-                  % (on, cnd['name'], s1.get('n'), s1.get('up'), s1.get('dn'), s1.get('p_dir') or 1))
+            note = NOT_FOR_DIRECTION.get(cnd['name'], '')
+            print('%s %s: n=%s 上げ%s 下げ%s（偏りのp値 %.2f）%s'
+                  % (on, cnd['name'], s1.get('n'), s1.get('up'), s1.get('dn'), s1.get('p_dir') or 1, note))
+
+
+# Conditions the template rules out as a basis for direction, whatever their p-value.
+NOT_FOR_DIRECTION = {
+    'IVが実現ボラより低い': '　※方向の根拠には使わない（12/25〜、テンプレの分析のルール）',
+}
 
 
 if __name__ == '__main__':

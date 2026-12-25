@@ -138,11 +138,15 @@ def next_major_month(dt):
 
 
 def sq_date(y, m):
-    """Calculate SQ date = 2nd Friday of month."""
+    """Calculate SQ date = 2nd Friday of month; if that is a holiday, the
+    business day before it (JPX rule)."""
     first = datetime(y, m, 1)
     dow = first.weekday()  # 0=Mon
     first_fri = first + timedelta(days=(4 - dow) % 7)
-    return first_fri + timedelta(days=7)
+    d = first_fri + timedelta(days=7)
+    while not is_business_day(d):
+        d -= timedelta(days=1)
+    return d
 
 
 def next_monthly_sq(dt):
@@ -168,15 +172,43 @@ def sq_badge_label(m):
     'X月SQ'; the other (mini) months are 'X月ミニSQ'."""
     return ('%d月SQ' % m) if m in (3, 6, 9, 12) else ('%d月ミニSQ' % m)
 
+# Japanese national holidays (JPX closed), on top of weekends and the
+# year-end closure 12/31-1/3. Add each new year's list here.
+JP_HOLIDAYS = {
+    '20260101', '20260112', '20260211', '20260223', '20260320', '20260429', '20260503', '20260504',
+    '20260505', '20260506', '20260720', '20260811', '20260921', '20260922', '20260923', '20261012',
+    '20261103', '20261123',
+    '20270101', '20270111', '20270211', '20270223', '20270322', '20270429', '20270503', '20270504',
+    '20270505', '20270719', '20270811', '20270920', '20270923', '20271011', '20271103', '20271123',
+}
+
+
+def is_business_day(d):
+    """JPX trading day: a weekday that is not 12/31-1/3 or a national holiday."""
+    if d.weekday() >= 5:
+        return False
+    if (d.month == 12 and d.day == 31) or (d.month == 1 and d.day <= 3):
+        return False
+    return d.strftime('%Y%m%d') not in JP_HOLIDAYS
+
+
 def business_days_between(d1, d2):
     """Count business days between d1 and d2 (exclusive of d1, inclusive of d2)."""
     count = 0
     cur = d1 + timedelta(days=1)
     while cur <= d2:
-        if cur.weekday() < 5:
+        if is_business_day(cur):
             count += 1
         cur += timedelta(days=1)
     return count
+
+
+def next_business_day(d):
+    """The next JPX business day after d."""
+    cur = d + timedelta(days=1)
+    while not is_business_day(cur):
+        cur += timedelta(days=1)
+    return cur
 
 
 def norm_cdf(x):

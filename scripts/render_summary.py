@@ -69,34 +69,15 @@ def _md_parts(path):
 
 
 def _bdays(d1, d2):
-    """Business days after d1 up to d2: weekdays, less the JPX year-end closure (12/31-1/3)."""
-    from datetime import timedelta
-    n, cur = 0, d1 + timedelta(days=1)
-    while cur <= d2:
-        if cur.weekday() < 5 and not ((cur.month == 12 and cur.day == 31) or (cur.month == 1 and cur.day <= 3)):
-            n += 1
-        cur += timedelta(days=1)
-    return n
-
-
-# Japanese national holidays (JPX closed), on top of weekends and 12/31-1/3.
-JP_HOLIDAYS = {
-    '20260101', '20260112', '20260211', '20260223', '20260320', '20260429', '20260503', '20260504',
-    '20260505', '20260506', '20260720', '20260811', '20260921', '20260922', '20260923', '20261012',
-    '20261103', '20261123',
-    '20270101', '20270111', '20270211', '20270223', '20270322', '20270429', '20270503', '20270504',
-    '20270505', '20270719', '20270811', '20270920', '20270923', '20271011', '20271103', '20271123',
-}
+    """Business days after d1 up to d2 (JPX calendar, shared with extract.py)."""
+    from extract import business_days_between
+    return business_days_between(d1, d2)
 
 
 def _next_bday(d):
     """The next JPX business day after d (a datetime)."""
-    from datetime import timedelta
-    cur = d + timedelta(days=1)
-    while (cur.weekday() >= 5 or (cur.month == 12 and cur.day == 31) or (cur.month == 1 and cur.day <= 3)
-           or cur.strftime('%Y%m%d') in JP_HOLIDAYS):
-        cur += timedelta(days=1)
-    return cur
+    from extract import next_business_day
+    return next_business_day(d)
 
 
 def _range_label(date):
