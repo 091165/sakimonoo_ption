@@ -92,6 +92,31 @@ def _range_label(date):
         return '明日（%d/%d）' % (n.month, n.day)
     return '%d/%d（%s）' % (n.month, n.day, '月火水木金土日'[n.weekday()])
 
+# Conditions the analysis rules do not use for direction (manual_assessment_TEMPLATE.md).
+NOT_FOR_DIRECTION = {'iv_cheap'}
+
+
+def _features(data_dir, date):
+    """Today's option volume split and the study conditions that apply today,
+    with what happened the next day in the past (data/study.json)."""
+    base = (_load(os.path.join(data_dir, 'study_base.json')) or {}).get(date) or {}
+    pv, cv = base.get('put_vol'), base.get('call_vol')
+    st = _load(os.path.join(data_dir, 'study.json')) or {}
+    conds, call_n = [], None
+    for c in st.get('conds') or []:
+        s1 = (c.get('stats') or {}).get('1') or {}
+        if c.get('key') == 'call_day':
+            call_n = s1.get('n')
+        if c.get('last') != date or c.get('key') == 'call_day':
+            continue
+        n, p = s1.get('n') or 0, s1.get('p_dir')
+        sig = n >= 20 and p is not None and p < 0.10 and c.get('key') not in NOT_FOR_DIRECTION
+        name = re.sub(r'（[^）]*）', '', c['name']).replace('先物：', '先物 ')
+        conds.append(dict(name=name, n=n, up=s1.get('up') or 0, dn=s1.get('dn') or 0, p=p, sig=sig,
+                          off=c.get('key') in NOT_FOR_DIRECTION))
+    conds.sort(key=lambda x: (not x['sig'], x['p'] if x['p'] is not None else 1))
+    return dict(put=pv, call=cv, call_gt=bool(pv and cv and cv > pv), call_n=call_n, conds=conds)
+
 
 def _max_pain(oi):
     ks = sorted(oi)
@@ -272,7 +297,7 @@ def build(data_dir, expiry=None):
     if raw['P'] and raw['C']:
         top3 = (sorted(((v[0], k, v[1]) for k, v in raw['P'].items()), reverse=True)[:3],
                 sorted(((v[0], k, v[1]) for k, v in raw['C'].items()), reverse=True)[:3])
-    info = dict(top3=top3, outside=outside, blocks=blocks, date=date, label=meta.get('date_formatted', date), close=close, chg=chg,
+    info = dict(feat=_features(data_dir, date) if not alt else None, top3=top3, outside=outside, blocks=blocks, date=date, label=meta.get('date_formatted', date), close=close, chg=chg,
                 pct=(chg / prev * 100) if chg is not None else None, vi=vi, iv=iv, skew=skew,
                 days_to_sq=days_to_sq, sq_label=sq_label, alt=alt,
                 exp_label=fe.get('label', ''), max_pain=max_pain,
@@ -337,6 +362,17 @@ def _html(i):
     if i['alt']:
         pass
     ck = i['ck']
+    ft_h = ''
+    fe = i.get('feat')
+    if fe and fe['put'] and fe['call']:
+        pcr = fe['put'] / fe['call']
+        hl = ('<b class="cg">コール＞プット（過去%s回の特異日）</b>' % (fe['call_n'] or '—')) if fe['call_gt'] else ''
+        rows = ''.join('<div class="fr%s"><span class="fn">%s%s</span><span class="fs">翌日 上げ%d・下げ%d<small>（%d日）</small></span></div>'
+                       % (' sg' if c['sig'] else '', '★' if c['sig'] else '', e(c['name']) + ('<small>※方向に使わない</small>' if c['off'] else ''),
+                          c['up'], c['dn'], c['n']) for c in fe['conds'][:4])
+        ft_h = ('<div class="oxh">今日の特徴（上げ・下げ＝過去の翌日に大きく動いた回数）</div>'
+                '<div class="fv">出来高 <b class="p">P %s</b> / <b class="c">C %s</b>（PCR %.2f）%s</div>%s'
+                % (format(int(fe['put']), ','), format(int(fe['call']), ','), pcr, hl, rows))
     cks = ('答え合わせ（これまで）　<b class="h">○%d</b> <b class="pt">△%d</b> <b class="m">×%d</b>　的中率 <b>%s%%</b>'
            % (ck['count']['hit'], ck['count']['part'], ck['count']['miss'], ck['score'])) if ck else ''
     r1 = i['r1']
@@ -353,7 +389,7 @@ body{width:1080px;height:1350px;background:#f6f3ee;color:#1c1917;font-family:'IP
 .kp span{display:block;font-size:19px;color:#78716c}.kp b{font-size:32px}
 .rg{display:flex;gap:12px;margin-bottom:22px}.rg div{flex:1;background:#1c1917;color:#fafaf9;border-radius:12px;padding:14px 18px;font-size:22px}
 .rg b{font-size:32px;display:block;margin-top:2px}
-.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:26px}
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:start}
 h3{font-size:24px;margin-bottom:10px;border-left:8px solid #1c1917;padding-left:10px}
 ul{list-style:none}li{font-size:25px;line-height:1.45;padding:6px 0 6px 26px;position:relative;border-bottom:1px dashed #d6d3d1}
 li:before{content:'●';position:absolute;left:0;top:10px;font-size:16px;color:%(col)s}
@@ -372,6 +408,8 @@ table.t3{margin-top:4px}table.t3 th{font-size:18px;color:#57534e;font-weight:400
 table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-height:1.35}table.bk small{font-size:17px;color:#57534e}
 .dv{font-size:16px;color:#44403c;padding:0 5px;white-space:nowrap}
 .lg{display:flex;justify-content:space-between;font-size:15px;color:#78716c;margin:4px 0;white-space:nowrap;gap:6px}
+.fv{font-size:19px;padding:2px 0}.fv b.p{color:#b91c1c}.fv b.c{color:#1d4ed8}.fv b.cg{display:inline-block;margin-left:6px;background:#1d4ed8;color:#fff;border-radius:5px;padding:0 6px;font-size:16px}
+.fr{display:flex;justify-content:space-between;gap:6px;font-size:17px;padding:1px 0;color:#44403c}.fr .fs{white-space:nowrap}.fr small{font-size:13px;color:#78716c;margin-left:3px}.fr.sg{color:#1c1917;font-weight:700}
 .ft{position:absolute;left:52px;right:52px;bottom:36px;display:flex;justify-content:space-between;font-size:20px;color:#57534e;border-top:2px solid #1c1917;padding-top:12px}
 .ft b.h{color:#16a34a}.ft b.pt{color:#d97706}.ft b.m{color:#dc2626}
 </style></head><body>
@@ -383,12 +421,15 @@ table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-
 <div><span>スキュー</span><b>%(skew)s</b></div><div><span>MaxPain</span><b>%(mp)s</b></div>
 <div><span>建玉の壁</span><b style="font-size:22px;line-height:1.25;display:block">P %(pw)s<br>C %(cw)s</b></div></div>
 <div class="rg"><div>%(r1lbl)sの想定値幅（日経VIから）<b>%(r1lo)s 〜 %(r1hi)s</b></div><div>SQまでの想定レンジ（1σ）<b>%(sqlo)s 〜 %(sqhi)s</b></div></div>
-<div class="cols"><div id="lc"><h3>%(h3l)s</h3><ul>%(concl)s</ul>%(t3)s<table>%(lv)s</table>%(bkh)s%(t3r)s</div>
+<div class="cols"><div id="lc"><h3>%(h3l)s</h3><ul>%(concl)s</ul>%(t3)s<table>%(lv)s</table>%(bkh)s%(t3r)s<div id="ftr">%(feat)s</div></div>
 <div><h3>建玉の分布（%(exp)s）</h3><div class="lg"><span>◀ プット</span><span>白字＝建玉 上位3（k＝千枚）／外＝前日比</span><span>コール ▶</span></div>%(bars)s%(ohh)s</div></div>
 <div class="ft"><span>データ：日本取引所グループ（建玉残高・J-NET手口・理論価格）、日経VI：日本経済新聞社</span><span>投資助言ではありません</span></div>
 <script>
 // shrink the left column's text until it clears the footer (long conclusions)
 (function(){var lc=document.getElementById('lc'),ft=document.querySelector('.ft');if(!lc||!ft)return;
+ var over=function(){return lc.getBoundingClientRect().bottom>ft.getBoundingClientRect().top-6;};
+ // first drop 今日の特徴 rows (least important), then shrink the conclusions
+ while(over()){var fr=lc.querySelectorAll('.fr');if(!fr.length)break;fr[fr.length-1].remove();}
  var li=lc.querySelectorAll('li'),fs=25,n=0;
  while(lc.getBoundingClientRect().bottom>ft.getBoundingClientRect().top-6&&n<12){
   if(fs>19){fs-=1;li.forEach(function(x){x.style.fontSize=fs+'px';x.style.paddingTop=x.style.paddingBottom='4px';});}
@@ -403,7 +444,7 @@ table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-
         pw=_n(max(i['rows'], key=lambda r: r[1])[0]) if i['rows'] else '—',
         cw=_n(max(i['rows'], key=lambda r: r[3])[0]) if i['rows'] else '—',
         r1lbl=e(_range_label(i['date'])), r1lo=_n(r1.get('low')), r1hi=_n(r1.get('high')), sqlo=_n(i['sq_lo']), sqhi=_n(i['sq_hi']),
-        concl=concl, lv=lv, bars=bars, ck=cks, t3=t3, t3r=t3r,
+        feat=ft_h, concl=concl, lv=lv, bars=bars, ck=cks, t3=t3, t3r=t3r,
         ohh=('<div class="oxh">グラフの外の大きな動き（前日比±300枚以上・限月別）</div>%s' % oh) if oh else '',
         bkh=('<h3 style="margin-top:22px">今日の大口（J-NET）<span style="font-size:14px;font-weight:400;color:#6b6b6b;margin-left:10px">⇔＝売りと買いの相手どうし</span></h3><table class="bk">%s</table>' % bk) if bk else '')
 
