@@ -421,7 +421,7 @@ def _html(i):
     if pend:
         pd_h = ('<div class="oxh">判定待ちの予想（期限の近い順・左は出した日）</div>'
                 + ''.join('<div class="pd"><span class="po">%s</span><span class="pt">%s</span></div>'
-                          % (e(o), e(t)) for o, t, d in pend[:3])
+                          % (e(o), e(t)) for o, t, d in pend)
                 + '<div class="pd pm" data-total="%d"></div>' % len(pend))
     cks = ('答え合わせ（これまで）　<b class="h">○%d</b> <b class="pt">△%d</b> <b class="m">×%d</b>　的中率 <b>%s%%</b>'
            % (ck['count']['hit'], ck['count']['part'], ck['count']['miss'], ck['score'])) if ck else ''
@@ -476,21 +476,31 @@ table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-
 <div><h3>建玉の分布（%(exp)s）</h3><div class="lg"><span>◀ プット</span><span>白字＝建玉 上位3（k＝千枚）／外＝前日比</span><span>コール ▶</span></div>%(bars)s%(ohh)s<div id="pdr">%(pend)s</div></div></div>
 <div class="ft"><span>データ：日本取引所グループ（建玉残高・J-NET手口・理論価格）、日経VI：日本経済新聞社</span><span>投資助言ではありません</span></div>
 <script>
-// shrink the left column's text until it clears the footer (long conclusions)
-(function(){var lc=document.getElementById('lc'),ft=document.querySelector('.ft');if(!lc||!ft)return;
- var over=function(){return lc.getBoundingClientRect().bottom>ft.getBoundingClientRect().top-6;};
- // first drop 今日の特徴 rows (least important), then shrink the conclusions
- while(over()){var fr=lc.querySelectorAll('.fr');if(!fr.length)break;fr[fr.length-1].remove();}
- var li=lc.querySelectorAll('li'),fs=25,n=0;
- while(lc.getBoundingClientRect().bottom>ft.getBoundingClientRect().top-6&&n<12){
-  if(fs>19){fs-=1;li.forEach(function(x){x.style.fontSize=fs+'px';x.style.paddingTop=x.style.paddingBottom='4px';});}
-  else{var l=lc.querySelectorAll('li');if(l.length>2)l[l.length-1].remove();else break;}
-  n++;}})();
-// right column: drop pending rows that run into the footer, then say how many are not shown
-(function(){var r=document.getElementById('pdr'),ft=document.querySelector('.ft');if(!r||!ft)return;
- var pm=r.querySelector('.pm');if(!pm)return;var tot=+pm.dataset.total;
- var fit=function(){var k=r.querySelectorAll('.pd:not(.pm)').length;pm.textContent=tot>k?('ほか'+(tot-k)+'件'):'';pm.style.display=tot>k?'':'none';};
- fit();while(r.getBoundingClientRect().bottom>ft.getBoundingClientRect().top-6){var l=r.querySelectorAll('.pd:not(.pm)');if(l.length<=1)break;l[l.length-1].remove();fit();}})();
+// Fit both columns above the footer without dropping 今日の特徴 or 判定待ち:
+// the left column tightens its text step by step; the right column trims the
+// farthest strikes from the OI chart.
+(function(){var ft=document.querySelector('.ft');if(!ft)return;var lim=function(){return ft.getBoundingClientRect().top-6;};
+ var lc=document.getElementById('lc');
+ if(lc){var over=function(){return lc.getBoundingClientRect().bottom>lim();};
+  var css=function(sel,st){lc.querySelectorAll(sel).forEach(function(x){for(var k in st)x.style[k]=st[k];});};
+  var steps=[
+   function(){css('li',{fontSize:'23px',paddingTop:'4px',paddingBottom:'4px'});},
+   function(){css('table:not(.bk) td',{fontSize:'21px',paddingTop:'4px',paddingBottom:'4px'});css('table',{marginTop:'8px'});},
+   function(){css('table.bk td',{fontSize:'19px',paddingTop:'3px',paddingBottom:'3px',lineHeight:'1.25'});css('table.bk small',{fontSize:'15px'});css('h3',{marginTop:'',marginBottom:'6px'});lc.querySelectorAll('h3').forEach(function(h,i){if(i)h.style.marginTop='12px';});},
+   function(){css('li',{fontSize:'21px',lineHeight:'1.35',paddingTop:'3px',paddingBottom:'3px'});},
+   function(){css('table:not(.bk) td',{fontSize:'19px',paddingTop:'3px',paddingBottom:'3px'});css('.oxh',{marginTop:'6px',paddingTop:'4px'});},
+   function(){css('li',{fontSize:'19px'});css('.fr',{fontSize:'15px'});css('.t3r',{fontSize:'17px'});}];
+  for(var i=0;i<steps.length&&over();i++)steps[i]();
+  // last resort: fewer conclusion lines, then fewer feature rows
+  while(over()){var l=lc.querySelectorAll('li');if(l.length<=3)break;l[l.length-1].remove();}
+  while(over()){var fr=lc.querySelectorAll('.fr');if(!fr.length)break;fr[fr.length-1].remove();}}
+ var r=document.getElementById('pdr');
+ if(r){var rc=r.parentNode,ov=function(){return rc.getBoundingClientRect().bottom>lim();},top=true;
+  while(ov()){var br=rc.querySelectorAll('.br');if(br.length<=11)break;(top?br[0]:br[br.length-1]).remove();top=!top;}
+  var pm=r.querySelector('.pm');
+  if(pm){var tot=+pm.dataset.total,fit=function(){var k=r.querySelectorAll('.pd:not(.pm)').length;pm.textContent=tot>k?('ほか'+(tot-k)+'件'):'';pm.style.display=tot>k?'':'none';};
+   fit();while(ov()){var p=r.querySelectorAll('.pd:not(.pm)');if(p.length<=1)break;p[p.length-1].remove();fit();}}}
+})();
 </script>
 </body></html>""" % dict(
         ttl=e(ttl), h3l=e(h3l), date=e(i['date']), label=e(i['label']), sq_label=e(i['sq_label']), dsq=i['days_to_sq'] or '—',
