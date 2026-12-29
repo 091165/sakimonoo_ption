@@ -158,7 +158,13 @@ def _features(data_dir, date):
         conds.append(dict(name=name, n=n, up=s1.get('up') or 0, dn=s1.get('dn') or 0, p=p, sig=sig,
                           off=c.get('key') in NOT_FOR_DIRECTION))
     conds.sort(key=lambda x: (not x['sig'], x['p'] if x['p'] is not None else 1))
-    return dict(put=pv, call=cv, call_gt=bool(pv and cv and cv > pv), call_n=call_n, conds=conds)
+    # 総取引代金 (yen) for Nikkei 225 options, large + mini, from data.json s03
+    s03 = (_load(os.path.join(data_dir, 'data.json')) or {}).get('s03') or {}
+    val = lambda k: sum(float((s03.get(t) or {}).get(k) or 0) for t in ('large', 'mini'))
+    pval, cval, jv = val('put_value'), val('call_value'), val('jnet_value')
+    tot = pval + cval
+    return dict(put=pv, call=cv, pval=pval, cval=cval, jshare=(jv / tot * 100) if tot else None,
+                val_call_gt=bool(pval and cval and cval > pval), call_n=call_n, conds=conds)
 
 
 def _max_pain(oi):
@@ -407,15 +413,16 @@ def _html(i):
     ck = i['ck']
     ft_h = ''
     fe = i.get('feat')
-    if fe and fe['put'] and fe['call']:
-        pcr = fe['put'] / fe['call']
-        hl = ('<b class="cg">コール＞プット（過去%s回の特異日）</b>' % (fe['call_n'] or '—')) if fe['call_gt'] else ''
+    if fe and fe['pval'] and fe['cval']:
+        oku = lambda v: format(int(round(v / 1e8)), ',') + '億円'
+        hl = '<b class="cg">コール＞プット</b>' if fe['val_call_gt'] else ''
+        js = ('<small>（うちJ-NET %d%%）</small>' % round(fe['jshare'])) if fe['jshare'] is not None else ''
         rows = ''.join('<div class="fr%s"><span class="fn">%s%s</span><span class="fs">翌日 上げ%d・下げ%d<small>（%d日）</small></span></div>'
                        % (' sg' if c['sig'] else '', '★' if c['sig'] else '', e(c['name']) + ('<small>※方向に使わない</small>' if c['off'] else ''),
                           c['up'], c['dn'], c['n']) for c in fe['conds'][:4])
         ft_h = ('<div class="oxh">今日の特徴（上げ・下げ＝過去の翌日に大きく動いた回数）</div>'
-                '<div class="fv">出来高 <b class="p">P %s</b> / <b class="c">C %s</b>（PCR %.2f）%s</div>%s'
-                % (format(int(fe['put']), ','), format(int(fe['call']), ','), pcr, hl, rows))
+                '<div class="fv">取引代金 <b class="p">P %s</b> / <b class="c">C %s</b>%s%s</div>%s'
+                % (oku(fe['pval']), oku(fe['cval']), js, hl, rows))
     pd_h = ''
     pend = i.get('pending') or []
     if pend:
@@ -458,7 +465,7 @@ table.t3{margin-top:4px}table.t3 th{font-size:18px;color:#57534e;font-weight:400
 table.bk td{border-bottom:1px solid #e7e5e4;font-size:22px;padding:6px 4px;line-height:1.35}table.bk small{font-size:17px;color:#57534e}
 .dv{font-size:16px;color:#44403c;padding:0 5px;white-space:nowrap}
 .lg{display:flex;justify-content:space-between;font-size:15px;color:#78716c;margin:4px 0;white-space:nowrap;gap:6px}
-.fv{font-size:19px;padding:2px 0}.fv b.p{color:#b91c1c}.fv b.c{color:#1d4ed8}.fv b.cg{display:inline-block;margin-left:6px;background:#1d4ed8;color:#fff;border-radius:5px;padding:0 6px;font-size:16px}
+.fv{font-size:19px;padding:2px 0;white-space:nowrap}.fv small{font-size:14px;color:#78716c}.fv b.p{color:#b91c1c}.fv b.c{color:#1d4ed8}.fv b.cg{display:inline-block;margin-left:6px;background:#1d4ed8;color:#fff;border-radius:5px;padding:0 6px;font-size:16px}
 .fr{display:flex;justify-content:space-between;gap:6px;font-size:17px;padding:1px 0;color:#44403c}.fr .fs{white-space:nowrap}.fr small{font-size:13px;color:#78716c;margin-left:3px}.fr.sg{color:#1c1917;font-weight:700}
 .pd{display:flex;gap:6px;font-size:16px;padding:1px 0;align-items:baseline}.pd .po{flex:none;width:56px;color:#78716c;font-size:14px}.pd .pt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}.pd .pl2{flex:none;font-weight:700;white-space:nowrap}.pd.pm{color:#78716c;font-size:14px;padding-left:62px}
 .ft{position:absolute;left:52px;right:52px;bottom:36px;display:flex;justify-content:space-between;font-size:20px;color:#57534e;border-top:2px solid #1c1917;padding-top:12px}
